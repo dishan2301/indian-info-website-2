@@ -98,7 +98,25 @@ export function DoorInterlockPage() {
 
     <section className={styles.section} aria-labelledby="industries-title"><p className={styles.kicker}>WHERE IT FITS</p><h2 id="industries-title">Different workplaces. A defined transition.</h2><p className={styles.intro}>Start with the area and its operating procedure. These are examples to assess with your facilities and security teams.</p><div className={styles.industryGrid}>{industries.map(([slug, title, description, context]) => <Link className={styles.industryCard} key={slug} href={`/industries/${slug}`}><div className={styles.industryImage}><Image src={`/campaign/industries/${slug}-desktop-v2.webp`} alt={`${title} industry environment`} fill sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 33vw" /></div><div><p className={styles.kicker}>{context}</p><h3>{title} <span>↗</span></h3><p>{description}</p></div></Link>)}</div></section>
 
-    <section className={styles.wash} aria-labelledby="hardware-title"><div className={styles.section}><p className={styles.kicker}>AT THE DOOR</p><h2 id="hardware-title">Build around the controller and the opening.</h2><p className={styles.intro}>Review the interlock system, control card, locking hardware and request devices. Confirm door count, mounting, electrical requirements and supported inputs for the selected configuration.</p><DeviceCards slugs={coreDevices} /><p className={styles.note}>Door-status contacts, suitable power supplies, release interfaces and readers are selected during design. The products shown are options for review; they are not a preconfigured kit.</p></div></section>
+    <section className={styles.wash} aria-labelledby="hardware-title">
+      <div className={styles.section}>
+        <p className={styles.kicker}>INDIAN INFOTECH DOOR INTERLOCK CONTROLLERS</p>
+        <h2 id="hardware-title">2-, 4-, and 8-Door Interlocking Terminal Panels</h2>
+        <p className={styles.intro}>Indian Infotech’s modular door interlocking system coordinates entry through connected doors in pharmaceutical cleanrooms, laboratories, gowning rooms and other pressure-controlled areas. During normal operation, the controller uses door-position feedback to keep the other interlocked doors secured while one door is released. Sequential opening helps maintain separation between areas and supports the facility’s air-pressure control.</p>
+        <div className={styles.detailGrid}>
+          <article><h3>2 doors</h3><p>IND201DL</p></article>
+          <article><h3>4 doors</h3><p>IND401DL</p></article>
+          <article><h3>8 doors</h3><p>IND801DL</p></article>
+        </div>
+        <p className={styles.note}>The range also includes 3- and 6-door configurations. The published controller features include LED status indication, door-sensing inputs and an emergency switch input. Confirm the door sequence, alarm requirements, fire interface and emergency release behaviour for your site.</p>
+        <div className={styles.actions}>
+          <Link className={styles.primary} href="/contact?solution=door-interlock-system">Contact Us ↗</Link>
+          <a href="/product-pdfs/door-interlock-system.pdf">Read the controller datasheet ↗</a>
+        </div>
+        <DeviceCards slugs={coreDevices} />
+        <p className={styles.note}>Door-status contacts, suitable power supplies, release interfaces and readers are selected during design. The products shown are options to review for your installation.</p>
+      </div>
+    </section>
 
     <section className={styles.section} id="entrance-products" aria-labelledby="entrance-title"><p className={styles.kicker}>PLAN THE WIDER ENTRANCE</p><h2 id="entrance-title">From the outer gate to the controlled door.</h2><p className={styles.intro}>A site may need vehicle barriers, flap barriers, turnstiles or screening before someone reaches an interlocked area. Explore these entrance management products as part of the wider site plan.</p><div className={interlock.callout}><strong>Choose equipment for each checkpoint.</strong><p>Flap barriers manage a pedestrian lane; interlocks coordinate connected doors. Use each where it fits the journey. Any connection between systems needs a compatibility review.</p></div><DeviceCards slugs={entranceSlugs} entrance /></section>
 
