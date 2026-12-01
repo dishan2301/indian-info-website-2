@@ -6,11 +6,12 @@ import { SiteFooter } from './site-footer';
 import styles from './visitor-management.module.css';
 import interlock from './door-interlock.module.css';
 
+const workflowImage = '/campaign/core-systems/door-interlock-workflow-v2.webp';
 const journey = [
-  ['Request access', 'A person requests entry at the first door using the selected reader or request button.', 'Access requested'],
-  ['Check the connected door', 'The controller checks the configured door-status inputs. Normal release waits until the other door is confirmed closed.', 'Other door closed'],
-  ['Release the permitted door', 'The approved door is released for passage while the connected door remains secured under the normal sequence.', 'One door released'],
-  ['Close, confirm and continue', 'After passage, the door closes and its status is confirmed. The next release can then follow the configured sequence.', 'Ready for next request'],
+  ['Door A opens', 'Once access is approved and Door B is confirmed closed, the controller releases Door A.'],
+  ['Door B stays locked', 'The person enters the airlock. Door B stays locked while Door A is open.'],
+  ['Door A closes', 'The door-position sensor confirms that Door A has closed.'],
+  ['Door B opens', 'The controller can now release Door B for passage into the secure room.'],
 ] as const;
 const industries = [
   ['pharma', 'Pharma & clean areas', 'Coordinate passage through changing rooms and airlock entrances, with door sequencing planned around the facility’s operating procedure.', 'Gowning rooms · Controlled transitions'],
@@ -44,19 +45,55 @@ function DeviceCards({ slugs, entrance = false }: { slugs: string[]; entrance?: 
 
 export function DoorInterlockPage() {
   return <><SiteHeader /><main className={`${styles.page} ${interlock.page}`}>
-    <section className={`${styles.hero} ${interlock.hero}`}><div className={styles.heroCopy}>
-      <nav className={styles.breadcrumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/solutions">Solutions</Link><span>/ Door interlock system</span></nav>
-      <p className={styles.kicker}>CONTROLLED MOVEMENT · CONNECTED DOORS</p><h1>One coordinated<br />sequence.<br /><em>Every doorway.</em></h1><p>A door interlock coordinates the release of connected doors. Plan how people request entry, how door status is checked and when the next door can open.</p>
-      <div className={styles.actions}><Link className={styles.primary} href="/contact?solution=door-interlock-system">Plan your door interlock ↗</Link><a href="#interlock-workflow">See how it works ↓</a></div><div className={styles.summary}><span>Door sequencing</span><span>Status feedback</span><span>Controlled transitions</span></div>
-    </div><div className={`${styles.heroVisual} ${interlock.heroVisual}`}><Image src="/campaign/core-systems/door-interlock-explained-v3.webp" alt="Two-door interlock: a visitor enters through open Door A while Door B stays closed and locked" fill priority sizes="(max-width:850px) 100vw, 50vw" /></div></section>
+    <section className={`${styles.hero} ${interlock.hero}`} aria-labelledby="interlock-title">
+      <div className={styles.heroCopy}>
+        <nav className={styles.breadcrumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/solutions">Solutions</Link><span>/ Door interlock system</span></nav>
+        <h1 id="interlock-title">Door Interlock System</h1>
+        <p className={interlock.heroLead}>Door B stays locked until Door A closes.</p>
+        <p>Control entry through two connected doors in an airlock, cleanroom or restricted area. Opening one door at a time helps maintain separation between spaces and control who enters.</p>
+        <div className={styles.actions}>
+          <a className={styles.primary} href="#interlock-workflow">See how it works ↓</a>
+          <Link href="/contact?solution=door-interlock-system">Discuss your site ↗</Link>
+        </div>
+      </div>
+      <div className={interlock.heroVisual}>
+        <Image className={interlock.sectionImage} src="/campaign/core-systems/door-interlock-airlock-entry.webp" alt="At a cleanroom airlock entrance, a hand holds an access card by the open first door. The second door ahead stays closed with its red indicator lit." width={1536} height={1024} fetchPriority="high" sizes="(max-width: 850px) calc(100vw - 40px), 50vw" />
+      </div>
+    </section>
 
-    <section className={styles.section} aria-labelledby="purpose-title"><p className={styles.kicker}>WHY USE AN INTERLOCK?</p><h2 id="purpose-title">Make the transition between areas deliberate.</h2><p className={styles.intro}>An access reader decides whether an entry request is permitted. An interlock adds coordination between connected doors, so normal operation follows the planned sequence.</p><div className={styles.detailGrid}>
-      <article><h3>Coordinate connected doors</h3><p>Help avoid simultaneous normal release at a transition where door sequencing matters to daily operations.</p></article><article><h3>Use actual door status</h3><p>Plan status contacts and lock feedback so the sequence responds to the configured inputs, with an agreed process for a door left open.</p></article><article><h3>Give staff a clear process</h3><p>Define requests, permissions, release indications and exception handling before selecting the controller and door hardware.</p></article>
-    </div></section>
+    <section className={`${styles.section} ${interlock.split}`} aria-labelledby="purpose-title">
+      <div>
+        <p className={styles.kicker}>WHY USE AN INTERLOCK?</p>
+        <h2 id="purpose-title">Keep connected doors from opening together.</h2>
+        <p className={styles.intro}>An interlock uses door-position feedback to hold one door secured while another is open. In an airlock or gowning room, opening doors in sequence helps maintain the separation between areas and supports pressure control where the facility requires it.</p>
+        <p className={styles.intro}>At a restricted entrance, the same sequence controls how people move between checkpoints. A reader or request button can start the sequence, depending on the entry rules.</p>
+      </div>
+      <Image className={interlock.sectionImage} src="/campaign/product-moments/door-interlock-v1.png" alt="A cleanroom worker approaching a controlled doorway with a status indicator" width={1672} height={941} sizes="(max-width: 850px) 100vw, 50vw" />
+    </section>
 
-    <section className={styles.wash} id="interlock-workflow" aria-labelledby="workflow-title"><div className={styles.section}><p className={styles.kicker}>HOW IT WORKS</p><h2 id="workflow-title">Follow a person through the doors.</h2><div className={interlock.sequence} aria-label="Illustrative normal door interlock sequence"><div><span>01 / DOOR A</span><strong>Approved release</strong><small>Person enters the transition area</small></div><span aria-hidden="true">→</span><div><span>02 / TRANSITION</span><strong>Close & confirm</strong><small>Door A returns to its closed state</small></div><span aria-hidden="true">→</span><div><span>03 / DOOR B</span><strong>Next permitted release</strong><small>Continue into the approved area</small></div></div>
-      <ol className={styles.timeline}>{journey.map(([title, description, status], index) => <li key={title}><span className={styles.number}>0{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div><span className={styles.status}>{status}</span></li>)}</ol><p className={styles.note}>The final sequence depends on the controller, door hardware and site rules. Emergency release, fire-system interfaces, power-loss behaviour and accessible egress must be resolved during site design.</p>
-    </div></section>
+    <section className={`${styles.wash} ${interlock.workflow}`} id="interlock-workflow" aria-labelledby="workflow-title">
+      <div className={styles.section}>
+        <p className={styles.kicker}>HOW IT WORKS</p>
+        <h2 id="workflow-title">One door opens at a time.</h2>
+        <figure className={interlock.workflowFigure}>
+          <Image className={interlock.sectionImage} src={workflowImage} alt="An airlock between the outside entrance at Door A and the secure room at Door B. Door A is open while Door B is locked." width={1920} height={1080} sizes="(max-width: 1280px) calc(100vw - 48px), 1232px" />
+          <figcaption><a href={workflowImage}>View full-size diagram <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <ol className={interlock.steps} role="list">
+          {journey.map(([title, description], index) => (
+            <li key={title}>
+              <span className={styles.number} aria-hidden="true">{index + 1}</span>
+              <div><h3>{title}</h3><p>{description}</p></div>
+            </li>
+          ))}
+        </ol>
+        <div className={interlock.workflowAlert}>
+          <strong>If a door is left open</strong>
+          <p>The other door stays locked during normal operation. The controller can trigger an alarm if a door stays open beyond the configured time.</p>
+        </div>
+        <p className={styles.note}>Confirm emergency release, fire-system interfaces, power-loss behaviour and accessible egress during site design.</p>
+      </div>
+    </section>
 
     <section className={styles.section} aria-labelledby="industries-title"><p className={styles.kicker}>WHERE IT FITS</p><h2 id="industries-title">Different workplaces. A defined transition.</h2><p className={styles.intro}>Start with the area and its operating procedure. These are examples to assess with your facilities and security teams.</p><div className={styles.industryGrid}>{industries.map(([slug, title, description, context]) => <Link className={styles.industryCard} key={slug} href={`/industries/${slug}`}><div className={styles.industryImage}><Image src={`/campaign/industries/${slug}-desktop-v2.webp`} alt={`${title} industry environment`} fill sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 33vw" /></div><div><p className={styles.kicker}>{context}</p><h3>{title} <span>↗</span></h3><p>{description}</p></div></Link>)}</div></section>
 
@@ -64,7 +101,17 @@ export function DoorInterlockPage() {
 
     <section className={styles.section} id="entrance-products" aria-labelledby="entrance-title"><p className={styles.kicker}>PLAN THE WIDER ENTRANCE</p><h2 id="entrance-title">From the outer gate to the controlled door.</h2><p className={styles.intro}>A site may need vehicle barriers, flap barriers, turnstiles or screening before someone reaches an interlocked area. Explore these entrance management products as part of the wider site plan.</p><div className={interlock.callout}><strong>Choose equipment for each checkpoint.</strong><p>Flap barriers manage a pedestrian lane; interlocks coordinate connected doors. Use each where it fits the journey. Any connection between systems needs a compatibility review.</p></div><DeviceCards slugs={entranceSlugs} entrance /></section>
 
-    <section className={styles.wash} aria-labelledby="planning-title"><div className={styles.section}><p className={styles.kicker}>BEFORE YOU SELECT DEVICES</p><h2 id="planning-title">Start with your doors, people and rules.</h2><div className={styles.detailGrid}><article><h3>Map the opening</h3><p>Share the number of doors, direction of travel, door material, existing locks and the area each doorway serves.</p></article><article><h3>Define daily operation</h3><p>Decide who requests access, who grants permission, what happens when a door stays open and which team manages exceptions.</p></article><article><h3>Review the complete entrance</h3><p>Include pedestrian lanes, accessible routes, vehicle entry and screening so each checkpoint has a clear purpose.</p></article></div></div></section>
+    <section className={styles.wash} aria-labelledby="planning-title">
+      <div className={styles.section}>
+        <p className={styles.kicker}>BEFORE YOU SELECT DEVICES</p>
+        <h2 id="planning-title">Define how each door should behave.</h2>
+        <div className={styles.detailGrid}>
+          <article><h3>Map the doors</h3><p>Record the door count, direction of travel and existing hardware. For each door, identify which other doors must be closed before it can release.</p></article>
+          <article><h3>Choose inputs and indicators</h3><p>Decide where people request access, how the controller detects door position and which lights or sounders indicate when to wait, proceed or call for help.</p></article>
+          <article><h3>Agree on exceptions</h3><p>Define release and door-held-open times. Review emergency release, fire-system signals, power-loss behaviour and accessible egress with the site team.</p></article>
+        </div>
+      </div>
+    </section>
     <section className={styles.section}><div className={styles.cta}><div><p className={styles.kicker}>LET’S REVIEW YOUR SITE</p><h2>Bring your doorway plan.<br />We’ll map the sequence.</h2><p>Tell us about the connected areas, door count and existing entry equipment. Our team can review the workflow and suitable hardware with you.</p></div><div className={styles.ctaActions}><Link className={styles.primary} href="/contact?solution=door-interlock-system">Discuss your requirements ↗</Link><Link href="/products">Explore the product catalogue ↗</Link></div></div></section>
   </main><SiteFooter /></>;
 }
