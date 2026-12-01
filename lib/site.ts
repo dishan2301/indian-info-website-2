@@ -4,12 +4,13 @@ export const SITE_NAME = 'Indian Infotech';
 export const SITE_ENV = process.env.VERCEL_ENV === 'preview' ? 'beta' : process.env.NEXT_PUBLIC_SITE_ENV || 'production';
 export const IS_BETA = SITE_ENV === 'beta';
 const configuredSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://indianinfotech.org').replace(/\/$/, '');
-// The explicit site environment prevents a Vercel project whose deployment
-// target is "production" from inheriting production SEO settings.
+// The public beta is an explicit exception. Vercel branch previews remain blocked.
+export const PUBLIC_BETA_HOST = 'indian-info-website-2-beta.vercel.app';
+export const IS_PUBLIC_BETA = process.env.VERCEL_ENV === 'production' && configuredSiteUrl === `https://${PUBLIC_BETA_HOST}`;
 export const SITE_URL = IS_BETA && !process.env.NEXT_PUBLIC_SITE_URL && process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
   : configuredSiteUrl;
-export const IS_INDEXABLE = SITE_ENV === 'production';
+export const IS_INDEXABLE = SITE_ENV === 'production' || IS_PUBLIC_BETA;
 export const DEFAULT_OG_IMAGE = '/og.png';
 
 export function absoluteUrl(path = '/') {
