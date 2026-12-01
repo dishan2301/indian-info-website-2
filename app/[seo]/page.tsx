@@ -7,6 +7,7 @@ import { PageHero } from '../_components/page-hero';
 import { SiteFooter } from '../_components/site-footer';
 import { SiteHeader } from '../_components/site-header';
 import { seoLandingPages } from '../seo-landing-content';
+import { AccessControlPage } from '../_components/access-control-page';
 import { EntranceControlPage } from '../_components/entrance-control-page';
 
 type SeoPageProps = { params: Promise<{ seo: string }> };
@@ -33,9 +34,22 @@ export default async function SeoLandingPage({ params }: SeoPageProps) {
     '@type': 'FAQPage',
     mainEntity: page.faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
   };
-  const offeringSchema = page.schemaType === 'SoftwareApplication'
-    ? { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: page.title, description: page.description, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: absoluteUrl(`/${page.slug}`), provider: { '@type': 'Organization', name: 'Indian Infotech', url: absoluteUrl('/') } }
-    : { '@context': 'https://schema.org', '@type': 'Service', name: page.title, description: page.description, serviceType: page.primaryKeyword, areaServed: { '@type': 'Country', name: 'India' }, url: absoluteUrl(`/${page.slug}`), provider: { '@type': 'Organization', name: 'Indian Infotech', url: absoluteUrl('/') } };
+  const pageUrl = absoluteUrl(`/${page.slug}`);
+  const offeringSchema = page.schemaType === 'WebPage'
+    ? { '@context': 'https://schema.org', '@type': 'WebPage', name: page.title, description: page.description, url: pageUrl }
+    : page.schemaType === 'SoftwareApplication'
+    ? { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: page.title, description: page.description, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: pageUrl, provider: { '@type': 'Organization', name: 'Indian Infotech', url: absoluteUrl('/') } }
+    : { '@context': 'https://schema.org', '@type': 'Service', name: page.title, description: page.description, serviceType: page.primaryKeyword, areaServed: { '@type': 'Country', name: 'India' }, url: pageUrl, provider: { '@type': 'Organization', name: 'Indian Infotech', url: absoluteUrl('/') } };
+
+  if (seo === 'access-control-system') return <>
+    <StructuredData data={offeringSchema} />
+    <StructuredData data={faqSchema} />
+    <StructuredData data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Solutions', item: absoluteUrl('/solutions') },
+      { '@type': 'ListItem', position: 2, name: 'Access control', item: pageUrl },
+    ] }} />
+    <AccessControlPage page={page} />
+  </>;
 
   return (
     <main className={`seo-landing-page seo-${page.slug}`}>

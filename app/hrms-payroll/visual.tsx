@@ -103,7 +103,7 @@ export function HrmsVisual() {
       <div className={styles.tourLayer}>
         <div className={`${styles.detailPanel} ${styles.attendanceDetail}`}>
           <div className={styles.detailHeader}><span><Clock3 /> TIME & ATTENDANCE</span><b>×</b></div>
-          <h3>Every workday, accounted for.</h3><p>Today’s attendance · 24 October</p>
+          <strong className={styles.detailTitle}>Every workday, accounted for.</strong><p>Today’s attendance · 24 October</p>
           <div className={styles.detailMetrics}><span><b>96.8%</b>Attendance</span><span><b>12,429</b>Checked in</span><span><b>09:12</b>Avg. check-in</span></div>
           <div className={styles.detailBars}>{[48, 72, 61, 88, 76, 95, 86].map((height, i) => <i key={i} style={{ height: `${height}%` }} />)}</div>
           <div className={styles.detailRow}><span><i>AS</i> Aarav Shah</span><strong>09:02 · On time</strong></div>
@@ -112,7 +112,7 @@ export function HrmsVisual() {
         </div>
         <div className={`${styles.detailPanel} ${styles.leaveDetail}`}>
           <div className={styles.detailHeader}><span><CalendarCheck2 /> LEAVE REQUEST</span><b>×</b></div>
-          <h3>A little time to recharge.</h3><p>Review and approve in one place</p>
+          <strong className={styles.detailTitle}>A little time to recharge.</strong><p>Review and approve in one place</p>
           <div className={styles.requestPerson}><i>MP</i><span><b>Meera Patel</b><small>People & Culture · EMP-1982</small></span><em>Pending review</em></div>
           <div className={styles.requestDates}><span>FROM<b>26 Oct</b></span><span>TO<b>28 Oct</b></span><span>DURATION<b>3 days</b></span></div>
           <div className={styles.requestNote}><small>REASON FOR LEAVE</small><p>Family time and personal commitments.</p><span>Casual leave balance: <b>12 days available</b></span></div>
@@ -121,7 +121,7 @@ export function HrmsVisual() {
         </div>
         <div className={`${styles.detailPanel} ${styles.payrollDetail}`}>
           <div className={styles.detailHeader}><span><CreditCard /> PAYROLL WORKSPACE</span><b>×</b></div>
-          <h3>Ready for payday.</h3><p>October payroll · Monthly processing</p>
+          <strong className={styles.detailTitle}>Ready for payday.</strong><p>October payroll · Monthly processing</p>
           <div className={styles.payrollTotal}><small>NET PAYABLE · SAMPLE DATA</small><b>₹48,72,500</b><span>128 employees · All checks complete</span></div>
           <div className={styles.detailRow}><span>Gross earnings</span><strong>₹54,80,000</strong></div>
           <div className={styles.detailRow}><span>Tax & deductions</span><strong>₹6,07,500</strong></div>
@@ -130,19 +130,19 @@ export function HrmsVisual() {
           <div className={styles.detailFooter}><Check /> Payslips generated · Ready to share</div>
         </div>
         <div className={`${styles.detailPanel} ${styles.hiringDetail}`}>
-          <div className={styles.detailHeader}><span><UserPlus /> TALENT & ONBOARDING</span><b>×</b></div><h3>Great people. A great start.</h3><p>Global recruitment pipeline · 18 open roles</p>
+          <div className={styles.detailHeader}><span><UserPlus /> TALENT & ONBOARDING</span><b>×</b></div><strong className={styles.detailTitle}>Great people. A great start.</strong><p>Global recruitment pipeline · 18 open roles</p>
           <div className={styles.hiringFunnel}>{[['Applied','248'],['Screened','86'],['Interview','32'],['Offer','12']].map(([label,value])=><span key={label}><b>{value}</b><small>{label}</small></span>)}</div>
           <div className={styles.detailRow}><span>Priya Sharma · Product designer</span><strong>Offer accepted</strong></div><div className={styles.detailRow}><span>James Wilson · Engineering</span><strong>Interview · 14:30</strong></div>
           <div className={styles.onboardingList}><span><Check /> Offer letter signed</span><span><Check /> Documents verified</span><span><Check /> IT workspace provisioned</span><span><GraduationCap /> Welcome session scheduled</span></div><div className={styles.detailFooter}><Check /> New hire ready for day one</div>
         </div>
         <div className={`${styles.detailPanel} ${styles.growthDetail}`}>
-          <div className={styles.detailHeader}><span><TrendingUp /> PERFORMANCE & LEARNING</span><b>×</b></div><h3>Help every team grow.</h3><p>Quarterly goals · Skills · Career development</p>
+          <div className={styles.detailHeader}><span><TrendingUp /> PERFORMANCE & LEARNING</span><b>×</b></div><strong className={styles.detailTitle}>Help every team grow.</strong><p>Quarterly goals · Skills · Career development</p>
           <div className={styles.detailMetrics}><span><b>87%</b>Goals on track</span><span><b>4.8/5</b>Team score</span><span><b>92%</b>Learning</span></div>
           <svg className={styles.growthGraph} viewBox="0 0 280 85"><path d="M0 70H280M0 40H280M0 10H280" stroke="#e5edf5" fill="none" strokeDasharray="3 4"/><path d="M0 72 Q30 69 50 55 T100 48 T150 30 T200 24 T280 8" fill="none" stroke="#2378ec" strokeWidth="3" pathLength="1"/><path d="M0 77 Q40 75 70 67 T140 48 T210 44 T280 22" fill="none" stroke="#18ad7a" strokeWidth="3" pathLength="1"/></svg>
           <div className={styles.goalTrack}><span>Leadership development <b>82%</b></span><i><b style={{width:'82%'}} /></i><span>Technical certification <b>94%</b></span><i><b style={{width:'94%'}} /></i></div><div className={styles.detailFooter}><Check /> Reviews completed · Growth plans updated</div>
         </div>
         <div className={`${styles.detailPanel} ${styles.globalDetail}`}>
-          <div className={styles.detailHeader}><span><Globe2 /> GLOBAL PAYROLL OVERVIEW</span><b>×</b></div><h3>One world. One workspace.</h3><p>Regional payroll runs · Local currencies</p>
+          <div className={styles.detailHeader}><span><Globe2 /> GLOBAL PAYROLL OVERVIEW</span><b>×</b></div><strong className={styles.detailTitle}>One world. One workspace.</strong><p>Regional payroll runs · Local currencies</p>
           <div className={styles.detailMetrics}><span><b>24</b>Countries</span><span><b>12</b>Currencies</span><span><b>6</b>Regions</span></div>
           <div className={styles.currencyTable}>{[['India','INR','₹48,72,500'],['United States','USD','$124,800'],['United Kingdom','GBP','£86,400'],['Singapore','SGD','S$72,600'],['United Arab Emirates','AED','AED 94,200']].map(([country,currency,total])=><div key={country}><span><b>{country}</b><small>{currency} · Monthly payroll</small></span><strong>{total}</strong><i><Check /></i></div>)}</div>
           <div className={styles.detailFooter}><Check /> Regional runs reviewed · Reports ready</div>

@@ -12,8 +12,8 @@ import { SiteHeader } from '../_components/site-header';
 import { HrmsFaq } from './faq';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'HRMS & Payroll Software with Biometric Integration | Indian Infotech',
-  description: 'Comprehensive HRMS payroll software covering recruitment, onboarding, attendance, leave, ESS, performance, and payroll for Indian businesses. Directly integrated with biometric attendance hardware.',
+  title: 'HRMS & Payroll Software for India',
+  description: 'Manage employee records, biometric attendance, leave, payroll and employee self-service in one cloud HRMS for Indian businesses.',
   path: '/hrms-payroll',
   keywords: ['HRMS software India', 'payroll software India', 'biometric HRMS integration', 'employee management system', 'attendance payroll software', 'HR payroll Gujarat'],
 });
@@ -26,8 +26,8 @@ export default function HrmsPayrollPage() {
         <div className={intro.gridFloor} aria-hidden="true" />
         <div className={intro.main}>
           <div className={intro.copy}>
-            <h1 id="intro-title">The HRMS that keeps people, payroll and work in sync.</h1>
-            <p className={intro.description}>Bring employee records, attendance, payroll, leave and everyday people workflows together in one secure cloud platform—trusted by organizations across 7+ countries.</p>
+            <h1 id="intro-title">HRMS and payroll software for Indian businesses</h1>
+            <p className={intro.description}>Connect employee records, biometric attendance, leave, approvals and payroll in a cloud HRMS. Employees can use self-service for everyday requests.</p>
             <div className={intro.proof} aria-label="Platform highlights"><span><strong>2,500+</strong><small>Clients served</small></span><i aria-hidden="true"/><span><strong>7+</strong><small>Countries</small></span><i aria-hidden="true"/><span><strong>14</strong><small>Connected HR workflows</small></span></div>
             <div className={intro.actions}><Link className={intro.primary} href="/contact?solution=hrms-payroll">Book a Demo Now <span aria-hidden="true">↗</span></Link><a className={intro.phoneLink} href="tel:+919157966855"><small>SAY HELLO</small> +91 91579 66855</a></div>
           </div>

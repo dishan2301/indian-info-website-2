@@ -9,12 +9,13 @@ import { PageHero } from '../_components/page-hero';
 import { SiteFooter } from '../_components/site-footer';
 import { SiteHeader } from '../_components/site-header';
 
-export const metadata: Metadata = createPageMetadata({ title: 'Contact Indian Infotech in Ahmedabad', description: 'Contact Indian Infotech for biometric attendance, access control, entrance management, HRMS, payroll, and workplace software.', path: '/contact' });
+export const metadata: Metadata = createPageMetadata({ title: 'Solution Consultation in Ahmedabad | Indian Infotech', description: 'Book a demo or request a site-specific quote in Ahmedabad for biometric attendance, HRMS and payroll, access control, visitor or canteen management.', path: '/contact' });
 
 type ContactPageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 const buyerFaqs = [
   { question: 'How much does a biometric attendance or access-control system cost?', answer: 'Pricing depends on devices, workforce size, locations, entry points, software modules, integrations, installation conditions, training, and support. Share the operating scope for a configuration-based quote.' },
+  { question: 'What should I bring to a solution consultation?', answer: 'Share the number of employees, sites and entry points, any existing hardware or software, and the workflow you want to improve. For a canteen project, include meal schedules and payment rules. For controlled entry, bring a door or gate plan.' },
   { question: 'How long does implementation take?', answer: 'The timeline depends on site readiness, hardware quantity, data preparation, policies, integrations, testing, training, and rollout sequence. Indian Infotech confirms a practical timeline after the requirements and site conditions are reviewed.' },
   { question: 'Can Indian Infotech integrate with our existing HR or payroll system?', answer: 'Integration depends on the existing system, available APIs or import and export formats, required fields, synchronization direction, security, and error handling. Bring those details to an engineering review before compatibility is confirmed.' },
 ] as const;
@@ -50,7 +51,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       <SiteHeader />
       <StructuredData data={localBusinessSchema} />
       <StructuredData data={faqSchema} />
-      <PageHero className="page-hero-contact" eyebrow="Contact" title="Bring us the operating problem—not just a product name." description="Share your site, workforce, entry-point, attendance, or HRMS requirements. We’ll help shape a clearer starting scope." marker="II / AHMEDABAD" />
+      <PageHero className="page-hero-contact" eyebrow="Contact" title="Book a workplace systems consultation" description="Talk to Indian Infotech in Ahmedabad about attendance, HRMS and payroll, access control, visitor management or canteen operations. Share your site requirements for a demo or quote." marker="II / AHMEDABAD" />
 
       <section className="contact-details-section" aria-labelledby="contact-details-title">
         <div className="contact-details-heading"><p className="section-kicker">Contact details</p><h2 id="contact-details-title">We are here to help you plan the right system.</h2><p>Talk to our sales team for a new requirement, or contact support when you need help with an existing Indian Infotech product or deployment.</p></div>

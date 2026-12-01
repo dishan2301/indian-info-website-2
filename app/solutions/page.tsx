@@ -12,9 +12,26 @@ import styles from '../discovery-pages.module.css';
 
 export const metadata: Metadata = createPageMetadata({ title: 'Workforce, Access & Workplace Solutions', description: 'Explore workforce, biometric attendance, access, entrance, visitor, and canteen operating solutions.', path: '/solutions' });
 
+const solutionCards = solutionProfiles
+  .filter((item) => item.slug !== 'multi-location-attendance')
+  .map((item) => ({
+    title: item.name,
+    description: item.summary,
+    href: item.slug === 'physical-access-control' ? '/access-control-system'
+      : item.slug === 'entrance-management' ? '/entrance-control-system'
+      : `/solutions/${item.slug}`,
+    eyebrow: 'Explore this need',
+    image: solutionMedia[item.slug]?.desktop,
+    imageAlt: solutionMedia[item.slug]?.alt,
+  }));
+
 export default function SolutionsPage() {
   return <main className={styles.page}><SiteHeader /><PageHero eyebrow="Solutions" title="Start with the operating problem, then connect the right system." description="Explore practical ways to manage attendance, visitors, workplace access, and daily operations. Each solution connects people, equipment, and software around a real task." marker="II / SOLUTIONS" />
-    <section className="section"><div className="section-heading split-heading"><div><p className="section-kicker">Find a starting point</p><h2>What do you need to make easier?</h2></div><p>Pick the job you want to solve. We will help confirm which devices and software fit your site.</p></div><MotionReveal><RouteCardGrid cards={solutionProfiles.map((item) => ({ title: item.name, description: item.summary, href: `/solutions/${item.slug}`, eyebrow: 'Explore this need', image: solutionMedia[item.slug]?.desktop, imageAlt: solutionMedia[item.slug]?.alt }))} /></MotionReveal></section>
+    <section className="section"><div className="section-heading split-heading"><div><p className="section-kicker">Find a starting point</p><h2>What do you need to make easier?</h2></div><p>Pick the job you want to solve. We will help confirm which devices and software fit your site.</p></div><MotionReveal><RouteCardGrid cards={[
+      ...solutionCards,
+      { title: 'HR & Payroll Software', description: 'Manage employee records, attendance, leave, payroll and employee self-service in one cloud HRMS.', href: '/hrms-payroll', eyebrow: 'Workforce operations' },
+      { title: 'Solution Consultation', description: 'Share your sites, devices and workflow with Indian Infotech in Ahmedabad for a guided demo or scoped quote.', href: '/contact', eyebrow: 'Workplace services' },
+    ]} /></MotionReveal></section>
     <section className="route-feature-band"><div><p className="section-kicker light">Need a recommendation?</p><h2>Build a system around your people, locations, and entry conditions.</h2><p>Use the guided brief to share your context with a solution engineer.</p></div><Link className="button button-primary" href="/solution-builder">Build your solution <span aria-hidden="true">↗</span></Link></section>
     <SiteFooter /></main>;
 }

@@ -25,6 +25,12 @@ const faqs = [
     ],
   },
   {
+    question: 'What should Indian employers verify before switching payroll software?',
+    answer: [
+      'Run a sample payroll period using your salary structures, approved attendance and leave, earnings and deductions. Check results against your current payroll and confirm the payslip, bank file and statutory outputs required for your organisation.',
+    ],
+  },
+  {
     question: 'Can we move our existing data, and will our team receive training?',
     answer: [
       'Employee master data can be imported from Excel and agreed sources after field mapping and validation. Agree which employee records, opening balances and historical information are included, then check a sample import before moving the full dataset.',

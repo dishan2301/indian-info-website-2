@@ -13,7 +13,7 @@ export type SeoLandingPage = {
   faqs: readonly { question: string; answer: string }[];
   related: readonly { label: string; href: string }[];
   image: string;
-  schemaType: 'Product' | 'SoftwareApplication' | 'Service';
+  schemaType: 'Product' | 'SoftwareApplication' | 'Service' | 'WebPage';
 };
 
 export const seoLandingPages: readonly SeoLandingPage[] = [
@@ -164,7 +164,7 @@ export const seoLandingPages: readonly SeoLandingPage[] = [
       { question: 'Is cloud attendance suitable for factories?', answer: 'It can suit factories when shift complexity, network conditions, device placement, and review ownership are carefully assessed.' },
       { question: 'How is a multi-location rollout planned?', answer: 'Start with location and network discovery, validate a pilot, train owners, then sequence additional sites with defined support.' },
     ],
-    related: [{ label: 'Easytime Online cloud attendance', href: '/software/easytime-online' }, { label: 'Multi-location attendance planning', href: '/solutions/multi-location-attendance' }, { label: 'Workforce management software', href: '/workforce-management-software' }],
+    related: [{ label: 'Easytime Online cloud attendance', href: '/software/easytime-online' }, { label: 'Multi-location attendance automation', href: '/solutions/attendance-automation' }, { label: 'Workforce management software', href: '/workforce-management-software' }],
     image: '/campaign/hero/workforce-desktop-v2.webp', schemaType: 'SoftwareApplication',
   },
   {
@@ -259,10 +259,10 @@ export const seoLandingPages: readonly SeoLandingPage[] = [
   },
   {
     slug: 'access-control-system',
-    title: 'Access Control System for Secure Workplace Entry',
+    title: 'Biometric Access Control Systems for Workplaces',
     primaryKeyword: 'access control system',
     keywords: ['access control system', 'biometric access control', 'workplace access management', 'door access control', 'commercial access control India'],
-    description: 'Plan biometric access control systems with face or fingerprint terminals, doors, barriers, visitor workflows, and site-specific implementation support.',
+    description: 'Plan door access control with face or fingerprint readers, electric locks, user permissions and entry records for offices and industrial sites.',
     eyebrow: 'Workplace security',
     intro: [
       'An access control system manages who can enter a defined area and under what conditions. A complete design can include identity terminals, controllers, doors, locks, barriers, visitor processes, permissions, exception handling, and operating responsibility.',
@@ -282,6 +282,8 @@ export const seoLandingPages: readonly SeoLandingPage[] = [
       { question: 'Can access control use face or fingerprint authentication?', answer: 'Yes, compatible biometric terminals can support facial or fingerprint identity depending on the selected product and site design.' },
       { question: 'Can it connect to turnstiles or flap barriers?', answer: 'A compatible controller and access design can connect identity decisions with entrance equipment after electrical, safety, and workflow requirements are confirmed.' },
       { question: 'Does access control replace visitor management?', answer: 'No. Visitor management handles registration and visit workflow; access control manages physical entry. The two can be planned together.' },
+      { question: 'How do I select a door reader, controller and lock?', answer: 'Start with the door and the credential your users will present. Check that the reader and controller can communicate, that the lock suits the door and frame, and that the selected equipment supports the site’s power, exit and emergency release requirements.' },
+      { question: 'What information should a door access event record?', answer: 'Plan which doors need an audit trail and confirm the selected controller records the required user or credential, timestamp and access decision. Agree who reviews denied entries and how long records are retained.' },
       { question: 'Why is a site assessment important?', answer: 'Each entrance has different people flow, hardware, power, network, emergency, environmental, and support conditions that affect the design.' },
     ],
     related: [{ label: 'Door access control systems', href: '/door-access-control-system' }, { label: 'Visitor management systems', href: '/visitor-management-system' }, { label: 'Browse access-control products', href: '/products#access-control' }],
@@ -319,14 +321,14 @@ export const seoLandingPages: readonly SeoLandingPage[] = [
   },
   {
     slug: 'visitor-management-system',
-    title: 'Visitor Management System for Safer, Faster Check-In',
+    title: 'Visitor Management System Planning Guide',
     primaryKeyword: 'visitor management system',
     keywords: ['visitor management system', 'visitor registration software', 'digital visitor log', 'workplace visitor access', 'visitor management India'],
-    description: 'Digitize visitor registration, host coordination, check-in records, visit status, and check-out with Indian Infotech visitor management software.',
-    eyebrow: 'Visitor operations',
+    description: 'Plan a digital visitor register for your workplace. Define check-in fields, host approval, visitor badges, access rules and checkout before selecting software.',
+    eyebrow: 'Visitor management planning guide',
     intro: [
       'A visitor management system replaces an isolated paper register with a defined digital visit workflow. It helps reception and security teams coordinate registration, host communication, arrival, entry decisions, visit status, and check-out records.',
-      'Indian Infotech offers a visitor platform for workplaces that need a clearer front-desk and security process. The implementation is shaped around visitor types, approvals, privacy, entry points, host responsibility, credentials, emergency needs, and existing access systems.',
+      'Start with one actual visit and trace it from reception to departure. Write down who approves the visit, what security verifies and how staff close the record. Agree what to do if the host is unavailable, a badge is lost or visitors must evacuate.',
     ],
     features: [
       { title: 'Visitor registration', body: 'Collect the approved information needed to identify and route a visitor at arrival or preregistration.' },
@@ -344,15 +346,15 @@ export const seoLandingPages: readonly SeoLandingPage[] = [
       { question: 'Can it replace a paper visitor register?', answer: 'It can digitize the operating record, but the organization must define approved data fields, retention, privacy, fallback, and responsible users.' },
       { question: 'What should be mapped before implementation?', answer: 'Visitor categories, reception points, hosts, approvals, credentials, restricted areas, emergency processes, privacy, and check-out should be documented.' },
     ],
-    related: [{ label: 'Explore visitor management software', href: '/software/visitor-management' }, { label: 'Visitor management workflow', href: '/solutions/visitor-management' }, { label: 'Access control systems', href: '/access-control-system' }],
-    image: '/campaign/core-systems/easy-visit-desktop-v2.webp', schemaType: 'SoftwareApplication',
+    related: [{ label: 'Explore visitor management software', href: '/software/visitor-management' }, { label: 'EasyVisit on-premises visitor management system', href: '/solutions/visitor-management' }, { label: 'Access control systems', href: '/access-control-system' }],
+    image: '/campaign/core-systems/easy-visit-desktop-v2.webp', schemaType: 'WebPage',
   },
   {
     slug: 'entrance-control-system',
-    title: 'Entrance Control System for People and Vehicle Movement',
+    title: 'Entrance Control Systems for People and Vehicles',
     primaryKeyword: 'entrance control system',
     keywords: ['entrance control system', 'turnstile access control', 'speed gate system', 'flap barrier access', 'workplace entrance management'],
-    description: 'Plan flap barriers, turnstiles, boom barriers, screening, and connected access control around workplace entry flow and site conditions.',
+    description: 'Compare flap barriers, tripod and full-height turnstiles, and vehicle boom barriers for lobbies, factory gates and managed entrances.',
     eyebrow: 'Entrance management',
     intro: [
       'An entrance control system manages the physical movement of people or vehicles through a defined point. Flap barriers, tripod or full-height turnstiles, boom barriers, and screening equipment each solve a different flow and security problem.',
@@ -379,14 +381,14 @@ export const seoLandingPages: readonly SeoLandingPage[] = [
   },
   {
     slug: 'canteen-management-system',
-    title: 'Canteen Management System for Employee Meal Operations',
+    title: 'Canteen Management System Planning Guide',
     primaryKeyword: 'canteen management system',
     keywords: ['canteen management system', 'employee cafeteria management', 'cashless canteen software', 'workplace meal management', 'canteen automation India'],
-    description: 'Organize employee identification, meal entitlements, transactions, usage records, and canteen reporting with Indian Infotech software.',
+    description: 'Plan workplace canteen automation around shift meal schedules, employee eligibility, subsidies, payment modes and vendor reconciliation.',
     eyebrow: 'Workplace services',
     intro: [
       'A canteen management system helps a workplace identify employees, apply approved meal entitlements, record transactions, and review service usage. It can replace loosely controlled paper or token processes with a clearer operating record.',
-      'Indian Infotech offers biometric canteen management within its workplace software portfolio. Entitlement rules, employee identity, service points, meal periods, exceptions, reporting, devices, and reconciliation ownership are confirmed during solution design.',
+      'Before evaluating software, map a full meal period at one site. Record which employee groups are eligible, how subsidies apply, how staff handle exceptions, and which totals finance and the vendor need to reconcile.',
     ],
     features: [
       { title: 'Employee identification', body: 'Use a supported identity method to associate a meal transaction with an approved employee record.' },
@@ -404,8 +406,8 @@ export const seoLandingPages: readonly SeoLandingPage[] = [
       { question: 'Does it manage food inventory?', answer: 'The published scope emphasizes identification, entitlement, transactions, usage records, and reports. Any inventory capability must be confirmed separately.' },
       { question: 'What is needed for implementation?', answer: 'Prepare employee data ownership, meal rules, service points, identity method, exceptions, reports, rollout, and reconciliation responsibilities.' },
     ],
-    related: [{ label: 'Explore canteen management software', href: '/solutions/canteen-operations' }, { label: 'Canteen operations solution', href: '/solutions/canteen-operations' }, { label: 'Workforce management software', href: '/workforce-management-software' }],
-    image: '/campaign/core-systems/easy-canteen-desktop-v2.webp', schemaType: 'SoftwareApplication',
+    related: [{ label: 'Indian Infotech biometric canteen management system', href: '/solutions/canteen-operations' }, { label: 'Workforce management software', href: '/workforce-management-software' }],
+    image: '/campaign/core-systems/easy-canteen-desktop-v2.webp', schemaType: 'WebPage',
   },
   {
     slug: 'time-attendance-software',

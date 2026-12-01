@@ -42,7 +42,7 @@ const workforceProducts = [
 ] as const;
 
 const otherSolutionGroups = [
-  { title: 'Physical access', links: [{ label: 'Access control', href: '/solutions/physical-access-control' }, { label: 'Entrance management', href: '/solutions/entrance-management' }, { label: 'Visitor management', href: '/solutions/visitor-management' }] },
+  { title: 'Physical access', links: [{ label: 'Access control', href: '/access-control-system' }, { label: 'Entrance management', href: '/entrance-control-system' }, { label: 'Visitor management', href: '/solutions/visitor-management' }] },
   { title: 'Workplace services', links: [{ label: 'Door interlock system', href: '/solutions/door-interlock-system' }, { label: 'Canteen operations', href: '/solutions/canteen-operations' }, { label: 'Solution consultation', href: '/contact' }] },
 ] as const;
 

@@ -39,6 +39,7 @@ const questions = [
   ['How does the host know their visitor has arrived?', 'EasyVisit can send an arrival alert by SMS, email or WhatsApp. Confirm the channels and gateways your site will use during setup.'],
   ['What does security check before letting a visitor in?', 'Reception can capture a photo and ID proof, review the watchlist and print a photo badge once the visit is approved. Security verifies the pass and identity according to site policy.'],
   ['Can visitors check themselves in or use our access devices?', 'Self check-in is available through an optional kiosk module. Access-device integration is also optional. Confirm the device model, credential and connection with our team.'],
+  ['Where does EasyVisit store visitor data?', 'EasyVisit runs inside your network and stores visitor records in a locally hosted Microsoft SQL Server database. Confirm backup ownership, retention rules and which roles may access visitor data during deployment.'],
   ['Can we see who is still on site?', 'Yes. Reception and security can review active visits in the dashboard and produce an on-site visitor list for evacuation reporting. Recording checkout keeps that list current.'],
 ] as const;
 
@@ -56,7 +57,7 @@ export function VisitorManagementPage() {
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/solutions">Solutions</Link><span>/ Visitor management</span></nav>
         <p className={styles.kicker}>EasyVisit · On-premises software</p>
         <h1 id="visitor-title">Visitor Management System</h1>
-        <p>Give reception one place to register guests, get host approval, print photo badges and see who is still on site. EasyVisit runs inside your network and stores visitor records locally.</p>
+        <p>EasyVisit is an on-premises visitor management system for offices, factories and other staffed entrances. Reception can register guests, obtain host approval, print photo badges and see who is still on site.</p>
         <div className={styles.actions}><Link className={styles.primary} href="/contact?solution=visitor-management">Book an EasyVisit demo ↗</Link><a href="#visitor-journey">See how a visit works ↓</a></div>
       </div>
       <div className={`${styles.heroVisual} ${overview.heroImage}`}>

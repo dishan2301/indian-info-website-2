@@ -50,7 +50,7 @@ export function DoorInterlockPage() {
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/solutions">Solutions</Link><span>/ Door interlock system</span></nav>
         <h1 id="interlock-title">Door Interlock System</h1>
         <p className={interlock.heroLead}>Door B stays locked until Door A closes.</p>
-        <p>Control entry through two connected doors in an airlock, cleanroom or restricted area. Opening one door at a time helps maintain separation between spaces and control who enters.</p>
+        <p>A door interlocking system uses door-position sensors and a controller to manage entry through connected doors. Cleanrooms, airlocks and restricted areas use this sequence to control access and maintain separation between spaces.</p>
         <div className={styles.actions}>
           <a className={styles.primary} href="#interlock-workflow">See how it works ↓</a>
           <Link href="/contact?solution=door-interlock-system">Discuss your site ↗</Link>
@@ -91,7 +91,8 @@ export function DoorInterlockPage() {
           <strong>If a door is left open</strong>
           <p>The other door stays locked during normal operation. The controller can trigger an alarm if a door stays open beyond the configured time.</p>
         </div>
-        <p className={styles.note}>Confirm emergency release, fire-system interfaces, power-loss behaviour and accessible egress during site design.</p>
+        <p className={styles.intro}><strong>How is a door interlock used in a cleanroom?</strong> The controller checks whether the first door is closed before releasing the next. This helps maintain separation between rooms and supports the facility’s pressure-control procedure where required.</p>
+        <p className={styles.note}>Confirm emergency release, fire-system interfaces, power-loss behaviour and accessible egress during site design. <a href="/product-pdfs/door-interlock-system.pdf">Read the door interlock controller datasheet (PDF)</a>.</p>
       </div>
     </section>
 
