@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const SITE_NAME = 'Indian Infotech';
-export const SITE_ENV = process.env.NEXT_PUBLIC_SITE_ENV || 'production';
+export const SITE_ENV = process.env.VERCEL_ENV === 'preview' ? 'beta' : process.env.NEXT_PUBLIC_SITE_ENV || 'production';
 export const IS_BETA = SITE_ENV === 'beta';
 const configuredSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://indianinfotech.org').replace(/\/$/, '');
 // The explicit site environment prevents a Vercel project whose deployment

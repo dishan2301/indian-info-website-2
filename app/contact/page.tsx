@@ -3,7 +3,7 @@ import { Clock3, Mail, Phone } from 'lucide-react';
 import { EnquiryBrief } from '@/components/contact/enquiry-brief';
 import { StructuredData } from '@/components/structured-data';
 import { sanitizeQueryValue } from '@/lib/security.mjs';
-import { createPageMetadata } from '@/lib/site';
+import { absoluteUrl, createPageMetadata } from '@/lib/site';
 import { companyProfile, postalAddressSchema } from '@/lib/company-profile';
 import { PageHero } from '../_components/page-hero';
 import { SiteFooter } from '../_components/site-footer';
@@ -40,7 +40,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   ].filter(Boolean).join(' · ');
   const localBusinessSchema = {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', name: companyProfile.name,
-    url: 'https://indianinfotech.org/contact', telephone: companyProfile.phoneSchema, email: companyProfile.email,
+    url: absoluteUrl('/contact'), telephone: companyProfile.phoneSchema, email: companyProfile.email,
     address: postalAddressSchema,
     areaServed: ['Ahmedabad', 'Gujarat', 'India'],
   };
