@@ -4,6 +4,7 @@ import { products } from '../content';
 import { SiteHeader } from './site-header';
 import { SiteFooter } from './site-footer';
 import styles from './visitor-management.module.css';
+import overview from './visitor-overview.module.css';
 
 const steps = [
   ['Register the visitor', 'Capture visitor details, a photograph and ID proof. Schedule appointments with the host before arrival, or register the visitor at reception.', 'Registration received'],
@@ -24,6 +25,23 @@ const industries = [
   ['logistics', 'Warehouses & logistics', 'Coordinate delivery partners, contractors and site visits with the responsible operations team.'],
 ] as const;
 
+const capabilities = [
+  ['Registration', 'Prepare for scheduled arrivals and walk-ins.', ['Schedule an appointment with the host or register a walk-in at reception.', 'Capture a photo and ID proof. Review the watchlist before admission.', 'Use the optional kiosk for self check-in.']],
+  ['Photo badges', 'Give security a pass linked to the approved visit.', ['Print a badge with the visitor’s photo and visit details after approval.', 'Verify the pass at entry and collect reusable passes at checkout.']],
+  ['Host alerts', 'Get approval before a visitor proceeds.', ['Notify the host when a visitor arrives by SMS, email or WhatsApp.', 'Route the visit for approval and agree which messaging gateways to use during setup.']],
+  ['Live tracking', 'See who is waiting, on site or checked out.', ['Review visit status and entry and exit times from the reception and security dashboard.', 'Use role-based access to manage what staff can see across sites.']],
+  ['Reports', 'Review visit history and know who is on site.', ['Export visitor records to Excel, PDF or CSV.', 'Generate an on-site visitor list for evacuation reporting.']],
+  ['Integrations', 'Plan how EasyVisit connects to your entrance.', ['Use EasyVisit in a browser or through the Android app, with records held in local SQL Server.', 'Confirm optional access-device and kiosk compatibility before deployment.']],
+] as const;
+
+const questions = [
+  ['Can we schedule visitors before they arrive?', 'Yes. Staff can schedule an appointment with the host in advance or register a walk-in at reception. The visit follows the configured approval process in either case.'],
+  ['How does the host know their visitor has arrived?', 'EasyVisit can send an arrival alert by SMS, email or WhatsApp. Confirm the channels and gateways your site will use during setup.'],
+  ['What does security check before letting a visitor in?', 'Reception can capture a photo and ID proof, review the watchlist and print a photo badge once the visit is approved. Security verifies the pass and identity according to site policy.'],
+  ['Can visitors check themselves in or use our access devices?', 'Self check-in is available through an optional kiosk module. Access-device integration is also optional. Confirm the device model, credential and connection with our team.'],
+  ['Can we see who is still on site?', 'Yes. Reception and security can review active visits in the dashboard and produce an on-site visitor list for evacuation reporting. Recording checkout keeps that list current.'],
+] as const;
+
 const deviceOptions = [
   ['i-18', 'At controlled doors', 'Explore a door access reader for areas beyond reception when the approved visit requires controlled entry.'],
   ['ai-35', 'At identity checkpoints', 'Consider a face terminal where site policy calls for enrolled identity checks. Confirm visitor enrolment and data handling requirements.'],
@@ -33,21 +51,62 @@ const deviceOptions = [
 
 export function VisitorManagementPage() {
   return <><SiteHeader /><main className={styles.page}>
-    <section className={styles.hero}>
-      <div className={styles.heroCopy}>
+    <section className={overview.hero} aria-labelledby="visitor-title">
+      <div className={overview.heroCopy}>
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/solutions">Solutions</Link><span>/ Visitor management</span></nav>
-        <p className={styles.kicker}>EASYVISIT · ON-PREMISES VISITOR MANAGEMENT</p>
-        <h1>Every visitor.<br />Approved, welcomed,<br /><em>accounted for.</em></h1>
-        <p>EasyVisit connects visitor registration, host approval, photo badge printing and entry-exit records. Installed within your network, it keeps visitor data at your premises.</p>
-        <div className={styles.actions}><Link className={styles.primary} href="/contact?solution=visitor-management">Book an EasyVisit demo ↗</Link><a href="#visitor-journey">Follow a visit ↓</a></div>
-        <div className={styles.summary}><span>On-premises deployment</span><span>Local SQL Server storage</span><span>Web & Android access</span></div>
+        <p className={styles.kicker}>EasyVisit · On-premises software</p>
+        <h1 id="visitor-title">Visitor Management System</h1>
+        <p>Give reception one place to register guests, get host approval, print photo badges and see who is still on site. EasyVisit runs inside your network and stores visitor records locally.</p>
+        <div className={styles.actions}><Link className={styles.primary} href="/contact?solution=visitor-management">Book an EasyVisit demo ↗</Link><a href="#visitor-journey">See how a visit works ↓</a></div>
       </div>
-      <div className={styles.heroVisual}><Image src="/campaign/product-moments/visitor-management-v2.png" alt="Visitor reception and check-in at a workplace" fill priority sizes="(max-width: 850px) 100vw, 52vw" /><div className={styles.visitCard}><span>THE VISIT LIFECYCLE</span><strong>Requested → Approved → On site</strong><p>Return pass. Record departure. Close the visit.</p><b>✓ Returned / Checked out</b></div></div>
+      <div className={`${styles.heroVisual} ${overview.heroImage}`}>
+        <Image src="/campaign/product-moments/visitor-management-v2.png" alt="A visitor checking in at a workplace reception desk" fill fetchPriority="high" sizes="100vw" />
+      </div>
+    </section>
+    <nav className={overview.contents} aria-label="On this page">
+      <a href="#visitor-features">Capabilities</a>
+      <a href="#visitor-journey">Visit workflow</a>
+      <a href="#visitor-deployment">Deployment</a>
+      <a href="#visitor-faq">FAQs</a>
+    </nav>
+
+    <section className={styles.wash} aria-labelledby="features-title">
+      <div className={`${styles.section} ${overview.featureLayout}`} id="visitor-features">
+        <div>
+          <p className={styles.kicker}>EasyVisit capabilities</p>
+          <h2 id="features-title">Everything reception needs to manage a visit</h2>
+          <p className={styles.intro}>Explore what EasyVisit does for reception, hosts and security, from registering an arrival to pulling an on-site visitor list.</p>
+        </div>
+        <div className={`${overview.questions} ${overview.features}`}>
+          {capabilities.map(([title, benefit, details], index) => (
+            <details key={title} name="easyvisit-capability" open={index === 0}>
+              <summary>{title}</summary>
+              <p><strong>{benefit}</strong></p>
+              <ul>{details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+            </details>
+          ))}
+        </div>
+      </div>
     </section>
 
     <section className={styles.section} id="visitor-journey" aria-labelledby="journey-title">
-      <p className={styles.kicker}>FROM ARRIVAL TO RETURN</p><h2 id="journey-title">A clear next step for everyone.</h2><p className={styles.intro}>A suggested workflow to configure around your approval rules, reception team and security policy.</p>
-      <ol className={styles.timeline}>{steps.map(([title, description, status], index) => <li key={title}><span className={styles.number}>{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{description}</p></div><span className={styles.status}>{status}</span></li>)}</ol>
+      <p className={styles.kicker}>VISIT WORKFLOW</p><h2 id="journey-title">From appointment to checkout</h2><p className={styles.intro}>A suggested workflow to configure around your approval rules, reception team and security policy.</p>
+      <figure className={overview.journeyFigure}>
+        <Image
+          src="/campaign/solutions/visitor-journey.webp"
+          alt="A visitor registers at reception, receives a badge after host approval, attends a meeting and returns the badge before leaving."
+          width={2172}
+          height={724}
+          sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1280px) calc(100vw - 48px), 1232px"
+        />
+        <figcaption className={overview.journeyStages}>
+          <span>Register</span>
+          <span>Approve &amp; badge</span>
+          <span>Meet the host</span>
+          <span>Check out</span>
+        </figcaption>
+      </figure>
+      <ol className={`${styles.timeline} ${overview.journey}`} role="list">{steps.map(([title, description, status], index) => <li key={title}><span className={styles.number} aria-hidden="true">{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div><span className={styles.status}>{status}</span></li>)}</ol>
     </section>
 
     <section className={styles.wash} aria-labelledby="visibility-title"><div className={styles.section}><p className={styles.kicker}>KEEP THE DAILY RECORD CLEAR</p><h2 id="visibility-title">Know who is waiting, on site, or returned.</h2><div className={styles.detailGrid}>
@@ -55,18 +114,6 @@ export function VisitorManagementPage() {
       <article><h3>Hosts & authorities</h3><p>Schedule appointments, receive arrival alerts by SMS, email or WhatsApp, and approve visits through the host-based workflow.</p></article>
       <article><h3>Visit records</h3><p>Generate visitor reports and export records in Excel, PDF or CSV. Produce an instant list of visitors on site for emergency evacuation reporting.</p></article>
     </div></div></section>
-
-    <section className={styles.section} aria-labelledby="features-title">
-      <p className={styles.kicker}>EASYVISIT CAPABILITIES</p><h2 id="features-title">From a scheduled visit to a live site overview.</h2>
-      <div className={styles.detailGrid}>
-        <article><h3>Registration & photo badges</h3><p>Capture personal details, a photograph and ID proof, then print a badge with the photo and visit details.</p></article>
-        <article><h3>Blacklist & watchlist</h3><p>Maintain a blacklist or watchlist to help security identify and monitor unwanted visitors.</p></article>
-        <article><h3>Multiple locations</h3><p>Manage visitor activity centrally across multiple office locations with multi-site support.</p></article>
-        <article><h3>Browser & Android access</h3><p>Admin and security teams can use the web interface or Android app for visitor check-in and monitoring.</p></article>
-        <article><h3>Role-based access</h3><p>Control system access through role-based access control (RBAC), with data stored locally at your premises.</p></article>
-        <article><h3>Optional self check-in</h3><p>Add the self check-in kiosk module when visitors need to register themselves at reception.</p></article>
-      </div>
-    </section>
 
     <section className={styles.wash} aria-labelledby="package-title"><div className={styles.section}>
       <p className={styles.kicker}>THE EASYVISIT PACKAGE</p><h2 id="package-title">Software and reception essentials, together.</h2>
@@ -78,9 +125,14 @@ export function VisitorManagementPage() {
       <p className={styles.note}>Access device integration and the self check-in kiosk module are optional. Confirm the selected hardware, modules and licensing scope in your proposal.</p>
     </div></section>
 
-    <section className={styles.section} aria-labelledby="deployment-title">
-      <p className={styles.kicker}>DEPLOYMENT & SYSTEM REQUIREMENTS</p><h2 id="deployment-title">Hosted inside your network. Ready for your team.</h2>
+    <section className={styles.section} id="visitor-deployment" aria-labelledby="deployment-title">
+      <p className={styles.kicker}>DEPLOYMENT & SYSTEM REQUIREMENTS</p><h2 id="deployment-title">What EasyVisit needs to run on site</h2>
       <p className={styles.intro}>EasyVisit is a browser-accessible application with local data storage and an Android app for check-in and monitoring. It supports the latest versions of Google Chrome and Microsoft Edge.</p>
+      <div className={`${styles.detailGrid} ${overview.deployment}`}>
+        <article><h3>Reception and security</h3><p>Staff use a browser or the Android app to check people in. A camera captures photographs and the badge printer issues passes at reception.</p></article>
+        <article><h3>On-site application and records</h3><p>The EasyVisit application runs within your network and writes visit records to your local Microsoft SQL Server. Role-based access controls who can view or manage those records.</p></article>
+        <article><h3>Notifications and entry hardware</h3><p>Host alerts use the configured notification gateway. Confirm internet access for messaging and review any optional kiosk or access-device connection before installation.</p></article>
+      </div>
       <dl className={styles.specifications}>
         {[['Deployment', 'On-premises, installed within the client’s network'], ['Database', 'Microsoft SQL Server, hosted locally'], ['Processor', 'Intel i7 (latest generation) or Xeon (4+ cores)'], ['Memory', '32 GB DDR4 RAM'], ['Storage', '1 TB SSD'], ['Operating system', 'Windows 11 Pro / Windows Server 2022 (or latest)'], ['Internet & gateway', 'Internet required for SMS and email notifications; gateway provided by the client']].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl>
@@ -94,6 +146,18 @@ export function VisitorManagementPage() {
       if (!product?.image) return null;
       return <article className={styles.deviceCard} key={slug}><Link href={`/products/${slug}`} className={styles.deviceImage}><Image src={product.image} alt={product.name} fill sizes="(max-width: 600px) 85vw, (max-width: 1000px) 40vw, 22vw" /></Link><p className={styles.kicker}>{label}</p><h3>{product.name}</h3><p>{description}</p><Link className={styles.textLink} href={`/products/${slug}`}>Explore device ↗</Link></article>;
     })}</div><p className={styles.note}>The package includes a 10-inch Android display, web camera and badge printer. Access device integration is optional; confirm the supported model and connection for any additional entrance hardware.</p></div></section>
+
+    <section className={styles.section} id="visitor-faq" aria-labelledby="visitor-faq-title">
+      <h2 id="visitor-faq-title">Frequently asked questions</h2>
+      <div className={overview.questions}>
+        {questions.map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
 
     <section className={styles.section}><div className={styles.cta}><div><p className={styles.kicker}>PLAN YOUR RECEPTION & GATE</p><h2>Who approves a visit at your site?</h2><p>Tell us about your reception, office locations and host approval process. We’ll review the EasyVisit package, your local server and notification gateways, plus any optional kiosk or access-device integration.</p></div><div className={styles.ctaActions}><Link className={styles.primary} href="/contact?solution=visitor-management">Discuss your requirements ↗</Link><Link href="/software/visitor-management">Explore visitor software ↗</Link></div></div></section>
   </main><SiteFooter /></>;
