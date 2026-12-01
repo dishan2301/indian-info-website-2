@@ -1,4 +1,5 @@
 import { SITE_URL } from '@/lib/site';
+import { solutionGuides } from '../solution-guides';
 
 export const dynamic = 'force-static';
 
@@ -25,6 +26,12 @@ export function GET() {
 - [Door interlock system](${SITE_URL}/solutions/door-interlock-system): Door sequencing for cleanrooms, airlocks and restricted areas.
 - [Biometric canteen management](${SITE_URL}/solutions/canteen-operations): Employee meal eligibility, prepaid and postpaid transactions, and consumption reporting.
 - [Solution consultation](${SITE_URL}/contact): Demo and quote enquiries for Indian Infotech in Ahmedabad.
+
+## Illustrated buyer guides
+${solutionGuides.map(guide => `- [${guide.title}](${SITE_URL}${guide.path}): ${guide.summary}`).join('\n')}
+
+## When to use these pages
+Use the buyer guides to explain a workplace workflow, compare equipment choices, or prepare for a demo. Use the linked product page or datasheet to check a specific model or capability. Use the site brief guide to gather deployment requirements before contacting Indian Infotech.
 
 ## Guidance
 Use the published product, software, industry, resource, and insight pages as the source of truth. Product compatibility, pricing, implementation timelines, integrations, and customer outcomes require confirmation through the contact route.

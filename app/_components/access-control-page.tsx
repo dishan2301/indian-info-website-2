@@ -1,3 +1,4 @@
+import { SolutionGuideLink } from './solution-guide-page';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Fingerprint, KeyRound, ListChecks, ShieldCheck } from 'lucide-react';
@@ -66,5 +67,6 @@ export function AccessControlPage({ page }: { page: SeoLandingPage }) {
     </section>
 
     <section className={styles.accessBand}><div className={`${styles.section} ${styles.end}`}><div><h2>Bring your door and gate plan</h2><p>Share entry points, user groups, working hours and existing equipment so we can scope the system.</p></div><Link className={styles.button} href="/contact?solution=access-control-system">Request a site consultation <ArrowUpRight size={17} aria-hidden="true" /></Link></div></section>
-  </main><SiteFooter /></>;
+  <SolutionGuideLink id="access" />
+    </main><SiteFooter /></>;
 }

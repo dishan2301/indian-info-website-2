@@ -1,3 +1,4 @@
+import { SolutionGuideLink } from '../_components/solution-guide-page';
 import type { Metadata } from 'next';
 import { Clock3, Mail, Phone } from 'lucide-react';
 import { EnquiryBrief } from '@/components/contact/enquiry-brief';
@@ -69,7 +70,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         <div className="section-heading"><p className="section-kicker">Buyer FAQ</p><h2 id="buyer-faq-title">Pricing, timing, and integration questions.</h2></div>
         <div>{buyerFaqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
       </section>
-      <SiteFooter />
+      <SolutionGuideLink id="consultation" />
+    <SiteFooter />
     </main>
   );
 }

@@ -8,6 +8,8 @@ import { PageHero } from '../../_components/page-hero';
 import { SiteFooter } from '../../_components/site-footer';
 import { SiteHeader } from '../../_components/site-header';
 import { insights } from '../content';
+import { SolutionGuidePage, solutionGuideMetadata } from '../../_components/solution-guide-page';
+import { solutionGuides } from '../../solution-guides';
 import { getPublishedInsight } from '@/lib/sanity/content';
 import { PortableText } from 'next-sanity';
 
@@ -18,6 +20,8 @@ export function generateStaticParams() { return insights.map((article) => ({ slu
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const guide = solutionGuides.find(item => item.path === `/insights/${slug}`);
+  if (guide) return solutionGuideMetadata(guide);
   const cmsArticle = await getPublishedInsight(slug);
   if (cmsArticle) return createPageMetadata({ title: cmsArticle.seo?.title || cmsArticle.title, description: cmsArticle.seo?.description || cmsArticle.summary, path: `/insights/${slug}`, image: cmsArticle.mainImage?.asset?.url || null, type: 'article', noIndex: cmsArticle.seo?.noIndex === true || !cmsArticle.body?.length });
   const article = insights.find((item) => item.slug === slug);
@@ -26,6 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function InsightPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const guide = solutionGuides.find(item => item.path === `/insights/${slug}`);
+  if (guide) return <SolutionGuidePage guide={guide} technicalArticle={guide.id === 'interlock' ? insights.find(item => item.slug === slug) : undefined} />;
   const cmsArticle = await getPublishedInsight(slug);
   if (cmsArticle) {
     const image = cmsArticle.mainImage?.asset?.url;

@@ -1,3 +1,4 @@
+import { SolutionGuideLink } from '../_components/solution-guide-page';
 import Link from 'next/link';
 import { DeviceFeatureBridge } from './device-feature-bridge';
 import { ClientTrustRail } from './client-trust-rail';
@@ -55,7 +56,8 @@ export default function HrmsPayrollPage() {
         }))}
       />
       <HrmsFaq />
-      <SiteFooter />
+      <SolutionGuideLink id="payroll" />
+    <SiteFooter />
     </main>
   );
 }

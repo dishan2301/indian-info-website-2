@@ -1,3 +1,4 @@
+import { SolutionGuideLink } from './solution-guide-page';
 import Image from 'next/image';
 import Link from 'next/link';
 import { products } from '../content';
@@ -161,5 +162,6 @@ export function VisitorManagementPage() {
     </section>
 
     <section className={styles.section}><div className={styles.cta}><div><p className={styles.kicker}>PLAN YOUR RECEPTION & GATE</p><h2>Who approves a visit at your site?</h2><p>Tell us about your reception, office locations and host approval process. We’ll review the EasyVisit package, your local server and notification gateways, plus any optional kiosk or access-device integration.</p></div><div className={styles.ctaActions}><Link className={styles.primary} href="/contact?solution=visitor-management">Discuss your requirements ↗</Link><Link href="/software/visitor-management">Explore visitor software ↗</Link></div></div></section>
-  </main><SiteFooter /></>;
+  <SolutionGuideLink id="visitor" />
+    </main><SiteFooter /></>;
 }

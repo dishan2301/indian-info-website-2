@@ -1,3 +1,4 @@
+import { SolutionGuideLink } from './solution-guide-page';
 import Image from 'next/image';
 import Link from 'next/link';
 import { products } from '../content';
@@ -132,5 +133,6 @@ export function DoorInterlockPage() {
       </div>
     </section>
     <section className={styles.section}><div className={styles.cta}><div><p className={styles.kicker}>LET’S REVIEW YOUR SITE</p><h2>Bring your doorway plan.<br />We’ll map the sequence.</h2><p>Tell us about the connected areas, door count and existing entry equipment. Our team can review the workflow and suitable hardware with you.</p></div><div className={styles.ctaActions}><Link className={styles.primary} href="/contact?solution=door-interlock-system">Discuss your requirements ↗</Link><Link href="/products">Explore the product catalogue ↗</Link></div></div></section>
-  </main><SiteFooter /></>;
+  <SolutionGuideLink id="interlock" />
+    </main><SiteFooter /></>;
 }

@@ -1,3 +1,4 @@
+import { SolutionGuideLink } from '../../_components/solution-guide-page';
 import { readFileSync } from 'node:fs';
 import type { Metadata } from 'next';
 import Script from 'next/script';
@@ -18,7 +19,7 @@ export function generateStaticParams() { return solutionProfiles.map((item) => (
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  if (slug === 'canteen-operations') return createPageMetadata({ title: 'Biometric Canteen Management System', description: 'Manage employee meal entitlements, prepaid and postpaid transactions, canteen subsidies and consumption reports across workplace locations.', path: '/solutions/canteen-operations', image: '/campaign/core-systems/easy-canteen-desktop-v2.webp' });
+  if (slug === 'canteen-operations') return createPageMetadata({ title: 'Biometric Canteen Management System | Easy Canteen', description: 'Manage canteen locations, vendors, menu calendars, pricing rules and pre-orders with Easy Canteen. Configure kiosks, printers and meal-serving rules.', path: '/solutions/canteen-operations', image: '/campaign/core-systems/easy-canteen-desktop-v2.webp' });
   if (slug === 'door-interlock-system') return createPageMetadata({ title: 'Door Interlock System', description: 'Plan a door interlocking system for cleanrooms, airlocks and restricted areas with door-position sensors and one-door-at-a-time release.', path: '/solutions/door-interlock-system', image: '/campaign/core-systems/door-interlock-airlock-entry.webp' });
   if (slug === 'visitor-management') return createPageMetadata({ title: 'EasyVisit Visitor Management System', description: 'EasyVisit is an on-premises visitor management system for guest registration, host approvals, photo badges, live check-in and checkout, and visitor reports.', path: '/solutions/visitor-management', image: '/campaign/product-moments/visitor-management-v2.png' });
   return slug === 'attendance-automation' ? createPageMetadata({ title: 'Biometric Attendance Software | EasyTime Online', description: 'Automate employee time and attendance with EasyTime Online. Connect biometric punches, shift review, attendance approvals, reports and payroll inputs.', path: '/solutions/attendance-automation', image: '/campaign/solutions/attendance-desktop-v2.webp' }) : {};
@@ -54,6 +55,7 @@ export default async function SolutionDetailPage({ params }: { params: Promise<{
     <EasytimeContactScript />
     <EasytimeScript />
     <EasytimePhoneTourScript />
+    <SolutionGuideLink id="attendance" />
     <SiteFooter />
   </>;
 }

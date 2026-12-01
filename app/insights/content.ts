@@ -1,3 +1,5 @@
+import { guideAsset, solutionGuides } from '../solution-guides';
+
 export type Insight = {
   slug: string;
   category: 'Blog' | 'Company update';
@@ -14,6 +16,15 @@ export type Insight = {
 };
 
 export const insights: readonly Insight[] = [
+  ...solutionGuides.filter(guide => guide.id === 'entrance' || guide.id === 'consultation').map((guide): Insight => ({
+    slug: guide.path.split('/').at(-1)!,
+    category: 'Blog',
+    date: '1 December 2026',
+    title: guide.title,
+    summary: guide.summary,
+    image: guideAsset(guide, 'scene'),
+    sections: guide.workflow.map(({ title, detail }) => ({ title, body: detail })),
+  })),
   {
     slug: 'contract-workforce-management-auditable-model',
     category: 'Blog',
@@ -48,9 +59,9 @@ export const insights: readonly Insight[] = [
     slug: 'biometric-access-control-door-interlock-design',
     category: 'Blog',
     date: '24 September 2026',
-    title: 'Biometric Access Control & Door Interlocks: A Risk-Based Design Guide',
+    title: 'How a door interlock works in an airlock',
     summary: 'A technical guide to connecting identity readers, access policy, door interlocking, emergency release and event review in controlled workplace environments.',
-    image: '/campaign/product-moments/door-interlock-v1.png',
+    image: '/generated/guides/interlock-scene.webp',
     researchNote: 'The design discussion synthesizes NIST’s facility-access and log-management guidance with worker-data and Indian privacy references. NIST SP 800-116 concerns US federal PIV credentials; it is used here as a risk-based design reference, not as an Indian compliance standard or a claim that a listed product is PIV-certified.',
     keyTakeaways: ['Separate identity verification, access authorization and door-control state.', 'Write down safe behavior for power, network, sensor, fire-alarm and emergency-release conditions before installation.', 'Test interlock logic and egress with the actual doors and life-safety design.', 'Use the least intrusive credential that meets assessed risk, and define an accessible fallback.'],
     sources: [

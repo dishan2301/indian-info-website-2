@@ -6,6 +6,7 @@ import { SiteFooter } from '../_components/site-footer';
 import { SiteHeader } from '../_components/site-header';
 import { RouteCardGrid } from '../_components/enterprise-route';
 import { MotionReveal } from '../_components/motion-reveal';
+import { solutionGuides } from '../solution-guides';
 import { solutionProfiles } from '../content';
 import { solutionMedia } from '../route-media';
 import styles from '../discovery-pages.module.css';
@@ -32,6 +33,12 @@ export default function SolutionsPage() {
       { title: 'HR & Payroll Software', description: 'Manage employee records, attendance, leave, payroll and employee self-service in one cloud HRMS.', href: '/hrms-payroll', eyebrow: 'Workforce operations' },
       { title: 'Solution Consultation', description: 'Share your sites, devices and workflow with Indian Infotech in Ahmedabad for a guided demo or scoped quote.', href: '/contact', eyebrow: 'Workplace services' },
     ]} /></MotionReveal></section>
+    <section className="section" id="buyer-guides" aria-labelledby="buyer-guides-title">
+      <div className="section-heading"><h2 id="buyer-guides-title">Buyer guides</h2><p>Follow a workplace workflow and see what to check before choosing a system.</p></div>
+      {(['Workforce operations', 'Physical access', 'Workplace services'] as const).map(group => <div key={group} className="seo-related">
+        <h3>{group}</h3><div className="route-link-list">{solutionGuides.filter(guide => guide.group === group).map(guide => <Link key={guide.id} href={guide.path}>{guide.title}<span aria-hidden="true">↗</span></Link>)}</div>
+      </div>)}
+    </section>
     <section className="route-feature-band"><div><p className="section-kicker light">Need a recommendation?</p><h2>Build a system around your people, locations, and entry conditions.</h2><p>Use the guided brief to share your context with a solution engineer.</p></div><Link className="button button-primary" href="/solution-builder">Build your solution <span aria-hidden="true">↗</span></Link></section>
     <SiteFooter /></main>;
 }

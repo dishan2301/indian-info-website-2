@@ -8,6 +8,8 @@ import { SiteFooter } from '../_components/site-footer';
 import { SiteHeader } from '../_components/site-header';
 import { seoLandingPages } from '../seo-landing-content';
 import { AccessControlPage } from '../_components/access-control-page';
+import { SolutionGuidePage, solutionGuideMetadata } from '../_components/solution-guide-page';
+import { solutionGuides } from '../solution-guides';
 import { EntranceControlPage } from '../_components/entrance-control-page';
 
 type SeoPageProps = { params: Promise<{ seo: string }> };
@@ -18,14 +20,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: SeoPageProps): Promise<Metadata> {
   const { seo } = await params;
+  const guide = solutionGuides.find(item => item.path === `/${seo}`);
   const page = seoLandingPages.find((item) => item.slug === seo);
+  if (guide) return solutionGuideMetadata(guide);
   if (!page) return {};
   return createPageMetadata({ title: page.title, description: page.description, path: `/${page.slug}`, image: page.image, keywords: page.keywords });
 }
 
 export default async function SeoLandingPage({ params }: SeoPageProps) {
   const { seo } = await params;
+  const guide = solutionGuides.find(item => item.path === `/${seo}`);
   const page = seoLandingPages.find((item) => item.slug === seo);
+  if (guide) return <SolutionGuidePage guide={guide} faqs={page?.faqs} />;
   if (!page) notFound();
   if (seo === 'entrance-control-system') return <EntranceControlPage />;
 
