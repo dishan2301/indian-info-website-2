@@ -1,5 +1,7 @@
+import type { SolutionGuideId } from './solution-guide-details';
+
 export type SolutionGuide = {
-  id: string;
+  id: SolutionGuideId;
   group: 'Workforce operations' | 'Physical access' | 'Workplace services';
   path: string;
   product: { href: string; label: string };

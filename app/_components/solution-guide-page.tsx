@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen } from 'lucide-react';
 import { StructuredData } from '@/components/structured-data';
 import { absoluteUrl, createPageMetadata } from '@/lib/site';
 import { guideAsset, solutionGuides, type SolutionGuide } from '../solution-guides';
+import { guideDetails } from '../solution-guide-details';
 import type { Insight } from '../insights/content';
 import { SiteHeader } from './site-header';
 import { SiteFooter } from './site-footer';
@@ -11,6 +12,7 @@ import styles from './solution-guide.module.css';
 
 const contents = [
   ['workflow', 'How it works'],
+  ['details', 'System details'],
   ['handoff', 'Systems and roles'],
   ['example', 'Worked example'],
   ['compare', 'Compare setups'],
@@ -39,6 +41,7 @@ export function SolutionGuidePage({ guide, technicalArticle, faqs }: {
   faqs?: readonly { question: string; answer: string }[];
 }) {
   const next = solutionGuides.find(item => item.id === guide.next);
+  const detail = guideDetails[guide.id];
   const scene = guideAsset(guide, 'scene');
   const workflow = guideAsset(guide, 'workflow');
   const references = [...new Map([
@@ -91,6 +94,25 @@ export function SolutionGuidePage({ guide, technicalArticle, faqs }: {
                 <div className={styles.stepBody}><span className={styles.stepNumber} aria-hidden="true">{index + 1}</span><h3>{title}</h3><p>{detail}</p></div>
               </li>)}
             </ol>
+            <h3 className={styles.processTitle}>{detail.title}</h3>
+            <ol className={styles.process} role="list">
+              {detail.stages.map((stage, index) => <li key={stage}>
+                <span className={styles.stepNumber} aria-hidden="true">{index + 1}</span>{stage}
+              </li>)}
+            </ol>
+          </section>
+
+          <section id="details" aria-labelledby="details-title">
+            <h2 id="details-title">System details</h2>
+            <figure className={styles.systemMap}>
+              <figcaption>Typical systems and handoffs</figcaption>
+              <ol className={styles.handoffs} role="list">
+                {detail.systems.map(system => <li key={system}>{system}</li>)}
+              </ol>
+            </figure>
+            <div className={styles.guideTopics}>
+              {detail.topics.map(([title, description]) => <div key={title}><h3>{title}</h3><p>{description}</p></div>)}
+            </div>
           </section>
 
           <section id="handoff" aria-labelledby="handoff-title">
@@ -120,6 +142,9 @@ export function SolutionGuidePage({ guide, technicalArticle, faqs }: {
 
           <section id="demo" className={styles.demo} aria-labelledby="demo-title">
             <h2 id="demo-title">What to check in a demo</h2><p>{guide.demo}</p>
+            <dl className={styles.acceptance}>
+              {detail.tests.map(([scenario, expected]) => <div key={scenario}><dt>{scenario}</dt><dd>{expected}</dd></div>)}
+            </dl>
             <Link className={styles.heroLink} href={guide.product.href}>{guide.product.label} <ArrowRight aria-hidden="true" size={17} /></Link>
           </section>
 
@@ -136,6 +161,8 @@ export function SolutionGuidePage({ guide, technicalArticle, faqs }: {
           <section id="references" aria-labelledby="references-title" className={styles.references}>
             <h2 id="references-title">Sources and next steps</h2>
             <ul>{references.map(({ href, title }) => <li key={href}><a href={href}>{title}</a></li>)}</ul>
+            <h3>Further reading for buyer comparisons</h3>
+            <ul>{detail.references.map(([title, href]) => <li key={href}><a href={href}>{title}</a></li>)}</ul>
             {next && <div><span>Related buyer guide</span><Link className={styles.textLink} href={next.path}>{next.title} <ArrowRight aria-hidden="true" size={16} /></Link></div>}
           </section>
         </div>

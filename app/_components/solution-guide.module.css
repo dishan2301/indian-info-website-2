@@ -76,3 +76,34 @@
   .guideLink { flex-wrap: wrap; }
   .guideLink > a { margin-left: 38px; }
 }
+
+.process {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 16px;
+  margin: 24px 0 32px;
+  padding: 0;
+  list-style: none;
+}
+.process li {
+  padding-top: 12px;
+  border-top: 2px solid var(--guide-border);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.systemMap { margin: 0 0 32px; }
+.systemMap figcaption { color: var(--guide-ink); font-size: 16px; font-weight: 700; }
+.systemMap .handoffs { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }
+.guideTopics { max-width: 76ch; }
+.guideTopics > div + div { margin-top: 24px; }
+.guideTopics p { margin: 0; }
+.acceptance { display: grid; gap: 12px; margin-block: 24px; }
+.acceptance > div { padding-top: 12px; border-top: 1px solid var(--guide-border); }
+.acceptance dt { font-weight: 700; }
+.acceptance dd { margin: 4px 0 0; }
+
+@media (max-width: 760px) {
+  .systemMap .handoffs { grid-template-columns: 1fr; }
+}
+.workflow .processTitle { margin-top: 36px; }
+.workflow .process { margin-bottom: 0; }
