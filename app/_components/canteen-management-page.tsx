@@ -20,17 +20,50 @@ const canteenFeatures = [
   { title: 'Roles, approvals and reporting', description: 'Manage user roles, data policies and approval flows in Admin. Use Accounts and Reports to review operations.' },
 ];
 
+const canteenImages = '/campaign/solutions/canteen';
+
+const employeeSteps = [
+  { image: 'view-menu', title: 'Check the menu', description: 'See what the canteen is serving. Place a pre-order if your site offers one.' },
+  { image: 'verify-identity', title: 'Identify at the counter', description: 'Use the configured biometric terminal to identify yourself when you arrive.' },
+  { image: 'collect-meal', title: 'Collect your meal', description: 'The counter checks the current serving window and your meal eligibility before serving.' },
+  { image: 'record-charge', title: 'Record the charge', description: 'The meal is recorded against your prepaid balance or added to your postpaid charges, according to site policy.' },
+];
+
+const adminSteps = [
+  { image: 'set-up-sites', title: 'Set up sites and people', description: 'Add locations, companies, departments, employees and guests. Assign a vendor to each canteen.' },
+  { image: 'plan-menus', title: 'Plan menus and pre-orders', description: 'Build meals from individual items and schedule them around closures, holidays and pre-order windows.' },
+  { image: 'set-serving-rules', title: 'Set meal and serving rules', description: 'Define prices, subsidies, eligibility, serving times and order flows for each site.' },
+  { image: 'prepare-counters', title: 'Prepare the counters', description: 'Configure the terminal, kiosk, display and printer records. Use DMS sync as applicable to the setup.' },
+  { image: 'review-activity', title: 'Review meal activity', description: 'Use Accounts and Reports to review transactions. Set roles and approval flows for the people responsible.' },
+  { image: 'reconcile-charges', title: 'Reconcile with finance', description: 'Compare recorded meals and charges with the caterer. Confirm the payroll or ERP export where configured.' },
+];
+
+function CanteenWorkflow({ title, steps, variant }: {
+  title: string;
+  steps: typeof employeeSteps;
+  variant: 'employee' | 'admin';
+}) {
+  return <div className={styles.canteenWorkflow}>
+    <h3>{title}</h3>
+    <ol className={styles.canteenSteps} data-variant={variant} role="list">
+      {steps.map(({ image, title, description }, index) => (
+        <li key={image}>
+          <div className={styles.canteenStepImage}>
+            <Image src={`${canteenImages}/${image}.webp`} alt="" fill sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 900px) 46vw, 390px" />
+            <span aria-hidden="true">{index + 1}</span>
+          </div>
+          <div className={styles.canteenStepCopy}><h4>{title}</h4><p>{description}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>;
+}
+
 export function CanteenOperationsPage() {
   const software = softwarePlatforms.find((item) => item.slug === 'canteen-management');
   if (!software) notFound();
   const media = softwareMedia[software.slug];
   const softwareSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Easy Canteen', description: 'Canteen management software for organising locations, vendors, menus, pricing, serving rules, pre-order schedules and counter equipment.', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', featureList: canteenFeatures.map(feature => feature.title), url: absoluteUrl('/solutions/canteen-operations'), provider: { '@type': 'Organization', name: 'Indian Infotech', url: absoluteUrl('/') } };
-  const workflowDetails = [
-    'The employee verifies their identity at the configured biometric terminal.',
-    'Check the meal period and the employee’s eligibility under the approved meal and subsidy rules.',
-    'Record the meal against the selected prepaid or postpaid workflow.',
-    'Review consumption reports and check totals with the canteen operator and finance. Confirm any payroll or ERP export separately.',
-  ];
   const softwareFaqs = [
     { question: 'How does a biometric canteen management system work?', answer: 'The employee identifies at a biometric terminal. The system checks which meal they can claim, records the transaction and gives canteen staff consumption records to reconcile.' },
     { question: 'Can we use prepaid or postpaid meal payments?', answer: 'The published scope includes both prepaid and postpaid transactions. Confirm the selected payment mode, meal rules and subsidy setup for your locations.' },
@@ -72,14 +105,26 @@ export function CanteenOperationsPage() {
         <h2 id="canteen-features">What you can manage in Easy Canteen</h2>
         <p>Set up the canteen and the people it serves, then organise menus, orders and the equipment at each counter.</p>
       </div>
+      <Image
+        className={styles.canteenOverviewImage}
+        src={`${canteenImages}/operations-overview.webp`}
+        alt="An Easy Canteen illustration showing the admin workstation, biometric terminal, serving counter, point of sale and dining area."
+        width={1280}
+        height={720}
+        sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 1100px) calc(100vw - 48px), 1040px"
+      />
       <div className={styles.columns}>
         {canteenFeatures.map(({ title, description }) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}
       </div>
     </section>
 
     <section className={styles.section} id="canteen-workflow" aria-labelledby="meal-title">
-      <div className={styles.splitHeading}><h2 id="meal-title">From the lunch counter to the monthly report</h2><p>A typical shift lunch starts with an employee check and ends with a meal record the caterer and finance team can review.</p></div>
-      <ol className={styles.flow} role="list">{software.workflow.map((step, index) => <li key={step}><span className={styles.stepNumber} aria-hidden="true">{index + 1}</span><h3>{step}</h3><p>{workflowDetails[index]}</p></li>)}</ol>
+      <div className={styles.splitHeading}>
+        <h2 id="meal-title">From menu planning to meal reconciliation</h2>
+        <p>See how employees can collect a meal and how admins plan service, manage the counter and reconcile charges.</p>
+      </div>
+      <CanteenWorkflow title="Employee meal workflow" steps={employeeSteps} variant="employee" />
+      <CanteenWorkflow title="Admin and canteen operator workflow" steps={adminSteps} variant="admin" />
     </section>
 
     <section className={styles.mealBand} aria-labelledby="meal-policy-title"><div className={`${styles.section} ${styles.mealLayout}`}>

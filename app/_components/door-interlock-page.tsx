@@ -7,7 +7,7 @@ import { SiteFooter } from './site-footer';
 import styles from './visitor-management.module.css';
 import interlock from './door-interlock.module.css';
 
-const workflowImage = '/campaign/core-systems/door-interlock-workflow-v2.webp';
+const workflowImage = '/campaign/core-systems/door-interlock-workflow-door-c-open.webp';
 const journey = [
   ['Door A opens', 'Once access is approved and Door B is confirmed closed, the controller releases Door A.'],
   ['Door B stays locked', 'The person enters the airlock. Door B stays locked while Door A is open.'],
@@ -58,7 +58,7 @@ export function DoorInterlockPage() {
         </div>
       </div>
       <div className={interlock.heroVisual}>
-        <Image className={interlock.sectionImage} src="/campaign/core-systems/door-interlock-airlock-entry.webp" alt="At a cleanroom airlock entrance, a hand holds an access card by the open first door. The second door ahead stays closed with its red indicator lit." width={1536} height={1024} fetchPriority="high" sizes="(max-width: 850px) calc(100vw - 40px), 50vw" />
+        <Image className={interlock.sectionImage} src="/campaign/core-systems/door-interlock-airlock-touchless.webp" alt="A gloved hand hovers near the no-touch switch by the open cleanroom door. The second door has its own switch and stays closed under a red status light." width={1536} height={1024} fetchPriority="high" sizes="(max-width: 850px) calc(100vw - 40px), 50vw" />
       </div>
     </section>
 
@@ -67,9 +67,9 @@ export function DoorInterlockPage() {
         <p className={styles.kicker}>WHY USE AN INTERLOCK?</p>
         <h2 id="purpose-title">Keep connected doors from opening together.</h2>
         <p className={styles.intro}>An interlock uses door-position feedback to hold one door secured while another is open. In an airlock or gowning room, opening doors in sequence helps maintain the separation between areas and supports pressure control where the facility requires it.</p>
-        <p className={styles.intro}>At a restricted entrance, the same sequence controls how people move between checkpoints. A reader or request button can start the sequence, depending on the entry rules.</p>
+        <p className={styles.intro}>At a restricted entrance, the same sequence controls how people move between checkpoints. A no-touch request switch lets staff start the door sequence by holding a hand near the sensor.</p>
       </div>
-      <Image className={interlock.sectionImage} src="/campaign/product-moments/door-interlock-v1.png" alt="A cleanroom worker approaching a controlled doorway with a status indicator" width={1672} height={941} sizes="(max-width: 850px) 100vw, 50vw" />
+      <Image className={interlock.sectionImage} src="/campaign/core-systems/door-interlock-cleanroom-touchless.webp" alt="A cleanroom worker holds a gloved hand near a wall-mounted no-touch switch. Both airlock doors have matching switches." width={1672} height={941} sizes="(max-width: 850px) 100vw, 50vw" />
     </section>
 
     <section className={`${styles.wash} ${interlock.workflow}`} id="interlock-workflow" aria-labelledby="workflow-title">
@@ -77,9 +77,10 @@ export function DoorInterlockPage() {
         <p className={styles.kicker}>HOW IT WORKS</p>
         <h2 id="workflow-title">One door opens at a time.</h2>
         <figure className={interlock.workflowFigure}>
-          <Image className={interlock.sectionImage} src={workflowImage} alt="An airlock between the outside entrance at Door A and the secure room at Door B. Door A is open while Door B is locked." width={1920} height={1080} sizes="(max-width: 1280px) calc(100vw - 48px), 1232px" />
-          <figcaption><a href={workflowImage}>View full-size diagram <span aria-hidden="true">↗</span></a></figcaption>
+          <Image className={interlock.sectionImage} src={workflowImage} alt="Cleanroom workers move from right to left through connected rooms. Door C is open under a green light while doors A, B and D are closed under red lights." width={1644} height={957} sizes="(max-width: 1280px) calc(100vw - 48px), 1232px" />
+          <figcaption><a href={workflowImage}>View full-size cleanroom illustration <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
+        <h3>Two-door interlock sequence</h3>
         <ol className={interlock.steps} role="list">
           {journey.map(([title, description], index) => (
             <li key={title}>
