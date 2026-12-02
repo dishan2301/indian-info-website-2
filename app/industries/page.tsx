@@ -5,18 +5,24 @@ import { createPageMetadata } from '@/lib/site';
 import { SiteFooter } from '../_components/site-footer';
 import { SiteHeader } from '../_components/site-header';
 import { industryProfiles } from '../content';
+import { sectorImage, sectors } from './sector-content';
 import { industryStudies } from './research/content';
-import { SolutionHeading } from '../_components/solution-page-parts';
 import s from '../_components/solution-detail.module.css';
 import i from './research/industry-study.module.css';
 
-export const metadata: Metadata = createPageMetadata({ title: 'Industry Guides: Workforce, Devices & Access Systems', description: 'Research-informed guides for manufacturing, offices, pharma, healthcare, education and logistics. Explore industry workflows, relevant devices and Indian Infotech software.', path: '/industries' });
+export const metadata: Metadata = createPageMetadata({ title: 'Industry Guides: Workforce, Devices & Access Systems', description: 'Explore workforce attendance, site access and visitor workflows for pharma, chemical, textiles, manufacturing, service providers, engineering and food processing.', path: '/industries' });
 
 export default function IndustriesPage() {
   return <><SiteHeader /><main className={`${s.page} ${i.page}`} data-industry-directory>
-    <section className={`${s.section} ${i.directoryHero}`}><nav className={s.breadcrumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Industries</span></nav><p className={s.eyebrow}>Built for your environment</p><h1>Start with the workplace.<br />Build the right system around it.</h1><p>Six detailed guides connect industry operating needs with attendance, access, entrance hardware and people software. Explore the workflows, evidence and product considerations before planning your setup.</p><div className={i.directoryTags}><span>Industry research</span><span>Device selection</span><span>Software workflows</span></div></section>
-    <section className={`${s.section} ${s.tint}`}><SolutionHeading label="Explore the guides" title="Six environments. Six different operating stories." text="Each guide includes linked references, an area-by-area map, relevant catalogue devices, software responsibilities and a worked example." /><div className={i.directoryGrid}>{Object.values(industryStudies).map(study => <article className={s.product} key={study.slug}><Link className={i.directoryImage} href={`/industries/${study.slug}`} aria-label={`Read the ${study.name} industry guide`}><Image src={`/campaign/industries/${study.slug}-desktop-v2.webp`} alt={study.heroAlt} fill sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" /></Link><div className={s.productBody}><small>Industry guide</small><h2>{study.name}</h2><p>{study.summary}</p><Link href={`/industries/${study.slug}`}>Read the detailed guide ↗</Link></div></article>)}</div></section>
-    <section className={s.section}><SolutionHeading label="Other workplace contexts" title="Find your part of the portfolio." text="For a different operating environment, explore the existing overview or bring your requirements to our team." /><div className={i.otherIndustries}>{industryProfiles.filter(profile => !industryStudies[profile.slug]).map(profile => <Link href={`/industries/${profile.slug}`} key={profile.slug}>{profile.name} ↗</Link>)}</div></section>
-    <section className={s.section}><div className={s.cta}><div><h2>Your site deserves a specific plan.</h2><p>Bring your layout, shift patterns, entry points and existing systems. We’ll help connect the requirements to a practical configuration.</p></div><Link className={s.primary} href="/contact">Discuss your environment ↗</Link></div></section>
+    <section className={`${s.section} ${i.directoryHero}`}><nav className={s.breadcrumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Industries</span></nav><h1>Industries we serve</h1><p>Explore how attendance, access control and visitor management fit the way your workplace runs.</p></section>
+    <section className={`${s.section} ${s.tint}`}>
+      <div className={i.directoryHeading}><h2>Explore your industry</h2></div>
+      <div className={i.directoryGrid}>{Object.entries(sectors).map(([slug, sector]) => <article className={s.product} key={slug}>
+        <Link className={i.directoryImage} href={`/industries/${slug}`} aria-label={`Explore ${sector.name}`}><Image src={sectorImage(slug)} alt={sector.alt} fill sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" /></Link>
+        <div className={s.productBody}><h2>{sector.name}</h2><p>{sector.summary}</p><Link href={`/industries/${slug}`}>Explore {sector.name} ↗</Link></div>
+      </article>)}</div>
+    </section>
+    <section className={s.section}><h2>Other industries</h2><div className={i.otherIndustries}>{industryProfiles.filter(profile => !Object.hasOwn(sectors, profile.slug)).map(profile => <Link href={`/industries/${profile.slug}`} key={profile.slug}>{industryStudies[profile.slug]?.name ?? profile.name} ↗</Link>)}</div></section>
+    <section className={s.section}><div className={s.cta}><div><h2>Plan attendance and access for your site.</h2><p>Share your layout, shift patterns, entry points and existing systems so we can work through the right setup with you.</p></div><Link className={s.primary} href="/contact">Discuss your environment ↗</Link></div></section>
   </main><SiteFooter /></>;
 }

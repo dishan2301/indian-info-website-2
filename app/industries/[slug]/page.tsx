@@ -15,14 +15,30 @@ import styles from '../../discovery-pages.module.css';
 import { approvedCaseStudies } from '../../proof-content';
 import { industryStudies } from '../research/content';
 import { IndustryStudyPage } from '../research/industry-study-page';
+import { sectors, sectorImage } from '../sector-content';
+import { SectorPage } from '../sector-page';
 
 export function generateStaticParams() { return industryProfiles.map((item) => ({ slug: item.slug })); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; const item = industryProfiles.find((candidate) => candidate.slug === slug); return item ? createPageMetadata({ title: `${item.name} Workforce & Access Solutions`, description: industryStudies[slug]?.summary ?? item.context, path: `/industries/${item.slug}`, image: industryStudies[slug] ? `/campaign/industries/${slug}-desktop-v2.webp` : null }) : {}; }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const profile = industryProfiles.find(item => item.slug === slug);
+  if (!profile) return {};
+
+  const sector = sectors[slug];
+  const study = industryStudies[slug];
+  return createPageMetadata({
+    title: `${sector?.name ?? profile.name} Workforce & Access Solutions`,
+    description: sector?.summary ?? study?.summary ?? profile.context,
+    path: `/industries/${slug}`,
+    image: sector ? sectorImage(slug) : study ? `/campaign/industries/${slug}-desktop-v2.webp` : null,
+  });
+}
 
 export default async function IndustryDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const item = industryProfiles.find((candidate) => candidate.slug === slug);
   if (!item) notFound();
+  if (sectors[slug]) return <SectorPage slug={slug} sector={sectors[slug]} />;
   if (industryStudies[slug]) return <IndustryStudyPage study={industryStudies[slug]} />;
   const editorial = industryEditorial[item.slug];
   const solutions = solutionProfiles.filter((solution) => item.solutionSlugs.includes(solution.slug));

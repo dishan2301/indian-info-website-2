@@ -81,6 +81,7 @@
 .directoryHero > p:not(:first-child) { color: #526b79; max-width: 78ch; margin-top: 20px; font-size: 1rem; }
 .directoryTags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .directoryTags span { border: 1px solid #d2e3e9; background: #f1f7f9; border-radius: 25px; padding: 8px 14px; font-size: .72rem; color: #426477; }
+.directoryHeading { margin-bottom: 24px; }
 .directoryGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .directoryImage { display: block; height: 215px; position: relative; overflow: hidden; }
 .directoryImage img { object-fit: cover; object-position: 65% center; }

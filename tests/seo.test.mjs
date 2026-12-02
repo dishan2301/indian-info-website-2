@@ -38,7 +38,7 @@ test('detail-page social images are record-specific or deliberately absent', asy
   assert.match(insights, /image: article\.image/);
   assert.match(caseStudies, /image: item\.logo/);
   for (const source of [software, solutions, hrms]) assert.match(source, /createPageMetadata/);
-  assert.match(industries, /image: industryStudies\[slug\] \? /);
+  assert.match(industries, /image: sector \? sectorImage\(slug\) : study \? /);
 });
 
 test('production discovery and preview noindex controls are present', async () => {

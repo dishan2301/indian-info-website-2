@@ -1,0 +1,244 @@
+[33mcommit 6a7da6c061c2ec903a3f5acc6479681540d13328[m[33m ([m[1;32mfeature/1dec[m[33m)[m
+Author: Chaudhary Dishan <223199587+dishan2301@users.noreply.github.com>
+Date:   Tue Dec 1 17:35:55 2026 +0530
+
+    Expand solution buyer guides with detailed workflows
+
+[1mdiff --git a/app/_components/solution-guide-page.tsx b/app/_components/solution-guide-page.tsx[m
+[1mindex d53c661..239afe3 100644[m
+[1m--- a/app/_components/solution-guide-page.tsx[m
+[1m+++ b/app/_components/solution-guide-page.tsx[m
+[36m@@ -4,6 +4,7 @@[m [mimport { ArrowRight, BookOpen } from 'lucide-react';[m
+ import { StructuredData } from '@/components/structured-data';[m
+ import { absoluteUrl, createPageMetadata } from '@/lib/site';[m
+ import { guideAsset, solutionGuides, type SolutionGuide } from '../solution-guides';[m
+[32m+[m[32mimport { guideDetails } from '../solution-guide-details';[m
+ import type { Insight } from '../insights/content';[m
+ import { SiteHeader } from './site-header';[m
+ import { SiteFooter } from './site-footer';[m
+[36m@@ -11,6 +12,7 @@[m [mimport styles from './solution-guide.module.css';[m
+ [m
+ const contents = [[m
+   ['workflow', 'How it works'],[m
+[32m+[m[32m  ['details', 'System details'],[m
+   ['handoff', 'Systems and roles'],[m
+   ['example', 'Worked example'],[m
+   ['compare', 'Compare setups'],[m
+[36m@@ -39,6 +41,7 @@[m [mexport function SolutionGuidePage({ guide, technicalArticle, faqs }: {[m
+   faqs?: readonly { question: string; answer: string }[];[m
+ }) {[m
+   const next = solutionGuides.find(item => item.id === guide.next);[m
+[32m+[m[32m  const detail = guideDetails[guide.id];[m
+   const scene = guideAsset(guide, 'scene');[m
+   const workflow = guideAsset(guide, 'workflow');[m
+   const references = [...new Map([[m
+[36m@@ -91,6 +94,25 @@[m [mexport function SolutionGuidePage({ guide, technicalArticle, faqs }: {[m
+                 <div className={styles.stepBody}><span className={styles.stepNumber} aria-hidden="true">{index + 1}</span><h3>{title}</h3><p>{detail}</p></div>[m
+               </li>)}[m
+             </ol>[m
+[32m+[m[32m            <h3 className={styles.processTitle}>{detail.title}</h3>[m
+[32m+[m[32m            <ol className={styles.process} role="list">[m
+[32m+[m[32m              {detail.stages.map((stage, index) => <li key={stage}>[m
+[32m+[m[32m                <span className={styles.stepNumber} aria-hidden="true">{index + 1}</span>{stage}[m
+[32m+[m[32m              </li>)}[m
+[32m+[m[32m            </ol>[m
+[32m+[m[32m          </section>[m
+[32m+[m
+[32m+[m[32m          <section id="details" aria-labelledby="details-title">[m
+[32m+[m[32m            <h2 id="details-title">System details</h2>[m
+[32m+[m[32m            <figure className={styles.systemMap}>[m
+[32m+[m[32m              <figcaption>Typical systems and handoffs</figcaption>[m
+[32m+[m[32m              <ol className={styles.handoffs} role="list">[m
+[32m+[m[32m                {detail.systems.map(system => <li key={system}>{system}</li>)}[m
+[32m+[m[32m              </ol>[m
+[32m+[m[32m            </figure>[m
+[32m+[m[32m            <div className={styles.guideTopics}>[m
+[32m+[m[32m              {detail.topics.map(([title, description]) => <div key={title}><h3>{title}</h3><p>{description}</p></div>)}[m
+[32m+[m[32m            </div>[m
+           </section>[m
+ [m
+           <section id="handoff" aria-labelledby="handoff-title">[m
+[36m@@ -120,6 +142,9 @@[m [mexport function SolutionGuidePage({ guide, technicalArticle, faqs }: {[m
+ [m
+           <section id="demo" className={styles.demo} aria-labelledby="demo-title">[m
+             <h2 id="demo-title">What to check in a demo</h2><p>{guide.demo}</p>[m
+[32m+[m[32m            <dl className={styles.acceptance}>[m
+[32m+[m[32m              {detail.tests.map(([scenario, expected]) => <div key={scenario}><dt>{scenario}</dt><dd>{expected}</dd></div>)}[m
+[32m+[m[32m            </dl>[m
+             <Link className={styles.heroLink} href={guide.product.href}>{guide.product.label} <ArrowRight aria-hidden="true" size={17} /></Link>[m
+           </section>[m
+ [m
+[36m@@ -136,6 +161,8 @@[m [mexport function SolutionGuidePage({ guide, technicalArticle, faqs }: {[m
+           <section id="references" aria-labelledby="references-title" className={styles.references}>[m
+             <h2 id="references-title">Sources and next steps</h2>[m
+             <ul>{references.map(({ href, title }) => <li key={href}><a href={href}>{title}</a></li>)}</ul>[m
+[32m+[m[32m            <h3>Further reading for buyer comparisons</h3>[m
+[32m+[m[32m            <ul>{detail.references.map(([title, href]) => <li key={href}><a href={href}>{title}</a></li>)}</ul>[m
+             {next && <div><span>Related buyer guide</span><Link className={styles.textLink} href={next.path}>{next.title} <ArrowRight aria-hidden="true" size={16} /></Link></div>}[m
+           </section>[m
+         </div>[m
+[1mdiff --git a/app/_components/solution-guide.module.css b/app/_components/solution-guide.module.css[m
+[1mindex 0a530c5..696a5ad 100644[m
+[1m--- a/app/_components/solution-guide.module.css[m
+[1m+++ b/app/_components/solution-guide.module.css[m
+[36m@@ -76,3 +76,34 @@[m
+   .guideLink { flex-wrap: wrap; }[m
+   .guideLink > a { margin-left: 38px; }[m
+ }[m
+[32m+[m
+[32m+[m[32m.process {[m
+[32m+[m[32m  display: grid;[m
+[32m+[m[32m  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));[m
+[32m+[m[32m  gap: 16px;[m
+[32m+[m[32m  margin: 24px 0 32px;[m
+[32m+[m[32m  padding: 0;[m
+[32m+[m[32m  list-style: none;[m
+[32m+[m[32m}[m
+[32m+[m[32m.process li {[m
+[32m+[m[32m  padding-top: 12px;[m
+[32m+[m[32m  border-top: 2px solid var(--guide-border);[m
+[32m+[m[32m  font-weight: 700;[m
+[32m+[m[32m  line-height: 1.4;[m
+[32m+[m[32m}[m
+[32m+[m[32m.systemMap { margin: 0 0 32px; }[m
+[32m+[m[32m.systemMap figcaption { color: var(--guide-ink); font-size: 16px; font-weight: 700; }[m
+[32m+[m[32m.systemMap .handoffs { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }[m
+[32m+[m[32m.guideTopics { max-width: 76ch; }[m
+[32m+[m[32m.guideTopics > div + div { margin-top: 24px; }[m
+[32m+[m[32m.guideTopics p { margin: 0; }[m
+[32m+[m[32m.acceptance { display: grid; gap: 12px; margin-block: 24px; }[m
+[32m+[m[32m.acceptance > div { padding-top: 12px; border-top: 1px solid var(--guide-border); }[m
+[32m+[m[32m.acceptance dt { font-weight: 700; }[m
+[32m+[m[32m.acceptance dd { margin: 4px 0 0; }[m
+[32m+[m
+[32m+[m[32m@media (max-width: 760px) {[m
+[32m+[m[32m  .systemMap .handoffs { grid-template-columns: 1fr; }[m
+[32m+[m[32m}[m
+[32m+[m[32m.workflow .processTitle { margin-top: 36px; }[m
+[32m+[m[32m.workflow .process { margin-bottom: 0; }[m
+[1mdiff --git a/app/solution-guide-details.ts b/app/solution-guide-details.ts[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e58bab4[m
+[1m--- /dev/null[m
+[1m+++ b/app/solution-guide-details.ts[m
+[36m@@ -0,0 +1,107 @@[m
+[32m+[m[32mexport const guideDetails = {[m
+[32m+[m[32m  attendance: {[m
+[32m+[m[32m    title: 'From a raw punch to payroll-ready attendance',[m
+[32m+[m[32m    stages: ['Set up employee IDs, sites and shifts', 'Capture punches at the terminal', 'Match punches to the roster', 'Review missing punches and overtime', 'Approve and lock attendance', 'Reconcile the payroll export'],[m
+[32m+[m[32m    systems: ['Attendance terminal', 'EasyTime Online', 'Supervisor review', 'Payroll'],[m
+[32m+[m[32m    topics: [[m
+[32m+[m[32m      ['Shift rules and overnight work', 'An overnight shift can start on Monday and finish on Tuesday. Ask how the attendance date is assigned, how grace periods are applied and whether the same rules work on holidays. Use a fixed shift, an overnight shift and a roster change in the same demo so the report exposes any inconsistent rules.'],[m
+[32m+[m[32m      ['Raw punches and manual corrections', 'Keep the original clock time available when supervisors correct a missed punch. Ask for the edited time, reason, approver and approval date. If a branch loses connectivity, verify which devices can retain punches and how delayed or duplicate events are handled when the connection comes back.'],[m
+[32m+[m[32m      ['Reports for HR and payroll', 'HR needs an exception list for missing punches, leave conflicts and unapproved overtime. Payroll needs a summary by employee and pay period. Compare the approved totals against the export using employee ID, paid days and overtime hours. Confirm the file format with the payroll team before rollout.'],[m
+[32m+[m[32m    ],[m
+[32m+[m[32m    tests: [['Overnight shift with a punch after midnight', 'One shift appears under the agreed attendance date.'], ['Missing checkout corrected after approval', 'The original punch and correction history remain reviewable.'], ['A payroll export is run twice', 'The two exports contain the same approved rows and totals.']],[m
+[32m+[m[32m    references: [['Spectra employee attendance system', 'https://www.spectra-vision.com/employee-attendance-system/'], ['Mantra Pravesh attendance system', 'https://www.mantratec.com/Security-Solutions/Attendance-System-Pravesh-Lite']],[m
+[32m+[m[32m  },[m
+[32m+[m[32m  payroll: {[m
+[32m+[m[32m    title: 'How changes make it into a payroll run',[m
+[32m+[m[32m    stages: ['Create the employee record', 'Assign pay and leave policies', 'Collect attendance and leave', 'Approve adjustments', 'Review payroll totals', 'Release payslips', 'Log corrections for the next run'],[m
+[32m+[m[32m    systems: ['Employee and HR records', 'Approved attendance and leave', 'Payroll calculation', 'Payslips and finance'],[m
+[32m+[m[32m    topics: [[m
+[32m+[m[32m      ['Joining dates and employee records', 'Capture the joining date, location, reporting manager and salary structure before the first payroll run. Use one employee who joins mid-month and one who transfers to a different cost centre. Decide which dates payroll should use and who is authorised to correct each field.'],[m
+[32m+[m[32m      ['Cutoffs and late changes', 'Show how approved leave, attendance, overtime and one-time adjustments reach payroll. Ask HR to define what happens when an approval arrives after cutoff. Agree who can reopen a run, whether late items roll forward and how payroll will document an adjustment.'],[m
+[32m+[m[32m      ['Payroll review and employee access', 'Reconcile gross pay, deductions and net pay for a sample group before release. Compare the payroll register, payslips and finance totals. Confirm which reports and statutory outputs the quoted package covers and who can view them. Request a demo with your own pay components and anonymised records.'],[m
+[32m+[m[32m    ],[m
+[32m+[m[32m    tests: [['An employee joins halfway through a pay period', 'The draft shows the agreed proration and payable days.'], ['Leave arrives after payroll cutoff', 'The change follows the approved correction or carry-forward process.'], ['Finance reconciles the sample run', 'Individual net pay adds up to the payment total.']],[m
+[32m+[m[32m    references: [['Spectra enterprise identity and HRMS', 'https://www.spectra-vision.com/enterprise-identity-hrms-software/'], ['Mantra attendance and payroll integration reference', 'https://www.mantratec.com/Security-Solutions/Attendance-System-Pravesh-Lite']],[m
+[32m+[m[32m  },[m
+[32m+[m[32m  access: {[m
+[32m+[m[32m    title: 'Who can open each door, and when',[m
+[32m+[m[32m    stages: ['Survey the doors', 'Issue a credential', 'Assign access by role and schedule', 'Authenticate at the reader', 'Review access and alarms', 'Update or revoke permissions'],[m
+[32m+[m[32m    systems: ['Credential and reader', 'Door controller and hardware', 'Access management software', 'Security operator'],[m
+[32m+[m[32m    topics: [[m
+[32m+[m[32m      ['Permissions and credential lifecycle', 'Start with a door list and user groups for employees, contractors and visitors. Record which doors each group can use and at what times. Confirm which card or biometric readers are compatible with the proposed controllers. Include a lost credential and an employee departure in the demo.'],[m
+[32m+[m[32m      ['Door events and operator response', 'An access grant records a permission decision. A door position sensor can provide a separate signal that the door actually opened or stayed open. Ask which events your exact hardware reports, where guards see them and how an operator records what happened.'],[m
+[32m+[m[32m      ['Continuity and handover', 'Agree how a door should behave during a network or power interruption and confirm the design with the site team and qualified installers. At handover, request a door register with controller, reader, credential type, assigned operator and service owner. Have IT and facilities approve the responsibilities.'],[m
+[32m+[m[32m    ],[m
+[32m+[m[32m    tests: [['A contractor tries a door outside the approved access schedule', 'The attempt is handled according to policy and recorded.'], ['Security revokes a lost card', 'The old card is rejected across the affected doors within the agreed window.'], ['A door is held open during an authorised test', 'The configured alarm appears and reaches the responsible operator.']],[m
+[32m+[m[32m    references: [['Spectra access control system', 'https://www.spectra-vision.com/access-control-system/'], ['Mantra access control system', 'https://www.mantratec.com/Solutions/Access-Control-System']],[m
+[32m+[m[32m  },[m
+[32m+[m[32m  entrance: {[m
+[32m+[m[32m    title: 'How people and vehicles move through the site',[m
+[32m+[m[32m    stages: ['Separate pedestrian and vehicle approaches', 'Verify employee credentials', 'Route unregistered visitors to reception', 'Check deliveries at the guard station', 'Monitor queues and exceptions', 'Record departures and review peak traffic'],[m
+[32m+[m[32m    systems: ['Pedestrian lane and vehicle gate', 'Readers and lane controls', 'Guard station and reception', 'Access and visitor records'],[m
+[32m+[m[32m    topics: [[m
+[32m+[m[32m      ['Lane sizing and queues', 'Count arrivals in the busiest 15 minutes and time one normal entry and one entry that needs help. Include inbound and outbound traffic if shifts overlap. Place the queue where it can wait without blocking a driveway, emergency route or the accessible entrance.'],[m
+[32m+[m[32m      ['Employee, visitor and delivery routes', 'Regular employees may use a credential lane while visitors and deliveries need space for checks. Map all three routes on the site plan. Establish where a driver waits for clearance, how a host escorts a visitor and how the guard handles a group arriving together.'],[m
+[32m+[m[32m      ['Equipment and handover', 'Compare pedestrian gates and vehicle barriers against the site drawing, weather exposure and traffic levels. Confirm pedestrian detection, accessibility and emergency arrangements with the installer and site safety team. Record who handles hardware faults and how staff direct arrivals while a lane is unavailable.'],[m
+[32m+[m[32m    ],[m
+[32m+[m[32m    tests: [['Two shifts overlap at the entrance', 'The queue stays inside the agreed area and the accessible lane stays clear.'], ['A delivery arrives while staff are entering', 'Vehicle verification takes place clear of the pedestrian lane.'], ['A lane is taken out of service during a supervised trial', 'Staff can direct users to the agreed alternate route.']],[m
+[32m+[m[32m    references: [['Mantra smart spaces and entrance controls', 'https://www.mantratec.com/Business/Smart-Space'], ['Spectra access control system', 'https://www.spectra-vision.com/access-control-system/']],[m
+[32m+[m[32m  },[m
+[32m+[m[32m  visitor: {[m
+[32m+[m[32m    title: 'From booking to checkout and the visit register',[m
+[32m+[m[32m    stages: ['Book an appointment or record a walk-in', 'Verify identity and confirm the host', 'Capture the required details and issue a badge', 'Notify the host and confirm arrival', 'Check who is still on site', 'Check out and reconcile open visits'],[m
+[32m+[m[32m    systems: ['Reception or optional kiosk', 'EasyVisit and SQL Server', 'Host notifications and optional access control', 'Active visit list and exports'],[m
+[32m+[m[32m    topics: [[m
+[32m+[m[32m      ['Appointments, walk-ins and optional kiosks', 'EasyVisit supports scheduled visits and walk-ins. Use a prebooked guest, an unscheduled contractor and a returning vendor to check which details reception must collect. Verify where a photo badge is printed and, if a kiosk is in scope, which cases still need a receptionist.'],[m
+[32m+[m[32m      ['Host notifications and visitor access', 'Test the configured notification channel and who takes over when a host cannot respond. If temporary door access is in scope, ask how the visit approval becomes a credential, which doors it covers and when access ends. Check the exact integration and licensing in the quote.'],[m
+[32m+[m[32m      ['On-site list, checkout and exports', 'At shift change, reception needs a list of visitors still on site. Pick a visit on that list and follow it through checkout, badge return and the final CSV, Excel or PDF export. Ask who can amend a missing checkout and which fields can be kept or removed under your retention policy.'],[m
+[32m+[m[32m    ],[m
+[32m+[m[32m    tests: [['A walk-in arrives and the host is unavailable', 'Reception can see the pending visit and follow its escalation process.'], ['A visitor returns a badge', 'The visit closes, and any linked temporary access ends as agreed.'], ['Reception exports visits for one site and one day', 'The file matches the visit register and contains the agreed fields.']],[m
+[32m+[m[32m    references: [['Spectra visitor management system', 'https://www.spectra-vision.com/visitor-management-system/'], ['Mantra visitor management system', 'https://www.mantratec.com/Solutions/Visitor-Management-System']],[m
+[32m+[m[32m  },[m
+[32m+[m[32m  interlock: {[m
+[32m+[m[32m    title: 'Plan the sequence, the panel and the site checks',[m
+[32m+[m[32m    stages: ['Group doors by room and route', 'Define each allowed opening sequence', 'Confirm the door state at the panel', 'Permit the next door when conditions are met', 'Show held-door conditions to staff', 'Sign off emergency and recovery behaviour'],[m
+[32m+[m[32m    systems: ['Door positions and controls', 'Indian Infotech interlock panel', 'Locks and local indicators', 'Optional monitoring interfaces'],[m
+[32m+[m[32m    topics: [[m
+[32m+[m[32m      ['Panel capacity and the door schedule', 'Indian Infotech lists interlock panels for 2, 3, 4, 6 and 8 doors. Count the doors that belong to each sequence and record the door contact, lock and mounting requirements. Use the schedule to check the exact panel model, power provision and any optional connections before ordering.'],[m
+[32m+[m[32m      ['Cleanroom use and responsibility', 'In an airlock, coordinated door opening helps limit air exchange between spaces. The HVAC and facilities teams own pressure control and validation. Review the interlock and ventilation requirements together, including where operators need a clear indication that the next door is ready.'],[m
+[32m+[m[32m      ['Interfaces and commissioning', 'Confirm which access control, monitoring and emergency interfaces belong in the project. Have the site safety and installation teams approve emergency behaviour and recovery before commissioning. Ask for a test record for each door group, including normal sequences, a held-open door and restoration after an authorised test.'],[m
+[32m+[m[32m    ],[m
+[32m+[m[32m    tests: [['Staff follow the normal airlock sequence', 'Indicators and door availability follow the approved sequence.'], ['A door remains open during a supervised test', 'The next door and indicators respond according to the signed-off design.'], ['The site safety team runs the emergency test', 'Behaviour and recovery match the approved cause-and-effect schedule.']],[m
+[32m+[m[32m    references: [['Spectra door interlocking system', 'https://www.spectra-vision.com/door-interlocking-system/']],[m
+[32m+[m[32m  },[m
+[32m+[m[32m  canteen: {[m
+[32m+[m[32m    title: 'Trace a meal from eligibility to settlement',[m
+[32m+[m[32m    stages: ['Configure locations, items and meal periods', 'Assign employee eligibility and subsidy rules', 'Identify the employee at the counter', 'Record the item and charge', 'Review cancellations and duplicate attempts', 'Reconcile meals and subsidy totals', 'Prepare payroll or vendor settlement'],[m
+[32m+[m[32m    systems: ['Employee and location setup', 'Meal counter and transactions', 'Easy Canteen reports', 'Payroll or caterer reconciliation'],[m
+[32m+[m[32m    topics: [[m
+[32m+[m[32m      ['Location setup and menu rules', 'Use a plant and an office in the demo, each with its own counter and meal period. Ask who maintains the menu and prices and how policy differs for employees, contractors or night-shift staff. Check whether the next day’s setup carries over and who can correct a meal posted to the wrong location.'],[m
+[32m+[m[32m      ['Subsidy, payment and exceptions', 'For a ₹80 meal with a ₹50 subsidy, ask the operator to show the ₹30 employee share on the transaction and the resulting report. Run the same test with a second meal attempt and a cancelled meal. Confirm which prepaid, postpaid or payroll deduction options are included in the proposed setup.'],[m
+[32m+[m[32m      ['Reports, payroll and caterer settlement', 'The site team needs counts by counter, meal period and item. Payroll needs the authorised employee deductions, and finance needs to reconcile employee shares, subsidies and vendor charges. Use the same date range and transaction sample across all reports. Confirm the fields, export format and handling of reversed transactions.'],[m
+[32m+[m[32m    ],[m
+[32m+[m[32m    tests: [['An eligible employee takes a subsidised meal', 'The item price, employer subsidy and employee share reconcile.'], ['A transaction is cancelled after posting', 'The history shows the cancellation and the net report adjusts.'], ['Finance closes a day across two sites', 'Site totals and the combined summary reconcile against the transaction sample.']],[m
+[32m+[m[32m    references: [['Spectra canteen management system', 'https://www.spectra-vision.com/canteen-management-system/'], ['Mantra canteen management system', 'https://www.mantratec.com/Solutions/Canteen-Management-System']],[m
+[32m+[m[32m  },[m
+[32m+[m[32m  consultation: {[m
+[32m+[m[32m    title: 'Turn the requirements into a rollout plan',[m
+[32m+[m[32m    stages: ['List the sites and current problems', 'Collect volumes, layouts and sample files', 'Agree the first rollout scope', 'Validate the hardware and data handoffs', 'Run a representative pilot', 'Sign off and schedule the rollout'],[m
+[32m+[m[32m    systems: ['Operations and site brief', 'IT and system owners', 'Pilot site and scenarios', 'Procurement and service handover'],[m
+[32m+[m[32m    topics: [[m
+[32m+[m[32m      ['What the team should bring', 'Bring a site plan, the current process, peak headcounts, sample reports and a list of devices already installed. Describe two or three decisions the project should improve. For example, track who reviews a missed punch or how long the security team takes to confirm a contractor’s arrival.'],[m
+[32m+[m[32m      ['Scope and quote comparison', 'Ask for hardware, software, installation, integration, training and ongoing support as separate quote items. Have each vendor identify dependencies and exclusions. If the proposed system exchanges files with HR or payroll, agree who owns field mapping, error handling and future changes when either system is updated.'],[m
+[32m+[m[32m      ['Pilot and acceptance', 'Choose a pilot that represents your normal traffic and at least one exception. Give each test an owner, a measurable pass condition and the evidence to save. Capture the support contacts and escalation process during pilot handover so the site team knows who owns each issue after launch.'],[m
+[32m+[m[32m    ],[m
+[32m+[m[32m    tests: [['A pilot site runs its busiest normal period', 'The agreed throughput and handoff targets are met.'], ['A planned data exchange uses representative files', 'The receiving team checks totals, IDs and the error report.'], ['The vendor hands over the pilot', 'The project owner receives the scope, acceptance results and support contacts.']],[m
+[32m+[m[32m    references: [['Indian Infotech procurement resources', '/resources/procurement'], ['Mantra smart spaces', 'https://www.mantratec.com/Business/Smart-Space']],[m
+[32m+[m[32m  },[m
+[32m+[m[32m} satisfies Record<string, {[m
+[32m+[m[32m  title: string;[m
+[32m+[m[32m  stages: string[];[m
+[32m+[m[32m  systems: string[];[m
+[32m+[m[32m  topics: [string, string][];[m
+[32m+[m[32m  tests: [string, string][];[m
+[32m+[m[32m  references: [string, string][];[m
+[32m+[m[32m}>;[m
+[32m+[m
+[32m+[m[32mexport type SolutionGuideId = keyof typeof guideDetails;[m
+[1mdiff --git a/app/solution-guides.ts b/app/solution-guides.ts[m
+[1mindex a98f629..7a1e99d 100644[m
+[1m--- a/app/solution-guides.ts[m
+[1m+++ b/app/solution-guides.ts[m
+[36m@@ -1,5 +1,7 @@[m
+[32m+[m[32mimport type { SolutionGuideId } from './solution-guide-details';[m
+[32m+[m
+ export type SolutionGuide = {[m
+[31m-  id: string;[m
+[32m+[m[32m  id: SolutionGuideId;[m
+   group: 'Workforce operations' | 'Physical access' | 'Workplace services';[m
+   path: string;[m
+   product: { href: string; label: string };[m

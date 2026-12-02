@@ -9,6 +9,7 @@ test('hero preserves its original first scene, rotates, and follows interaction 
   const effects = [], dependencies = [], cleanups = [];
   let cursor, effectCursor, tick, delay;
   const react = {
+    useLayoutEffect(callback) { callback(); },
     useRef() { return { current: null }; },
     useState(initial) {
       const index = cursor++;
@@ -42,7 +43,7 @@ test('hero preserves its original first scene, rotates, and follows interaction 
   render();
   assert.equal(states[0], 0);
   assert.equal(render().props.children[0].props['data-scene'], 'contract-labor');
-  assert.equal(delay, 3000);
+  assert.equal(delay, 4000);
   tick(); render(); assert.equal(states[0], 1);
   for (let i = 0; i < 4; i++) { tick(); render(); }
   assert.equal(states[0], 0);

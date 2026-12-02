@@ -3123,7 +3123,10 @@ button, input, select, textarea { max-width: 100%; }
 /* Full-screen expanding cards: the cards are the hero, with no background layer. */
 .workforce-screen { --hero-header-height: 84px; --hero-copy-top: clamp(1.5rem, 10svh, 7rem); position: relative; background: #071923; margin-inline: auto; max-width: 160rem; min-height: 0; padding: 0; }
 .workforce-screen-grid { display: flex; flex-direction: row; gap: clamp(.25rem, .5vw, .5rem); height: max(min(calc(100dvh - var(--hero-header-height)), 64rem), var(--hero-content-height, 32rem)); width: 100%; }
-.workforce-screen-card { background: #0b1821; color: white; flex: 1 1 0; min-width: 0; overflow: hidden; position: relative; text-decoration: none; transition: flex-grow .55s cubic-bezier(.22,1,.36,1); }
+.workforce-screen-card { background: #0b1821; color: white; flex: 1 1 0; min-width: 0; overflow: hidden; position: relative; text-decoration: none; transition: flex-grow .8s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .workforce-screen-grid:hover .workforce-screen-card { transition-timing-function: ease-in-out; }
+}
 .workforce-screen-grid { min-height: 32rem; }
 .workforce-screen-card[data-active='true'] { flex-grow: 5; }
 .workforce-screen-card[data-more='true'][data-active='true'] { z-index: 2; }

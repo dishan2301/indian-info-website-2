@@ -61,7 +61,7 @@ export function HeroPoster() {
     const sync = () => {
       window.clearInterval(timer);
       if (focused || (!mobile.matches && hovered) || motion.matches) return;
-      timer = window.setInterval(() => setActivePanel((current) => (current + 1) % workforceScenes.length), 3000);
+      timer = window.setInterval(() => setActivePanel((current) => (current + 1) % workforceScenes.length), 4000);
     };
     sync();
     motion.addEventListener('change', sync);
