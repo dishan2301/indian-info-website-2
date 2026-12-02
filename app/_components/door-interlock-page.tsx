@@ -7,7 +7,7 @@ import { SiteFooter } from './site-footer';
 import styles from './visitor-management.module.css';
 import interlock from './door-interlock.module.css';
 
-const workflowImage = '/campaign/core-systems/door-interlock-workflow-door-c-open.webp';
+const workflowImage = '/campaign/core-systems/door-interlock-workflow-innte33.webp';
 const journey = [
   ['Door A opens', 'Once access is approved and Door B is confirmed closed, the controller releases Door A.'],
   ['Door B stays locked', 'The person enters the airlock. Door B stays locked while Door A is open.'],
@@ -77,8 +77,8 @@ export function DoorInterlockPage() {
         <p className={styles.kicker}>HOW IT WORKS</p>
         <h2 id="workflow-title">One door opens at a time.</h2>
         <figure className={interlock.workflowFigure}>
-          <Image className={interlock.sectionImage} src={workflowImage} alt="Cleanroom workers move from right to left through connected rooms. Door C is open under a green light while doors A, B and D are closed under red lights." width={1644} height={957} sizes="(max-width: 1280px) calc(100vw - 48px), 1232px" />
-          <figcaption><a href={workflowImage}>View full-size cleanroom illustration <span aria-hidden="true">↗</span></a></figcaption>
+          <Image className={interlock.sectionImage} src={workflowImage} alt="Four connected doors labeled A through D from right to left. Door C is open while A, B and D stay closed. An INNTE33-style no-touch exit switch is mounted beside each door." width={1672} height={941} sizes="(max-width: 1280px) calc(100vw - 48px), 1232px" />
+          <figcaption><a href={workflowImage}>View full-size diagram <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <h3>Two-door interlock sequence</h3>
         <ol className={interlock.steps} role="list">
