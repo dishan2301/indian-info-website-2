@@ -1,3 +1,5 @@
+import { heximedia } from './heximedia-content';
+
 type RouteMedia = {
   desktop: string;
   mobile: string;
@@ -35,6 +37,11 @@ export const solutionMedia: Record<string, RouteMedia> = {
     desktop: '/generated/routes/solution-canteen-operations.webp',
     mobile: '/generated/routes/solution-canteen-operations.webp',
     alt: 'Employee using a meal terminal at a busy workplace canteen',
+  },
+  [heximedia.slug]: {
+    desktop: heximedia.metadata.image,
+    mobile: heximedia.metadata.image,
+    alt: heximedia.hero.visual.alt,
   },
 };
 

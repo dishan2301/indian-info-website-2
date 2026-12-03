@@ -1,0 +1,46 @@
+.groups {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+.group {
+  background: #f7fbfd;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  min-width: 0;
+  padding: 1rem;
+}
+
+.group h3 {
+  color: var(--navy-950);
+  font-size: .9rem;
+  margin: 0 0 .75rem;
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.logos li {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  display: flex;
+  justify-content: center;
+  padding: .35rem .5rem;
+}
+
+.logos img {
+  display: block;
+  height: 50px;
+  max-width: 100%;
+  object-fit: contain;
+  width: 118px;
+}

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import type { ReactNode } from 'react';
 import Script from 'next/script';
 import { EasytimeScript, EasytimeContactScript, EasytimePhoneTourScript } from './easytime-script';
 import { SiteFooter } from './site-footer';
@@ -29,7 +30,7 @@ const pageFiles: Record<string, string> = {
   'software-tour': 'software-tour.html',
 };
 
-export function EasytimePage({ slug }: { slug: string }) {
+export function EasytimePage({ slug, children }: { slug: string; children?: ReactNode }) {
   const file = pageFiles[slug];
   if (!file) return null;
   const html = readFileSync(`${process.cwd()}/public/easytime/${file}`, 'utf8');
@@ -38,6 +39,12 @@ export function EasytimePage({ slug }: { slug: string }) {
     .replace(/<div class="loading-screen"[\s\S]*?<\/div>\s*<header[\s\S]*?<\/header>/i, '')
     .replace(/<header[\s\S]*?<\/header>/i, '')
     .replace(/<footer[\s\S]*?<\/footer>/i, '')
+    .replace(/<div class="eyebrow"><span class="dot"><\/span> Simple, scalable pricing<\/div>/i, '')
+    .replace(/<div class="footer-brand">[\s\S]*?<\/div>/i, '')
+    .replace(/<div><b>Explore EasyTime<\/b>[\s\S]*?<\/div>/i, '')
+    .replace(/<div><b>Get in touch<\/b>[\s\S]*?<\/div>/i, '')
+    .replace(/<div><b>Resources<\/b>[\s\S]*?<\/div>/i, '')
+    .replace(/<div class="footer-bottom">[\s\S]*?<\/div>/i, '')
     .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/<link[^>]*rel="stylesheet"[^>]*>/gi, '')
     .replace(/<style[^>]*>([\s\S]*?)<\/style>/gi, (_, css: string) => `<style>${scopeEasytimeCss(css)}</style>`);
@@ -52,6 +59,7 @@ export function EasytimePage({ slug }: { slug: string }) {
     <EasytimeContactScript />
     <EasytimeScript />
     <EasytimePhoneTourScript />
+    {children}
     <Script src="/easytime/hero-word-cycle.js" strategy="afterInteractive" />
     <SiteFooter />
   </>;

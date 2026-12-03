@@ -77,3 +77,12 @@
 }
 @media (max-width: 480px) { .heroVisual { min-height: 260px; } .summary { grid-template-columns: 1fr; padding: 8px 0; } .summary > div { border-right: 0; padding: 12px 4px; } .summary strong { margin-bottom: 2px; } .productGrid { grid-template-columns: 1fr; } .productImage { height: 220px; } .steps { grid-template-columns: 1fr; } .table th, .table td { padding: 12px; min-width: 125px; } }
 @media (prefers-reduced-motion: no-preference) { .primary, .secondary { transition: background .2s ease; } }
+
+.capabilityCard { overflow: hidden; padding: 0; }
+.capabilityImage { position: relative; aspect-ratio: 16 / 9; background: #eaf2f4; }
+.capabilityImage img { object-fit: cover; }
+.capabilityBody { padding: 22px 24px 24px; }
+
+@media (min-width: 541px) and (max-width: 800px) {
+  .capabilityGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

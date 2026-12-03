@@ -63,7 +63,7 @@ export function CanteenOperationsPage() {
   const software = softwarePlatforms.find((item) => item.slug === 'canteen-management');
   if (!software) notFound();
   const media = softwareMedia[software.slug];
-  const softwareSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Easy Canteen', description: 'Canteen management software for organising locations, vendors, menus, pricing, serving rules, pre-order schedules and counter equipment.', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', featureList: canteenFeatures.map(feature => feature.title), url: absoluteUrl('/solutions/canteen-operations'), provider: { '@type': 'Organization', name: 'Indian Infotech', url: absoluteUrl('/') } };
+  const softwareSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: software.name, description: 'Canteen management software for organising locations, vendors, menus, pricing, serving rules, pre-order schedules and counter equipment.', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', featureList: canteenFeatures.map(feature => feature.title), url: absoluteUrl('/solutions/canteen-operations'), provider: { '@type': 'Organization', name: 'Indian Infotech', url: absoluteUrl('/') } };
   const softwareFaqs = [
     { question: 'How does a biometric canteen management system work?', answer: 'The employee identifies at a biometric terminal. The system checks which meal they can claim, records the transaction and gives canteen staff consumption records to reconcile.' },
     { question: 'Can we use prepaid or postpaid meal payments?', answer: 'The published scope includes both prepaid and postpaid transactions. Confirm the selected payment mode, meal rules and subsidy setup for your locations.' },
@@ -85,8 +85,8 @@ export function CanteenOperationsPage() {
     <section className={styles.canteenHero} aria-labelledby="canteen-title">
       <Image src={media.image} alt={media.alt} fill sizes="100vw" fetchPriority="high" />
       <div className={styles.canteenBannerCopy}>
-        <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/solutions">Solutions</Link><span>/</span><span aria-current="page">Canteen operations</span></nav>
-        <h1 id="canteen-title">Canteen Management System</h1>
+        <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/solutions">Solutions</Link><span>/</span><span aria-current="page">{software.name}</span></nav>
+        <h1 id="canteen-title">{software.name}</h1>
       </div>
     </section>
 
@@ -108,7 +108,7 @@ export function CanteenOperationsPage() {
       <Image
         className={styles.canteenOverviewImage}
         src={`${canteenImages}/operations-overview.webp`}
-        alt="An Easy Canteen illustration showing the admin workstation, biometric terminal, serving counter, point of sale and dining area."
+        alt="Illustration of a workplace canteen showing the admin workstation, biometric terminal, serving counter, point of sale and dining area."
         width={1280}
         height={720}
         sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 1100px) calc(100vw - 48px), 1040px"

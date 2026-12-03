@@ -5,6 +5,7 @@ import { createPageMetadata } from '@/lib/site';
 import { SiteFooter } from '../_components/site-footer';
 import { SiteHeader } from '../_components/site-header';
 import { industryProfiles } from '../content';
+import { IndustryCustomerLogos } from './industry-customer-logos';
 import { sectorImage, sectors } from './sector-content';
 import { industryStudies } from './research/content';
 import s from '../_components/solution-detail.module.css';
@@ -22,6 +23,7 @@ export default function IndustriesPage() {
         <div className={s.productBody}><h2>{sector.name}</h2><p>{sector.summary}</p><Link href={`/industries/${slug}`}>Explore {sector.name} ↗</Link></div>
       </article>)}</div>
     </section>
+    <IndustryCustomerLogos />
     <section className={s.section}><h2>Other industries</h2><div className={i.otherIndustries}>{industryProfiles.filter(profile => !Object.hasOwn(sectors, profile.slug)).map(profile => <Link href={`/industries/${profile.slug}`} key={profile.slug}>{industryStudies[profile.slug]?.name ?? profile.name} ↗</Link>)}</div></section>
     <section className={s.section}><div className={s.cta}><div><h2>Plan attendance and access for your site.</h2><p>Share your layout, shift patterns, entry points and existing systems so we can work through the right setup with you.</p></div><Link className={s.primary} href="/contact">Discuss your environment ↗</Link></div></section>
   </main><SiteFooter /></>;

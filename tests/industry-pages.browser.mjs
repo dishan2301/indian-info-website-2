@@ -6,8 +6,9 @@ const base = process.env.AUDIT_BASE_URL || 'http://localhost:3001';
 const output = process.env.AUDIT_OUTPUT_DIR;
 if (output) await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, headless: true });
-const rebuilt = ['pharma', 'chemical', 'textile', 'manufacturing', 'service-provider', 'engineering', 'food'];
-const slugs = [...rebuilt, 'corporate', 'healthcare', 'education', 'logistics'];
+const sectorPages = ['chemical', 'textile', 'service-provider', 'engineering', 'food'];
+const directoryCards = ['pharma', 'manufacturing', ...sectorPages];
+const slugs = [...directoryCards, 'corporate', 'healthcare', 'education', 'logistics'];
 const widths = (process.env.AUDIT_WIDTHS || '390,768,1440').split(',').map(Number);
 try {
  const page = await browser.newPage({ reducedMotion: 'reduce' });
@@ -19,17 +20,19 @@ try {
    await page.setViewportSize({ width, height: 900 });
    const response = await page.goto(`${base}/industries/${slug}`, { waitUntil: 'domcontentloaded' });
    assert.equal(response.status(), 200, slug);
-   const isRebuilt = rebuilt.includes(slug);
-   const main = page.locator(isRebuilt ? `main[data-industry-sector="${slug}"]` : 'main[data-industry-guide]');
+   const isSectorPage = sectorPages.includes(slug);
+   const main = page.locator(isSectorPage ? `main[data-industry-sector="${slug}"]` : `main[data-industry-guide="${slug}"]`);
    await main.waitFor();
    assert.equal(await page.locator('h1').count(), 1);
+   assert.equal(await main.getByRole('heading', { name: 'Featured customers', exact: true }).count(), 0);
+   assert.equal(await main.getByText('CLIENT VOICES', { exact: true }).count(), 0);
    assert.equal(await main.getByRole('navigation', { name: 'On this page' }).count(), 0);
    const socialImage = await page.locator('meta[property="og:image"]').getAttribute('content');
-   assert.equal(new URL(socialImage).pathname, isRebuilt ? `/generated/industries/${slug}-editorial.webp` : `/campaign/industries/${slug}-desktop-v2.webp`);
+   assert.equal(new URL(socialImage).pathname, isSectorPage ? `/generated/industries/${slug}-editorial.webp` : `/campaign/industries/${slug}-desktop-v2.webp`);
    await main.locator('img').evaluateAll(images => images.forEach(image => image.loading = 'eager'));
    await page.waitForFunction(() => [...document.querySelectorAll('main img')].every(image => image.complete && image.naturalWidth > 0), undefined, { timeout: 20000 });
    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug}: page overflow at ${width}`);
-   if (isRebuilt) {
+   if (isSectorPage) {
     assert.equal(await main.locator('#workflow li').count(), 3);
     assert.equal(await main.locator('#system-heading ~ div article').count(), 2);
     assert.equal(await main.locator(`a[href="/contact?industry=${slug}"]`).count(), 2);
@@ -45,7 +48,7 @@ try {
     assert(await details.evaluate(element => element.open));
    }
    const structured = await main.locator('script[type="application/ld+json"]').allTextContents();
-   assert(structured.some(json => isRebuilt ? JSON.parse(json)['@type'] === 'BreadcrumbList' : JSON.parse(json)['@graph']?.some(item => item['@type'] === 'Article')));
+   assert(structured.some(json => isSectorPage ? JSON.parse(json)['@type'] === 'BreadcrumbList' : JSON.parse(json)['@graph']?.some(item => item['@type'] === 'Article')));
    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
    assert.equal(new URL(canonical).pathname, `/industries/${slug}`);
    for (const href of await main.locator('a[href^="/"]').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')))) links.add(href.split('#')[0]);
@@ -58,7 +61,7 @@ try {
   await page.setViewportSize({ width, height: 900 });
   assert.equal((await page.goto(`${base}/industries`)).status(), 200);
   assert.equal(await page.locator('main article').count(), 7);
-  for (const slug of rebuilt) assert(await page.locator(`main article a[href="/industries/${slug}"]`).count());
+  for (const slug of directoryCards) assert(await page.locator(`main article a[href="/industries/${slug}"]`).count());
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   if (output) await page.screenshot({ path: `${output}/directory-${width}.png`, fullPage: true });
  }

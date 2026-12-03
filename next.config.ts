@@ -3,6 +3,9 @@ import { SECURITY_HEADERS } from './lib/security.mjs';
 import { SITE_URL } from './lib/site';
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: process.cwd(),
+  },
   experimental: {
     agentUpgrade: 'security',
     useTypeScriptCli: false,

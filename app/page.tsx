@@ -50,7 +50,7 @@ export default async function Home() {
       </div>
       <div className="home-journey-outcomes">
         <div><span className="home-journey-year">After review</span><h3>One source of information. The right view for each team.</h3><p>Approved records can support the next part of your operation, according to the modules and integrations your company uses.</p></div>
-        <div className="home-journey-outcome-links"><Link href="/hrms-payroll"><strong>HR &amp; payroll</strong><span>People records, attendance, and payroll inputs ↗</span></Link><Link href="/contract-labour-management"><strong>Contract labour</strong><span>Rosters, site attendance, and approvals ↗</span></Link><Link href="/entrance-control-system"><strong>Entrance management</strong><span>Controlled movement at gates and doors ↗</span></Link></div>
+        <div className="home-journey-outcome-links"><Link href="/hrms-payroll"><strong>HR &amp; payroll</strong><span>People records, attendance, and payroll inputs ↗</span></Link><Link href="/contract-labour-management"><strong>SRI CLMS</strong><span>Contractors, work orders, and onboarding ↗</span></Link><Link href="/entrance-control-system"><strong>Entrance management</strong><span>Controlled movement at gates and doors ↗</span></Link></div>
       </div>
     </section>
     <CompanyOverview />

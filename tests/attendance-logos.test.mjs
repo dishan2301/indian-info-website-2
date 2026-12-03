@@ -20,7 +20,12 @@ test('every rotating testimonial has a client name and an existing logo', () => 
 
 test('customer logo images load independently of the current page URL', () => {
   const logos = [...html.matchAll(/<img\b[^>]*class="(?:partner-logo-image|testimonial-logo)"[^>]*>/g)];
-  assert.ok(logos.length > 20);
+  const content = readFileSync(new URL('../app/content.ts', import.meta.url), 'utf8');
+  const rosterBlock = content.match(/export const customerOrganizations = \[([\s\S]*?)\] as const/)[1];
+  const roster = [...rosterBlock.matchAll(/logo: '([^']+)'/g)].map(([, src]) => src);
+  const railLogos = logos.filter(([tag]) => tag.includes('partner-logo-image')).map(([tag]) => tag.match(/src="([^"]+)"/)[1]);
+  assert.equal(roster.length, 28);
+  assert.deepEqual(railLogos, [...roster, ...roster]);
   for (const [tag] of logos) {
     const src = tag.match(/src="([^"]+)"/)[1];
     assert.ok(src.startsWith('/'));

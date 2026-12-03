@@ -78,17 +78,6 @@
     transform: translate(-50%, 0) scale(1)
 }
 
-.partner-brand[data-name="Astral Pipes"],
-.partner-brand[data-name="Cadila Pharmaceuticals"] {
-    border-radius: 12px;
-    background: #161616
-}
-
-.partner-brand[data-name="Astral Pipes"] .partner-logo-image,
-.partner-brand[data-name="Cadila Pharmaceuticals"] .partner-logo-image {
-    padding: 4px
-}
-
 .partner-brand[data-name="Swiss Pharma"] .partner-logo-image {
     object-fit: contain
 }

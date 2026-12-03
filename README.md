@@ -12,7 +12,7 @@ Website for Indian Infotech, featuring workforce and access-control solutions, i
 Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 Start the local development server on port 3001:
@@ -30,6 +30,8 @@ npm run dev             # Start the development server
 npm run build           # Create a production build
 npm run start           # Serve the production build
 npm run lint            # Check TypeScript
+npm test                # Run the unit and source-level QA suite
+npm run check           # TypeScript, unit tests, and production build
 npm run check:security  # Run security tests
 ```
 
@@ -39,7 +41,7 @@ npm run check:security  # Run security tests
 - `components/` - Reusable UI and product components
 - `public/` - Static images and other public assets
 - `lib/` - Shared utilities and security helpers
-- `tests/` - Automated security tests
+- `tests/` - Unit, source-level, security, SEO, and readiness checks
 
 ## Production build
 
@@ -55,10 +57,16 @@ is the CMS editor and is maintained independently.
 Run the checks and build before deployment:
 
 ```bash
+npm ci
 npm run lint
-npm run check:security
+npm test
 npm run build
 ```
+
+Browser layout audits in `tests/` require a running server on port 3001 and a
+local Chromium installation. Start the production build with `npm run start`,
+then run the relevant `*.browser.mjs` or `*-audit.mjs` script with
+`AUDIT_BASE_URL=http://localhost:3001`.
 
 ## License
 

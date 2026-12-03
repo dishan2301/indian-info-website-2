@@ -22,9 +22,9 @@ export function GET() {
 - [HR and payroll software](${SITE_URL}/hrms-payroll): Cloud HRMS for employee records, attendance, leave, salary processing and employee self-service.
 - [Biometric access control](${SITE_URL}/access-control-system): Face and fingerprint reader options, door permissions and controlled entry.
 - [Entrance control](${SITE_URL}/entrance-control-system): Flap barriers, turnstiles and vehicle boom barriers for staffed entrances.
-- [EasyVisit visitor management](${SITE_URL}/solutions/visitor-management): On-premises guest registration, host approval, photo badges and check-in and checkout records.
+- [EasyVisit visitor management](${SITE_URL}/solutions/visitor-management): New and repeat appointments, employee request review, daily check-in and checkout records, and visitor reporting.
 - [Door interlock system](${SITE_URL}/solutions/door-interlock-system): Door sequencing for cleanrooms, airlocks and restricted areas.
-- [Biometric canteen management](${SITE_URL}/solutions/canteen-operations): Employee meal eligibility, prepaid and postpaid transactions, and consumption reporting.
+- [Easy Canteen](${SITE_URL}/solutions/canteen-operations): Employee meal eligibility, prepaid and postpaid transactions, and consumption reporting.
 - [Solution consultation](${SITE_URL}/contact): Demo and quote enquiries for Indian Infotech in Ahmedabad.
 
 ## Illustrated buyer guides

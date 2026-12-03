@@ -24,13 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const profile = industryProfiles.find(item => item.slug === slug);
   if (!profile) return {};
 
-  const sector = sectors[slug];
   const study = industryStudies[slug];
+  const sector = sectors[slug];
   return createPageMetadata({
     title: `${sector?.name ?? profile.name} Workforce & Access Solutions`,
-    description: sector?.summary ?? study?.summary ?? profile.context,
+    description: study?.summary ?? sector?.summary ?? profile.context,
     path: `/industries/${slug}`,
-    image: sector ? sectorImage(slug) : study ? `/campaign/industries/${slug}-desktop-v2.webp` : null,
+    image: study ? `/campaign/industries/${slug}-desktop-v2.webp` : sector ? sectorImage(slug) : null,
   });
 }
 
@@ -38,8 +38,8 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
   const { slug } = await params;
   const item = industryProfiles.find((candidate) => candidate.slug === slug);
   if (!item) notFound();
-  if (sectors[slug]) return <SectorPage slug={slug} sector={sectors[slug]} />;
   if (industryStudies[slug]) return <IndustryStudyPage study={industryStudies[slug]} />;
+  if (sectors[slug]) return <SectorPage slug={slug} sector={sectors[slug]} />;
   const editorial = industryEditorial[item.slug];
   const solutions = solutionProfiles.filter((solution) => item.solutionSlugs.includes(solution.slug));
   const recommendedProducts = editorial.productSlugs

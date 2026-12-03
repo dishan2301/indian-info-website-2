@@ -37,13 +37,14 @@ const hrmsFeatureGroups = [{
 }];
 
 const workforceProducts = [
-  { id: 'attendance-automation', label: 'Attendance Automation', href: '/solutions/attendance-automation', summary: 'Connect time capture, shift review, and attendance workflows.' },
-  { id: 'hrms-payroll', label: 'HR & payroll workflows', href: '/hrms-payroll', summary: 'Coordinate the employee lifecycle across 14 people-operation features.' },
+  { id: 'hrms-payroll', label: 'HRMS & Payroll', href: '/hrms-payroll', summary: 'Coordinate the employee lifecycle across 14 people-operation features.' },
+  { id: 'contract-workforce', label: 'SRI CLMS', href: '/contract-labour-management', summary: 'Contract Labour Management System for contractor records, work orders, onboarding and monthly workforce review.' },
+  { id: 'easytime-online', label: 'EasyTime Online', href: '/software/easytime-online', summary: 'Connect time capture, shift review, and attendance workflows.' },
 ] as const;
 
 const otherSolutionGroups = [
   { title: 'Physical access', links: [{ label: 'Access control', href: '/access-control-system' }, { label: 'Entrance management', href: '/entrance-control-system' }, { label: 'Visitor management', href: '/solutions/visitor-management' }] },
-  { title: 'Workplace services', links: [{ label: 'Door interlock system', href: '/solutions/door-interlock-system' }, { label: 'Canteen operations', href: '/solutions/canteen-operations' }, { label: 'Solution consultation', href: '/contact' }] },
+  { title: 'Workplace services', links: [{ label: 'Door interlock system', href: '/solutions/door-interlock-system' }, { label: 'Easy Canteen', href: '/solutions/canteen-operations' }, { label: 'Heximedia', href: '/solutions/heximedia' }, { label: 'Solution consultation', href: '/contact' }] },
 ] as const;
 
 const solutionDirectoryGroups: { title: string; links: readonly { id?: string; label: string; href: string; summary?: string }[] }[] = [
@@ -169,7 +170,7 @@ function PremiumNav() {
                   <p>{activeSolution ? `Explore ${activeSolution.label}` : 'Explore solutions'}</p>
                   <div className="premium-workforce-callout">
                     <strong>{activeSolution?.label ?? 'Choose a workflow to get started.'}</strong>
-                    <span>{activeSolution?.summary ?? 'Hover over or focus a solution to see more, or choose HR & payroll workflows to browse all 14 features.'}</span>
+                    <span>{activeSolution?.summary ?? 'Hover over or focus a solution to see more, or choose HRMS & Payroll to browse all 14 features.'}</span>
                     {activeSolution && <Link href={activeSolution.href}>Explore {activeSolution.label} <b aria-hidden="true">↗</b></Link>}
                   </div>
                 </>}

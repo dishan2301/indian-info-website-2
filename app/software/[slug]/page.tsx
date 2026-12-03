@@ -7,6 +7,7 @@ import { absoluteUrl, createPageMetadata } from '@/lib/site';
 import { PageHero } from '../../_components/page-hero';
 import { SiteFooter } from '../../_components/site-footer';
 import { SiteHeader } from '../../_components/site-header';
+import { EasytimePage } from '../../_components/easytime-page';
 import { softwarePlatforms } from '../../content';
 import { MotionReveal } from '../../_components/motion-reveal';
 import { softwareMedia } from '../../route-media';
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: SoftwarePageProps): Promise<M
 
 export default async function SoftwareDetailPage({ params }: SoftwarePageProps) {
   const { slug } = await params;
+  if (slug === 'easytime-online') return <EasytimePage slug="index" />;
   const software = softwarePlatforms.find((item) => item.slug === slug);
   if (!software) notFound();
   const media = softwareMedia[software.slug];

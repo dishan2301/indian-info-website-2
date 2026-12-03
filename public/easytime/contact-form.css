@@ -25,6 +25,38 @@
     cursor: pointer
 }
 
+.contact-card::before,
+.contact-card::after {
+    display: none !important;
+    content: none !important
+}
+
+.attendance-guide-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: min(calc(100% - 48px), 1160px);
+    min-height: 80px;
+    margin: 30px auto;
+    padding: 18px 22px;
+    border: 1px solid #ccdee8;
+    border-radius: 12px;
+    background: #edf6fb;
+    color: #112b3b
+}
+
+.attendance-guide-link > svg { color: #095878; flex: none; }
+.attendance-guide-copy { display: grid; gap: 2px; min-width: 0; }
+.attendance-guide-copy small { color: #476477; font-size: 12px; }
+.attendance-guide-copy strong { font-size: 19px; line-height: 1.3; }
+.attendance-guide-link > a { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: #095878; font-size: 14px; font-weight: 750; text-decoration: none; white-space: nowrap; }
+.attendance-guide-link > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 650px) {
+    .attendance-guide-link { width: calc(100% - 36px); flex-wrap: wrap; }
+    .attendance-guide-link > a { margin-left: 38px; }
+}
+
 .contact-modal[hidden] {
     display: none
 }

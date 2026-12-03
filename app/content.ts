@@ -1,4 +1,5 @@
 import { companyProfile, companyStats } from '@/lib/company-profile';
+import { heximedia } from './heximedia-content';
 
 export const companyFacts = [
   { value: String(companyProfile.foundedYear), label: 'Founded in Ahmedabad' },
@@ -6,37 +7,42 @@ export const companyFacts = [
 ] as const;
 
 export const customerOrganizations = [
-  { name: 'Torrent Power', logo: '/clients/torrent-hq.png' },
-  { name: 'Chiripal Industries Limited', logo: '/clients/client-logo-2.png' },
-  { name: 'Aditya Birla Group', logo: '/clients/aditya-birla-hq.jpg' },
-  { name: 'Zydus Lifesciences', logo: '/clients/zydus-hq.png' },
-  { name: 'AAD Mining Executors Group', logo: '/clients/client-logo-5.png' },
-  { name: 'Mylan', logo: '/clients/client-logo-6.png' },
-  { name: 'Astral Pipes', logo: '/clients/astral-hq.png' },
-  { name: 'Lincoln Pharmaceuticals Limited', logo: '/clients/client-logo-8.png' },
-  { name: 'Windsor Machines Limited', logo: '/clients/client-logo-9.png' },
-  { name: 'Bayer CropScience', logo: '/clients/bayer-hq.svg' },
-  { name: 'RSWM Limited', logo: '/clients/client-logo-11.png' },
-  { name: 'Torrent Gas', logo: '/clients/client-logo-12.png' },
-  { name: 'Smith Structures India Pvt. Ltd.', logo: '/clients/client-logo-13.png' },
-  { name: 'IIT Gandhinagar', logo: '/clients/client-logo-14.png' },
-  { name: 'Cadila Pharmaceuticals Limited', logo: '/clients/client-logo-15.png' },
-  { name: 'Varuna Group', logo: '/clients/client-logo-16.png' },
-  { name: 'Swiss', logo: '/clients/swiss-hq.png' },
-  { name: 'Sutlej Textiles and Industries Limited', logo: '/clients/client-logo-18.png' },
-  { name: 'Meghmani Group', logo: '/clients/client-logo-19.png' },
-  { name: 'Sudiva', logo: '/clients/sudiva-hq.png' },
-  { name: 'Haitian International', logo: '/clients/client-logo-21.png' },
+  { name: 'Torrent Power', logo: '/clients/roster/torrent-power.webp', industry: 'Power & Energy' },
+  { name: 'Zydus', logo: '/clients/roster/zydus.webp', industry: 'Pharmaceuticals' },
+  { name: 'Intas', logo: '/clients/roster/intas.webp', industry: 'Pharmaceuticals' },
+  { name: 'Safari', logo: '/clients/roster/safari.webp', industry: 'Luggage & Manufacturing' },
+  { name: 'Bayer', logo: '/clients/roster/bayer.webp', industry: 'Pharmaceuticals & Agriculture' },
+  { name: 'Nirma', logo: '/clients/roster/nirma.webp', industry: 'FMCG & Chemicals' },
+  { name: 'Arise Group of Industries', logo: '/clients/roster/arise-group.webp', industry: 'Industrial Manufacturing' },
+  { name: 'RSWM Limited', logo: '/clients/roster/rswm.webp', industry: 'Textiles' },
+  { name: 'Sutlej Textiles and Industries', logo: '/clients/roster/sutlej-textiles.webp', industry: 'Textiles' },
+  { name: 'INOXCVA', logo: '/clients/roster/inoxcva.webp', industry: 'Industrial Engineering' },
+  { name: 'Nitin Spinners Limited', logo: '/clients/roster/nitin-spinners.webp', industry: 'Textiles' },
+  { name: 'Aadhaan Solution', logo: '/clients/roster/aadhaan-solution.webp', industry: 'Staffing & Workforce Services' },
+  { name: 'Aayush Hospitals', logo: '/clients/roster/aayush-hospitals.webp', industry: 'Healthcare' },
+  { name: 'Astral Pipes', logo: '/clients/roster/astral-pipes.webp', industry: 'Building Materials & Manufacturing' },
+  { name: 'MOL', logo: '/clients/roster/mol.webp', industry: 'Agrochemicals (tentative)' },
+  { name: 'Jindal', logo: '/clients/roster/jindal.webp', industry: 'Industrial Manufacturing' },
+  { name: 'Sudiva', logo: '/clients/roster/sudiva.webp', industry: 'Textiles' },
+  { name: 'Sangam', logo: '/clients/roster/sangam.webp', industry: 'Textiles' },
+  { name: 'Vini', logo: '/clients/roster/vini.webp', industry: 'FMCG & Personal Care' },
+  { name: 'Sandesh', logo: '/clients/roster/sandesh.webp', industry: 'Media & Publishing' },
+  { name: 'Sabarmati Gas', logo: '/clients/roster/sabarmati-gas.webp', industry: 'Oil & Gas' },
+  { name: 'Infibeam Avenues', logo: '/clients/roster/infibeam-avenues.webp', industry: 'Fintech & Technology' },
+  { name: 'Panamax', logo: '/clients/roster/panamax.webp', industry: 'Telecom & Technology' },
+  { name: 'HyFun', logo: '/clients/roster/hyfun.webp', industry: 'Food Processing' },
+  { name: 'Unison', logo: '/clients/roster/unison.webp', industry: 'Pharmaceuticals' },
+  { name: 'Insud Pharma', logo: '/clients/roster/insud-pharma.webp', industry: 'Pharmaceuticals' },
+  { name: 'Emcure', logo: '/clients/roster/emcure.webp', industry: 'Pharmaceuticals' },
+  { name: 'Cygnet Infotech', logo: '/clients/roster/cygnet-infotech.webp', industry: 'IT & Software' },
 ] as const;
 
 export const clientQuotes = [
-  { company: 'Torrent Power', logo: '/clients/torrent-hq.png', quote: 'A connected view of attendance and access helps our teams keep everyday operations secure, accountable, and moving on time.' },
-  { company: 'Aditya Birla Group', logo: '/clients/aditya-birla-hq.jpg', quote: 'Indian Infotech brings practical workforce workflows together with dependable support, giving our people a clearer way to manage daily operations.' },
-  { company: 'Astral Pipes', logo: '/clients/astral-hq.png', quote: 'The combination of biometric attendance, access control, and useful reporting gives our sites stronger visibility from entry to shift completion.' },
-  { company: 'Bayer CropScience', logo: '/clients/bayer-hq.svg', quote: 'The solution makes workforce records easier to trust and easier to act on, while keeping controlled workplace access at the centre.' },
-  { company: 'Swiss', logo: '/clients/swiss-hq.png', quote: 'Reliable identification and straightforward attendance workflows help our teams spend less time chasing records and more time running the workplace.' },
-  { company: 'Zydus Lifesciences', logo: '/clients/zydus-hq.png', quote: 'Indian Infotech understands the discipline of regulated environments and supports secure, organized movement across the working day.' },
-  { company: 'Sudiva', logo: '/clients/sudiva-hq.png', quote: 'From implementation to ongoing help, the experience is focused, responsive, and built around making workforce administration simpler.' },
+  { company: 'Torrent Power', logo: '/clients/roster/torrent-power.webp', quote: 'A connected view of attendance and access helps our teams keep everyday operations secure, accountable, and moving on time.' },
+  { company: 'Astral Pipes', logo: '/clients/roster/astral-pipes.webp', quote: 'The combination of biometric attendance, access control, and useful reporting gives our sites stronger visibility from entry to shift completion.' },
+  { company: 'Bayer CropScience', logo: '/clients/roster/bayer.webp', quote: 'The solution makes workforce records easier to trust and easier to act on, while keeping controlled workplace access at the centre.' },
+  { company: 'Zydus Lifesciences', logo: '/clients/roster/zydus.webp', quote: 'Indian Infotech understands the discipline of regulated environments and supports secure, organized movement across the working day.' },
+  { company: 'Sudiva', logo: '/clients/roster/sudiva.webp', quote: 'From implementation to ongoing help, the experience is focused, responsive, and built around making workforce administration simpler.' },
 ] as const;
 
 export type SoftwarePlatform = {
@@ -92,7 +98,7 @@ export const softwarePlatforms: readonly SoftwarePlatform[] = [
   },
   {
     slug: 'canteen-management',
-    name: 'Canteen Management System',
+    name: 'Easy Canteen',
     category: 'Workplace',
     summary: 'Biometric canteen management designed to streamline employee identification, meal entitlements, transactions, and service administration.',
     modules: ['Employee identification', 'Meal transactions', 'Entitlement rules', 'Usage records', 'Operational reports'],
@@ -339,7 +345,8 @@ export const solutionProfiles: readonly SolutionProfile[] = [
   { slug: 'physical-access-control', name: 'Physical Access Control', problem: 'Without clear rules, people may not know which doors they can use, and managers may find it hard to review entry.', summary: 'Plan who may use each door, when they may enter, and what the team should do if a problem comes up.', workflow: ['List people and doors', 'Decide who may enter each area', 'Choose door readers and entry equipment', 'Test the setup and show teams how to use it'], hardwareFamilies: ['Access control', 'Entrance management'], softwareSlugs: ['visitor-management'] },
   { slug: 'visitor-management', name: 'Visitor Management', problem: 'When check-in, host messages, and visit records are separate, visitors and staff may be unsure what happens next.', summary: 'Coordinate visitor registration, authority approval, pass creation, entry and return checkout in one clear journey.', workflow: ['Register visitor and request permission', 'Get host or authority approval', 'Issue a visitor pass and record entry', 'Complete the visit, return the pass and check out'], hardwareFamilies: ['Access control'], softwareSlugs: ['visitor-management'] },
   { slug: 'entrance-management', name: 'Entrance Management', problem: 'Busy entrances need clear paths for people and vehicles.', summary: 'Plan gates, turnstiles, barriers, or checks around how people and vehicles use the entrance.', workflow: ['Watch how people and vehicles enter', 'Choose the right gates or barriers', 'Decide how entry checks will work', 'Choose who will run and support the entrance'], hardwareFamilies: ['Entrance management', 'Access control'], softwareSlugs: ['visitor-management'] },
-  { slug: 'canteen-operations', name: 'Canteen Operations', problem: 'Meal counts can be hard to check when employee details, meal rules, and payments are in different places.', summary: 'Use employee identification and meal rules to record canteen use and help the team check totals.', workflow: ['Identify the employee', 'Check which meal they can use', 'Record the meal', 'Review the canteen totals'], hardwareFamilies: ['Attendance'], softwareSlugs: ['canteen-management'] },
+  { slug: 'canteen-operations', name: 'Easy Canteen', problem: 'Meal counts can be hard to check when employee details, meal rules, and payments are in different places.', summary: 'Use employee identification and meal rules to record canteen use and help the team check totals.', workflow: ['Identify the employee', 'Check which meal they can use', 'Record the meal', 'Review the canteen totals'], hardwareFamilies: ['Attendance'], softwareSlugs: ['canteen-management'] },
+  { slug: heximedia.slug, name: heximedia.name, problem: 'Display content and operational status can be difficult to coordinate across locations.', summary: heximedia.hero.description, workflow: heximedia.media.steps.map((step) => step.title), hardwareFamilies: [], softwareSlugs: [] },
 ] as const;
 
 export type IndustryProfile = {

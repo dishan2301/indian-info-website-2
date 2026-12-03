@@ -64,7 +64,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         <div className="contact-location-map-large"><iframe title="Indian Infotech at 429, 425, 403 Gala Empire, Opp. Doordarshan Kendra, Nilmani Society, Thaltej, Ahmedabad, Gujarat 380054" src="https://www.google.com/maps?q=Indian+Infotech,+429,+425,+403+Gala+Empire,+Opp.+Doordarshan+Kendra,+Nilmani+Society,+Thaltej,+Ahmedabad,+Gujarat+380054&z=17&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
       </section>
 
-      <section className="contact-card-section"><EnquiryBrief initialContext={context} /></section>
+      <section className="contact-card-section" id="enquiry"><EnquiryBrief initialContext={context} /></section>
 
       <section className="section seo-faq" aria-labelledby="buyer-faq-title">
         <div className="section-heading"><p className="section-kicker">Buyer FAQ</p><h2 id="buyer-faq-title">Pricing, timing, and integration questions.</h2></div>

@@ -5,13 +5,20 @@ import test from 'node:test';
 
 const source = readFileSync(new URL('../public/easytime/contact-form.js', import.meta.url), 'utf8');
 
-test('dashboard exists before scripts and both routes initialize the cached script', () => {
+test('dashboard exists before scripts and product aliases share one landing renderer', () => {
   const html = readFileSync(new URL('../public/easytime/index.html', import.meta.url), 'utf8');
+  const sharedPage = readFileSync(new URL('../app/_components/easytime-page.tsx', import.meta.url), 'utf8');
   assert.match(html, /class="saas-playback"/);
   assert.match(html, /<img class="active" src="\/easytime\/assets\/software-demo\/admin.png"/);
-  for (const file of ['../app/_components/easytime-page.tsx', '../app/solutions/[slug]/page.tsx']) {
-    assert.match(readFileSync(new URL(file, import.meta.url), 'utf8'), /<EasytimeContactScript\s*\/>/);
+  assert.match(html, /<h1>EasyTime<br><em>Online\.<\/em><\/h1>/);
+  assert.match(sharedPage, /<EasytimeContactScript\s*\/>/);
+  assert.match(sharedPage, /<EasytimePhoneTourScript\s*\/>/);
+  for (const file of ['../app/software/[slug]/page.tsx', '../app/solutions/[slug]/page.tsx']) {
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+    assert.match(source, /import \{ EasytimePage \}/);
+    assert.match(source, /<EasytimePage slug="index"/);
   }
+  assert.doesNotMatch(readFileSync(new URL('../app/solutions/[slug]/page.tsx', import.meta.url), 'utf8'), /function easyTimeBody/);
 });
 
 test('revisiting a page starts a new dashboard without duplicating markup or timers', () => {

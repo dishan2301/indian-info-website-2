@@ -383,7 +383,7 @@ export const solutionEditorial: Record<string, SolutionEditorial> = {
     workflowDescription: 'Make entitlements, meal periods, vendor roles, and reconciliation steps easy to see.',
     componentsTitle: 'Connect staff identification with canteen software.',
     productLabel: 'Employee identity devices',
-    softwareLabel: 'Canteen management software',
+    softwareLabel: 'Easy Canteen',
     nextTitle: 'Tell us how meal service works at your workplace.',
     nextAction: 'Plan canteen operations',
   },

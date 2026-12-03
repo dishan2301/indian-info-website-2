@@ -96,17 +96,6 @@
     object-fit: contain
 }
 
-.partner-brand[data-name="Astral Pipes"],
-.partner-brand[data-name="Cadila Pharmaceuticals"] {
-    border-radius: 12px;
-    background: #161616
-}
-
-.partner-brand[data-name="Astral Pipes"] .partner-logo-image,
-.partner-brand[data-name="Cadila Pharmaceuticals"] .partner-logo-image {
-    padding: 7px
-}
-
 .testimonial-logo {
     display: block;
     flex: none;

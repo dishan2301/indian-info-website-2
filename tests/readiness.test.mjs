@@ -89,12 +89,13 @@ test('technical buyers can download specifications and use tender guidance', () 
   assert.match(specification, /currently published catalogue information/);
   const product = readFileSync('app/products/[slug]/page.tsx', 'utf8');
   assert.match(product, /Download summary/);
-  const procurement = readFileSync('app/resources/procurement/page.tsx', 'utf8');
-  for (const item of ['Operating scope', 'Functional requirements', 'Integration requirements', 'Commercial response', 'Evaluation method']) assert.match(procurement, new RegExp(item));
+  const procurement = readFileSync('app/_components/technical-destination-content.ts', 'utf8');
+  for (const item of ['Operating scope', 'Functional requirements', 'Integration requirements', 'Commercial response', 'Evaluate evidence and assumptions']) assert.match(procurement, new RegExp(item));
+  assert.match(readFileSync('app/_components/technical-destination.tsx', 'utf8'), /page\.cards\.map/);
   assert.match(readFileSync('app/sitemap.ts', 'utf8'), /\/resources\/procurement/);
-  const developers = readFileSync('app/developers/page.tsx', 'utf8');
+  const developers = readFileSync('app/_components/technical-destination-content.ts', 'utf8');
   assert.doesNotMatch(developers, /noIndex/);
-  for (const item of ['Discover', 'Design', 'Prove', 'Operate', 'Public endpoint documentation is pending approval']) assert.match(developers, new RegExp(item));
+  for (const item of ['Discover', 'Prove', 'Operate', 'Public endpoint references should be published only after']) assert.match(developers, new RegExp(item));
 });
 
 test('product comparison preserves a shortlist through review', () => {
@@ -106,10 +107,11 @@ test('product comparison preserves a shortlist through review', () => {
 });
 
 test('knowledge center indexes current guidance without inventing API availability', () => {
-  const knowledge = readFileSync('app/knowledge/page.tsx', 'utf8');
-  for (const item of ['CollectionPage', 'ItemList', 'FAQPage', 'Product catalogue', 'Integration reference', 'Trust Center', 'Business-case calculator']) assert.match(knowledge, new RegExp(item));
-  assert.match(knowledge, /only after its product or software version, owner, and source are approved/);
-  assert.match(readFileSync('app/support/page.tsx', 'utf8'), /href: title === 'Raise a support request'.*'\/knowledge'/);
+  const knowledge = readFileSync('app/_components/technical-destination.tsx', 'utf8');
+  for (const item of ['Integration reference', 'Trust Center', 'Business-case calculator']) assert.match(knowledge, new RegExp(item));
+  assert.match(readFileSync('app/_components/technical-destination.tsx', 'utf8'), /CollectionPage/);
+  assert.match(readFileSync('app/_components/technical-destination.tsx', 'utf8'), /FAQPage/);
+  assert.match(readFileSync('app/_components/technical-destination-content.ts', 'utf8'), /secondary:\{label:'Knowledge center',href:'\/knowledge'\}/);
   assert.match(readFileSync('app/sitemap.ts', 'utf8'), /'\/knowledge'/);
 });
 
@@ -157,15 +159,16 @@ test('trust center publishes an evidence register without inventing certificatio
   const evidence = readFileSync('app/trust/content.ts', 'utf8');
   for (const status of ['Published', 'Request review', 'Awaiting approved source', 'Not connected']) assert.match(evidence, new RegExp(status));
   for (const owner of ['Website operations', 'Support', 'Quality', 'Engineering']) assert.match(evidence, new RegExp(owner));
-  const trust = readFileSync('app/trust/page.tsx', 'utf8');
+  const trust = readFileSync('app/_components/technical-destination.tsx', 'utf8');
   assert.match(trust, /trustEvidence\.map/);
   assert.match(trust, /ItemList/);
   const security = readFileSync('app/trust/security/page.tsx', 'utf8');
   for (const control of ['Transport security', 'Content execution', 'Framing protection', 'Browser capabilities']) assert.match(evidence, new RegExp(control));
   assert.match(security, /do not automatically describe/i);
-  const disclosure = readFileSync('app/trust/responsible-disclosure/page.tsx', 'utf8');
-  assert.match(disclosure, /does not promise a response or remediation deadline/i);
-  assert.match(disclosure, /companyProfile\.supportEmail/);
+  const disclosure = readFileSync('app/_components/technical-detail-content.ts', 'utf8');
+  assert.match(disclosure, /stop and report privately/i);
+  assert.match(disclosure, /Do not send credentials, keys or personal data/i);
+  assert.doesNotMatch(readFileSync('app/_components/technical-destination-content.ts', 'utf8'), /response within \d+ days/i);
 });
 
 test('case-study intake preserves metric provenance and permission', () => {

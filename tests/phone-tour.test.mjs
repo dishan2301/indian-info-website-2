@@ -11,10 +11,11 @@ for (const scoped of [true, false]) {
     let parent;
     const page = { append() { parent = 'page'; throw mounted; } };
     const body = { append() { parent = 'body'; throw mounted; } };
-    const entry = { closest(selector) { assert.equal(selector, '.easytime-page'); return scoped ? page : null; } };
-    const trigger = { cloneNode: () => entry, replaceWith() {} };
+    const entry = { dataset: {}, closest(selector) { assert.equal(selector, '.easytime-page'); return scoped ? page : null; } };
+    const trigger = { dataset: {}, cloneNode: () => entry, replaceWith() {} };
     const dialog = { setAttribute() {} };
     assert.throws(() => runInNewContext(source, {
+      window: {},
       document: {
         body,
         querySelector: selector => selector === '.mobile-proof' ? trigger : null,
@@ -34,10 +35,10 @@ for (const reduced of [true, false]) test(`workspace guide supports navigation a
   let timerId = 0;
   const nodes = new Map();
   const node = key => {
-    if (!nodes.has(key)) nodes.set(key, { dataset: {}, textContent: '', setAttribute() {}, animate: () => ({ cancel() {} }), addEventListener(type, handler) { this[type] = handler; } });
+    if (!nodes.has(key)) nodes.set(key, { dataset: {}, textContent: '', setAttribute() {}, insertBefore() {}, animate: () => ({ cancel() {} }), addEventListener(type, handler) { this[type] = handler; } });
     return nodes.get(key);
   };
-  const entry = { closest: () => null, addEventListener(type, handler) { this[type] = handler; } };
+  const entry = { dataset: {}, closest: () => null, addEventListener(type, handler) { this[type] = handler; } };
   const viewport = node('.pt-scroll');
   viewport.querySelector = () => ({ offsetTop: 200 });
   viewport.querySelectorAll = () => [];
@@ -47,12 +48,13 @@ for (const reduced of [true, false]) test(`workspace guide supports navigation a
     showModal() { this.open = true; },
   };
   runInNewContext(source, {
+    window: {},
     document: {
       body: { append() {}, classList: { add() {} } },
-      querySelector: selector => selector === '.mobile-proof' ? { cloneNode: () => entry, replaceWith() {} } : null,
+      querySelector: selector => selector === '.mobile-proof' ? { dataset: {}, cloneNode: () => entry, replaceWith() {} } : null,
       querySelectorAll: () => [], createElement: () => dialog, addEventListener() {},
     },
-    matchMedia: () => ({ matches: reduced }),
+    matchMedia: () => ({ matches: reduced, addEventListener() {} }),
     setTimeout(callback) { timers.set(++timerId, callback); return timerId; },
     clearTimeout(id) { timers.delete(id); },
   });

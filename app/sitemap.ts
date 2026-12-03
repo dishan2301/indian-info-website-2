@@ -5,7 +5,7 @@ import { insights } from './insights/content';
 import { seoLandingPages } from './seo-landing-content';
 import { approvedCaseStudies } from './proof-content';
 
-const routes = ['', '/platform', '/products', '/compare', '/software', '/solutions', '/industries', '/technologies', '/engineering', '/integrations', '/developers', '/developers/integration-reference', '/knowledge', '/resources', '/resources/procurement', '/insights', '/support', '/case-studies', '/case-studies/contribute', '/testimonials', '/partners', '/academy', '/certification', '/trust', '/trust/security', '/trust/responsible-disclosure', '/trust/quality-policy', '/company', '/about-us', '/contact', '/solution-builder', '/privacy', '/cookies', '/terms'];
+const routes = ['', '/platform', '/products', '/compare', '/software', '/solutions', '/contract-labour-management', '/industries', '/technologies', '/engineering', '/integrations', '/developers', '/developers/integration-reference', '/knowledge', '/resources', '/resources/procurement', '/insights', '/support', '/case-studies', '/case-studies/contribute', '/testimonials', '/partners', '/academy', '/certification', '/trust', '/trust/security', '/trust/responsible-disclosure', '/trust/quality-policy', '/company', '/about-us', '/contact', '/solution-builder', '/privacy', '/cookies', '/terms'];
 const productCategoryRoutes = [...new Set(products.map((product) => product.family))].map((family) => family.toLowerCase().replace(/\s+/g, '-'));
 
 export default function sitemap(): MetadataRoute.Sitemap {
