@@ -33,7 +33,7 @@ export function EnquiryBrief({ initialContext = "" }: EnquiryBriefProps) {
       }
       if (!validation.valid) throw new Error(validation.errors[0])
 
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(companyProfile.formRecipientEmail)}`, {
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(companyProfile.email)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -43,7 +43,7 @@ export function EnquiryBrief({ initialContext = "" }: EnquiryBriefProps) {
           organization: validation.data.organization || "Not provided",
           message: validation.data.message,
           context: validation.data.context || "Direct contact page enquiry",
-          _subject: `Indian Infotech website enquiry from ${validation.data.name}`,
+          _subject: `[Enquiry from website] ${validation.data.name}`,
           _template: "table",
           _captcha: "false",
           _url: window.location.href.split("?")[0],
