@@ -8,6 +8,8 @@ import { insights } from '@/app/insights/content';
 import { companyStats, completedYearsSince } from '@/lib/company-profile';
 import type { SanityInsight } from '@/lib/sanity/content';
 
+const homepageCustomers = [...customerOrganizations.slice(1), customerOrganizations[0]];
+
 const industries = [
   { name: 'Pharma', slug: 'pharma', icon: '/industries/icons/pharma.png', eyebrow: 'Controlled environments', title: 'Clean movement through every critical zone.', text: 'Coordinate shifts, visitors, clean-room access, and workforce records around the discipline of regulated facilities.', image: '/generated/industries/pharma-workplace-v2.png', alt: 'Pharmaceutical technician using an access reader beside a stainless cleanroom interlock door' },
   { name: 'Chemical', slug: 'chemical', icon: '/industries/icons/chemical.png', eyebrow: 'Safety-led operations', title: 'The right people, in the right operating areas.', text: 'Connect identity, attendance, contractor movement, and controlled access across complex processing environments.', image: '/generated/industries/chemical-workplace-v1.webp', alt: 'Original 3D scene of controlled workforce entry at a chemical processing plant' },
@@ -188,7 +190,7 @@ export function IndustriesAndClients() {
       </div>
     </div>
     <Reveal className="home-client-heading"><p>2,500+ clients served</p><h2>Trusted by organizations across industries and 7+ countries.</h2><span>The logos below are a selection from our 2,500+ client base.</span></Reveal>
-    <Reveal className="home-client-grid" repeat>{customerOrganizations.map((customer) => <div key={customer.name}><Image src={customer.logo} alt={customer.name} width={131} height={60} /></div>)}</Reveal>
+    <Reveal className="home-client-grid" repeat>{homepageCustomers.map((customer) => <div key={customer.name}><Image src={customer.logo} alt={customer.name} width={131} height={60} /></div>)}</Reveal>
   </section>;
 }
 
