@@ -13,7 +13,7 @@ export function DeviceHero() {
  <input className={d.motionToggle} id="pause-hero-motion" type="checkbox" />
  <label className={d.motionLabel} htmlFor="pause-hero-motion">Pause animation</label>
  <div className={d.devices}>
- <div className={d.deviceFloat} data-travel-device><Image src="/campaign/hrms-device-hero.png" alt="HR and payroll dashboards on a tablet with keyboard and a smartphone" width={1536} height={1024} sizes="(max-width:650px) 125vw,85vw" /></div>
+ <div className={d.deviceFloat} data-travel-device><Image src="/campaign/hrms-device-hero.png" alt="HR and payroll dashboards on a tablet with keyboard and a smartphone" width={1536} height={1024} sizes="(max-width: 760px) calc(100vw - 44px), (max-width: 1891px) 55vw, 1040px" /></div>
  <div className={d.featureLayer} aria-hidden="true">
   <div className={`${d.popCard} ${d.attendanceCard}`}><div className={d.cardSurface}><span className={d.cardIcon}><Activity size={14}/></span><span className={d.cardEyebrow}>ATTENDANCE</span><strong>Today at a glance</strong><div className={d.miniStat}><b>96.8%</b><span>On-time attendance <i>↗ 4.2%</i></span></div></div></div>
   <div className={`${d.popCard} ${d.leaveCard}`}><div className={d.cardSurface}><span className={d.cardIcon}><Check size={14}/></span><span className={d.cardEyebrow}>LEAVE REQUEST</span><strong>Approved in seconds</strong><div className={d.miniPerson}><i>MP</i><span>Meera Patel<small>3 days · Casual leave</small></span><b>✓</b></div></div></div>

@@ -17,7 +17,7 @@ export function SolutionHero({ eyebrow, title, description, image, alt, action, 
         <p className={s.eyebrow}>{eyebrow}</p><h1>{title}</h1><p className={s.lead}>{description}</p>
         <div className={s.actions}><Link className={s.primary} href={`/contact?solution=${topic}`}>{action} <span aria-hidden="true">↗</span></Link><a className={s.secondary} href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a></div>
       </div>
-      <figure className={s.heroVisual}><Image src={image} alt={alt} fill priority sizes="(max-width: 800px) 100vw, 52vw" /><figcaption>From Indian Infotech · Built around your site</figcaption></figure>
+      <figure className={s.heroVisual}><Image src={image} alt={alt} fill loading="eager" fetchPriority="high" sizes="(max-width: 800px) 90vw, (max-width: 1440px) 45vw, 628px" /><figcaption>From Indian Infotech · Built around your site</figcaption></figure>
     </div>
     <div className={s.summary}>{children}</div>
   </>;

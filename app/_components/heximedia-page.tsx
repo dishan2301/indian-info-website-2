@@ -45,7 +45,7 @@ export function HeximediaPage() {
           </div>
           <figure className={styles.heroVisual}>
             <Image {...hero.visual} className={styles.heroPhoto}
-              sizes="(max-width: 900px) 94vw, (max-width: 1250px) 54vw, 680px" fetchPriority="high" />
+              sizes="(max-width: 900px) calc(100vw - 36px), (max-width: 1250px) 54vw, 680px" loading="eager" fetchPriority="high" />
             <figcaption className={styles.heroCaption}>{hero.caption}</figcaption>
           </figure>
         </div>

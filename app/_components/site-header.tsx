@@ -151,6 +151,7 @@ function PremiumNav() {
                         className={activeWorkforceProduct === solution.href ? 'is-active' : ''}
                         href={solution.href}
                         key={solution.href}
+                        prefetch={activeWorkforceProduct === solution.href ? null : false}
                         onFocus={() => setActiveWorkforceProduct(solution.href)}
                         onPointerEnter={(event) => { if (event.pointerType !== 'touch') setActiveWorkforceProduct(solution.href); }}
                       >

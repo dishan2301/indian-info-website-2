@@ -58,7 +58,7 @@ export function DoorInterlockPage() {
         </div>
       </div>
       <div className={interlock.heroVisual}>
-        <Image className={interlock.sectionImage} src="/campaign/core-systems/door-interlock-airlock-touchless.webp" alt="A gloved hand hovers near the no-touch switch by the open cleanroom door. The second door has its own switch and stays closed under a red status light." width={1536} height={1024} fetchPriority="high" sizes="(max-width: 850px) calc(100vw - 40px), 50vw" />
+        <Image className={interlock.sectionImage} src="/campaign/core-systems/door-interlock-airlock-touchless.webp" alt="A gloved hand hovers near the no-touch switch by the open cleanroom door. The second door has its own switch and stays closed under a red status light." width={1536} height={1024} loading="eager" fetchPriority="high" sizes="(max-width: 850px) calc(100vw - 40px), (max-width: 1440px) 50vw, 720px" />
       </div>
     </section>
 

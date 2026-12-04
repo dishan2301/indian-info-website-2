@@ -31,7 +31,7 @@ export function AccessControlPage({ page }: { page: SeoLandingPage }) {
         <div className={styles.actions}><Link className={styles.button} href="/contact?solution=access-control-system">Plan your access system <ArrowUpRight size={17} aria-hidden="true" /></Link><a href="#access-workflow">See how it works <ArrowDown size={16} aria-hidden="true" /></a></div>
       </div>
       <figure className={styles.accessImage}>
-        <Image src="/generated/routes/solution-physical-access-control.webp" alt="An employee presents a credential at a controlled workplace entrance" fill sizes="(max-width: 800px) 100vw, 53vw" fetchPriority="high" />
+        <Image src="/generated/routes/solution-physical-access-control.webp" alt="An employee presents a credential at a controlled workplace entrance" fill sizes="(max-width: 800px) calc(100vw - 36px), (max-width: 1280px) 48vw, 610px" loading="eager" fetchPriority="high" />
         <figcaption>Credential check at a controlled lobby entrance</figcaption>
       </figure>
     </section>

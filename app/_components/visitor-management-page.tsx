@@ -49,7 +49,7 @@ export function VisitorManagementPage() {
         <div className={styles.actions}><Link className={styles.primary} href="/contact?solution=visitor-management">Book an EasyVisit demo ↗</Link><a href="#visitor-journey">See the visit workflow ↓</a></div>
       </div>
       <div className={`${styles.heroVisual} ${overview.heroImage}`}>
-        <Image src="/campaign/product-moments/visitor-management-v2.png" alt="A visitor checking in at a workplace reception desk" fill fetchPriority="high" sizes="100vw" />
+        <Image src="/campaign/product-moments/visitor-management-v2.png" alt="A visitor checking in at a workplace reception desk" fill loading="eager" fetchPriority="high" sizes="100vw" />
       </div>
     </section>
     <nav className={overview.contents} aria-label="On this page">

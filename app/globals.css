@@ -761,7 +761,6 @@ h1 em { color: var(--teal-300); font-style: normal; font-weight: 500; }
 .page-hero-media img { width: 100%; height: 100%; }
 .page-hero-contact { min-height: 100svh; }
 .page-hero-contact .page-hero-media img { object-fit: cover; }
-.page-hero-media-mobile { display: none; }
 .page-hero-overlay { background: linear-gradient(90deg, rgba(255,255,255,.97), rgba(255,255,255,.82) 40%, rgba(255,255,255,.08) 68%, transparent); inset: 0; position: absolute; z-index: -2; }
 .page-hero-copy-right .page-hero-overlay { background: linear-gradient(270deg, rgba(255,255,255,.97), rgba(255,255,255,.84) 38%, rgba(255,255,255,.12) 68%, transparent); }
 .page-hero-light { color: white; }
@@ -2091,8 +2090,6 @@ h1 em { color: var(--teal-300); font-style: normal; font-weight: 500; }
   .poster-hero-description { font-size: .94rem; max-width: 36ch; }
   .poster-overlay-left-dark .poster-hero-shade { background: linear-gradient(180deg, rgba(4,4,4,.9) 0%, rgba(4,4,4,.68) 37%, rgba(4,4,4,.08) 68%, transparent 100%); }
   .page-hero { min-height: 74svh; padding: 120px 1.25rem 3rem; }
-  .page-hero-media-desktop { display: none; }
-  .page-hero-media-mobile { display: block; }
   .page-hero-overlay { background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.76) 42%, rgba(255,255,255,.05) 75%, transparent); }
   .page-hero-copy-right .page-hero-overlay { background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.76) 42%, rgba(255,255,255,.05) 75%, transparent); }
   .page-hero-light .page-hero-overlay { background: linear-gradient(180deg, rgba(4,4,4,.9), rgba(4,4,4,.7) 42%, rgba(4,4,4,.08) 76%, transparent); }

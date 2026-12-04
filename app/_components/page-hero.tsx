@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { StructuredData } from '@/components/structured-data';
 import { absoluteUrl } from '@/lib/site';
@@ -80,12 +80,17 @@ export function PageHero({ eyebrow, title, description, marker = 'II / SYSTEMS',
   const media = pageMedia
     ? { desktop: pageMedia.desktop, mobile: pageMedia.mobile ?? pageMedia.desktop, tone: 'light' as const }
     : specificIndustryMedia || campaignMedia;
+  const imageProps = { alt: '', fill: true, sizes: '100vw' };
+  const { props: desktopImage } = getImageProps({ ...imageProps, src: media.desktop, loading: 'eager', fetchPriority: 'high' });
+  const { props: mobileImage } = getImageProps({ ...imageProps, src: media.mobile });
   return (
     <>
       {breadcrumbSchema ? <StructuredData data={breadcrumbSchema} /> : null}
       <section className={`page-hero page-hero-${media.tone} ${'copySide' in media && media.copySide === 'right' ? 'page-hero-copy-right' : ''} ${className ?? ''}`}>
-        <div className="page-hero-media page-hero-media-desktop"><Image src={media.desktop} alt="" fill priority sizes="100vw" /></div>
-        <div className="page-hero-media page-hero-media-mobile"><Image src={media.mobile} alt="" fill priority sizes="100vw" /></div>
+        <picture className="page-hero-media">
+          <source media="(max-width: 760px)" srcSet={mobileImage.srcSet} sizes={mobileImage.sizes} />
+          <img {...desktopImage} />
+        </picture>
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="page-hero-copy">
           <p className="eyebrow"><span /> {eyebrow}</p>

@@ -83,7 +83,7 @@ export function CanteenOperationsPage() {
       { '@type': 'ListItem', position: 2, name: software.name, item: absoluteUrl('/solutions/canteen-operations') },
     ] }} />
     <section className={styles.canteenHero} aria-labelledby="canteen-title">
-      <Image src={media.image} alt={media.alt} fill sizes="100vw" fetchPriority="high" />
+      <Image src={media.image} alt={media.alt} fill sizes="100vw" loading="eager" fetchPriority="high" />
       <div className={styles.canteenBannerCopy}>
         <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/solutions">Solutions</Link><span>/</span><span aria-current="page">{software.name}</span></nav>
         <h1 id="canteen-title">{software.name}</h1>

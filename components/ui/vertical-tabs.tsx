@@ -141,7 +141,7 @@ export function VerticalTabs({ services, enabled = true }: { services: readonly 
                 <motion.div key={current.id} custom={direction} className={styles.slide}
                   variants={{ enter: (d: number) => ({ y: reduced ? 0 : `${d * 30}%`, opacity: 0 }), center: { y: 0, opacity: 1 }, exit: (d: number) => ({ y: reduced ? 0 : `${d * -30}%`, opacity: 0 }) }}
                   initial="enter" animate="center" exit="exit" transition={{ duration: reduced ? 0 : .55, ease: [.22, 1, .36, 1] }}>
-                  <img src={current.image} alt={`${current.title}: people working together`} onError={event => { const img = event.currentTarget; if (!img.dataset.fallback) { img.dataset.fallback = 'true'; img.src = current.fallbackImage; } }} />
+                  <img src={current.image} alt={`${current.title}: people working together`} loading="lazy" decoding="async" onError={event => { const img = event.currentTarget; if (!img.dataset.fallback) { img.dataset.fallback = 'true'; img.src = current.fallbackImage; } }} />
                   <div className={styles.shade} />
                 </motion.div>
               </AnimatePresence>
