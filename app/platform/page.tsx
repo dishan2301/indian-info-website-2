@@ -72,7 +72,7 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      <section className="decision-band"><div><p className="section-kicker light">Start with the requirement</p><h2>Hardware, software, or a multi-site operating workflow?</h2></div><Link className="button button-primary" href="/contact">Scope your project <span aria-hidden="true">↗</span></Link></section>
+      <section className="decision-band"><div><p className="section-kicker light">Start with the requirement</p><h2>Hardware, software, or a multi-site operating workflow?</h2></div><Link className="button button-primary" href="/contact#enquiry">Scope your project <span aria-hidden="true">↗</span></Link></section>
       <SiteFooter />
     </main>
   );

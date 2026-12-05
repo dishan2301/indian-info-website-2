@@ -58,7 +58,7 @@
 
 .heroVisual { display: grid; gap: 6px; }
 .heroCaption { color: var(--hero-muted); font-size: .78rem; }
-.heroPhoto {
+.heroVideo {
   display: block;
   width: 100%;
   height: auto;

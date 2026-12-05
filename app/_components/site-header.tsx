@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Boxes, Factory, UsersRound } from 'lucide-react';
 import { hrmsModules, products } from '../content';
+import { heximedia } from '../heximedia-content';
 
 const Link = (props: React.ComponentProps<typeof NextLink>) => <NextLink prefetch={false} {...props} />;
 
@@ -44,7 +45,7 @@ const workforceProducts = [
 
 const otherSolutionGroups = [
   { title: 'Physical access', links: [{ label: 'Access control', href: '/access-control-system' }, { label: 'Entrance management', href: '/entrance-control-system' }, { label: 'Visitor management', href: '/solutions/visitor-management' }] },
-  { title: 'Workplace services', links: [{ label: 'Door interlock system', href: '/solutions/door-interlock-system' }, { label: 'Easy Canteen', href: '/solutions/canteen-operations' }, { label: 'Heximedia', href: '/solutions/heximedia' }, { label: 'Solution consultation', href: '/contact' }] },
+  { title: 'Workplace services', links: [{ label: 'Door interlock system', href: '/solutions/door-interlock-system' }, { label: 'Easy Canteen', href: '/solutions/canteen-operations' }, { label: heximedia.name, href: heximedia.path }, { label: 'Solution consultation', href: '/contact#enquiry' }] },
 ] as const;
 
 const solutionDirectoryGroups: { title: string; links: readonly { id?: string; label: string; href: string; summary?: string }[] }[] = [
@@ -75,7 +76,7 @@ const mobileIndustriesLink = { label: 'Industries', href: '/industries', icon: F
 
 const mobileUtilityLinks = [
   { label: 'Careers', href: '/careers' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Contact', href: '/contact#enquiry' },
   { label: 'Blog', href: '/insights' },
   { label: 'About Us', href: '/about-us' },
   { label: 'Search', href: '/search' },
@@ -214,7 +215,7 @@ export function SiteHeader() {
 
       <PremiumNav key={pathname} />
 
-      <div className="header-actions"><Link className="header-cta" href="/contact">Contact</Link></div>
+      <div className="header-actions"><Link className="header-cta" href="/contact#enquiry">Contact</Link></div>
 
       <details
         className="mobile-menu"

@@ -52,7 +52,7 @@ export default function CareersPage() {
         <h1 id="careers-title">Do good work.<br /><span>Help people work better.</span></h1>
         <p className={styles.heroLead}>Build software and workplace systems that help teams show up, stay safe, and get work done.</p>
         <div className={styles.heroActions}>
-          <Link className={styles.primaryAction} href="/contact?topic=Careers">Start a conversation <ArrowUpRight aria-hidden="true" size={17} /></Link>
+          <Link className={styles.primaryAction} href="/contact?topic=Careers#enquiry">Start a conversation <ArrowUpRight aria-hidden="true" size={17} /></Link>
           <a className={styles.secondaryAction} href="#career-paths">Explore career paths <ArrowDown aria-hidden="true" size={16} /></a>
         </div>
         <div className={styles.heroNote}><span className={styles.noteDot} /> Ahmedabad roots <i aria-hidden="true">·</i> Ideas with reach</div>
@@ -81,14 +81,14 @@ export default function CareersPage() {
 
     <section className={styles.paths} id="career-paths">
       <div className={styles.pathsHeading}><div><div className={styles.sectionLabel}><span>02</span> FIND YOUR KIND OF CHALLENGE</div><h2>Different strengths.<br /><em>Shared momentum.</em></h2></div><p>Explore the kinds of work that come together here. Your experience may fit one path—or connect a few.</p></div>
-      <MotionReveal><div className={styles.pathGrid}>{careerPaths.map((path, index) => { const Icon = path.icon; return <article className={styles.pathCard} key={path.title}><div className={styles.pathTop}><span>0{index + 1}</span><Icon aria-hidden="true" size={22} strokeWidth={1.7} /></div><h3>{path.title}</h3><p>{path.text}</p><Link href={`/contact?topic=Careers&interest=${encodeURIComponent(path.title)}`} aria-label={`Ask about ${path.title} careers`}>Explore this path <ArrowUpRight aria-hidden="true" size={16} /></Link></article>; })}</div></MotionReveal>
+      <MotionReveal><div className={styles.pathGrid}>{careerPaths.map((path, index) => { const Icon = path.icon; return <article className={styles.pathCard} key={path.title}><div className={styles.pathTop}><span>0{index + 1}</span><Icon aria-hidden="true" size={22} strokeWidth={1.7} /></div><h3>{path.title}</h3><p>{path.text}</p><Link href={`/contact?topic=Careers&interest=${encodeURIComponent(path.title)}#enquiry`} aria-label={`Ask about ${path.title} careers`}>Explore this path <ArrowUpRight aria-hidden="true" size={16} /></Link></article>; })}</div></MotionReveal>
       <p className={styles.pathFootnote}>These are areas of work, not confirmed job openings. Tell us what interests you and we’ll direct your message to the right team.</p>
     </section>
 
     <section className={styles.invite}>
       <div className={styles.inviteMark} aria-hidden="true"><span>II</span><i /><i /><i /></div>
       <div className={styles.inviteCopy}><p className={styles.sectionLabel}><span>03</span> YOUR NEXT CHAPTER</p><h2>Curious what we could build <em>together?</em></h2><p>Tell us what you’re great at, what kind of work gives you energy, and how you’d like to contribute. We’d be glad to hear from you.</p></div>
-      <Link className={styles.inviteAction} href="/contact?topic=Careers">Introduce yourself <ArrowUpRight aria-hidden="true" size={18} /></Link>
+      <Link className={styles.inviteAction} href="/contact?topic=Careers#enquiry">Introduce yourself <ArrowUpRight aria-hidden="true" size={18} /></Link>
       <span className={styles.inviteSpark} aria-hidden="true">✳</span>
     </section>
 

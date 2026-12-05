@@ -1,23 +1,44 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { DoorClosed, Factory, Fingerprint, UsersRound } from 'lucide-react';
 import { createPageMetadata } from '@/lib/site';
 import { PageHero } from '../_components/page-hero';
 import { SiteFooter } from '../_components/site-footer';
 import { SiteHeader } from '../_components/site-header';
 import { companyFacts } from '../content';
+import styles from './about.module.css';
 
 export const metadata: Metadata = createPageMetadata({ title: 'About Indian Infotech', description: 'Founded in Ahmedabad in 2011, Indian Infotech develops HRMS, biometric attendance, access control, and clean-room systems.', path: '/about-us' });
 
-const strengths = ['Comprehensive HRMS Solutions', 'Robust Access Control Systems', 'Advanced Biometric Integrations', 'Tailored Industry-specific Applications'] as const;
+const strengths = [
+  { Icon: UsersRound, title: 'Comprehensive HRMS solutions', description: 'Bring employee records, leave, shifts, and payroll into one workflow.', href: '/hrms-payroll' },
+  { Icon: DoorClosed, title: 'Robust access control systems', description: 'Set permissions by role, zone, or schedule and review access events when needed.', href: '/access-control-system' },
+  { Icon: Fingerprint, title: 'Advanced biometric integrations', description: 'Connect biometric terminals to attendance software so verified punches can feed time and payroll records.', href: '/biometric-attendance-system' },
+  { Icon: Factory, title: 'Tailored industry applications', description: 'Match the system to your site, from factory shifts and entry gates to controlled pharmaceutical spaces.', href: '/industries' },
+] as const;
+
+const expertise = [
+  { Icon: UsersRound, title: 'HRMS & time office', description: 'Give employees access to HR tools and attendance information. Real-time records help teams manage time-office work and make better workforce decisions.' },
+  { Icon: Fingerprint, title: 'Biometrics & access control', description: 'Use biometric verification to record attendance and control who can enter secure areas across corporate offices and industrial facilities.' },
+  { Icon: DoorClosed, title: 'Cleanrooms & door interlocks', description: 'Control entry in pharmaceutical cleanrooms and other sensitive environments with door interlock systems tailored to site requirements and safety standards.' },
+] as const;
 
 export default function AboutPage() {
   return <main>
     <SiteHeader />
     <PageHero eyebrow="About us" title="Inventing Tomorrow’s Indian Infotech Today" description="Founded in 2011, Indian Infotech has established itself as a prominent leader in Human Resource Management Systems and access control technologies." marker="II / SINCE 2011" />
 
-    <section className="about-story about-origin">
-      <div><p className="section-kicker">Indian Infotech</p><h2>Advanced, secure, and intuitive workplace technology.</h2></div>
-      <div><p>Founded in 2011, Indian Infotech has established itself as a prominent leader in Human Resource Management Systems (HRMS) and access control technologies. Our commitment to excellence is showcased in our advanced, secure, and intuitive products that streamline time office management and ensure controlled access to facilities.</p><p>We understand the importance of precise, reliable systems in today’s fast-paced business environments. Our experienced team drives innovation, providing industries with key tools for enhanced performance and modernized workplaces. Understanding the customer’s needs and providing them with the best solution has been the hallmark for its success.</p></div>
+    <section className={styles.origin} aria-labelledby="about-origin-title">
+      <div className={styles.originInner}>
+        <div>
+          <p className="section-kicker">Indian Infotech</p>
+          <h2 id="about-origin-title">Workplace technology built around your operations</h2>
+        </div>
+        <div className={styles.storyCopy}>
+          <p>Since 2011, we’ve built HRMS, office automation, and access control systems that help organizations manage attendance and secure their facilities.</p>
+          <p>We work with corporate and industrial teams to understand how each site operates, then tailor the system to their daily workflows.</p>
+        </div>
+      </div>
     </section>
 
     <section className="about-direction-grid" aria-label="Indian Infotech mission and vision">
@@ -25,12 +46,29 @@ export default function AboutPage() {
       <article id="vision"><p className="section-kicker">Our vision</p><h2>Scalable systems for a global clientele.</h2><p>We aim to set new industry benchmarks, delivering bespoke, scalable solutions that resonate with the evolving needs of a global clientele, driving progress through customer-centric innovation.</p></article>
     </section>
 
-    <section className="about-secure-section">
-      <div><p className="section-kicker light">Our expertise</p><h2>Crafting Secure Environments</h2></div>
-      <div><p>Indian Infotech is a catalyst for change in the specialized domain of HRMS and Office automation, leading the forefront in engineering advanced cleanroom technologies and door interlock systems. We&apos;ve nurtured innovation, offering tailored solutions that meet stringent quality and safety standards. Our expertise spans diverse applications, providing secure, smart, and controlled environments essential in today’s technological landscape.</p><p>Our passion for technological excellence has propelled us into significant partnerships across major corporates and industrial sectors. With a resolute focus on continuous improvement, Indian Infotech has become synonymous with reliability and advanced product offerings. From secure corporate offices to pristine pharma clean rooms, Indian Infotech is your ally in technological transformation.</p><p>We believe that cutting-edge technology is key to unlocking productivity and safety in any work environment. Our solutions, deeply rooted in industry innovations, are designed to empower your workforce with instant access to essential HRMS tools and attendance information. By integrating the latest in biometric recognition and access management, we provide real-time data to optimize workforce productivity and ensure robust access control, crafting a secure and efficient operation landscape.</p></div>
+    <section className={styles.expertise} aria-labelledby="about-expertise-title">
+      <div className={styles.expertiseInner}>
+        <p className="section-kicker">Our expertise</p>
+        <h2 id="about-expertise-title">From the time office to the cleanroom</h2>
+        <div className={styles.expertiseGrid}>
+          {expertise.map(({ Icon, title, description }) => (
+            <article className={styles.expertiseCard} key={title}>
+              <span className={styles.cardIcon}><Icon size={22} aria-hidden="true" /></span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
 
-    <section className="proof-strip internal-proof" aria-label="Company facts">{companyFacts.map((fact) => <div key={fact.label}><strong>{fact.value}</strong><span>{fact.label}</span></div>)}</section>
+    <section className={styles.facts} aria-label="Company facts">
+      <ul className={styles.factGrid} role="list">
+        {companyFacts.map((fact) => (
+          <li key={fact.label}><strong>{fact.value}</strong><span>{fact.label}</span></li>
+        ))}
+      </ul>
+    </section>
 
     <section className="company-roadmap" aria-labelledby="company-timeline-title">
       <div className="section-heading split-heading"><div><p className="section-kicker">Company timeline</p><h2 id="company-timeline-title">From time-office systems to connected workplaces.</h2></div><p>Every workplace has a point where manual follow-ups, uncertain entry, and scattered data begin to slow people down. Our road began by solving that work—then grew with the needs around it.</p></div>
@@ -45,9 +83,25 @@ export default function AboutPage() {
       <p className="roadmap-proof-note">Built on verified company information: founded in 2011 · IT services and consulting · 51–200 employees · partnership firm.</p>
     </section>
 
-    <section className="about-why-section"><div><p className="section-kicker">Why Indian Infotech</p><h2>Technology blended with practicality.</h2><p>Our offerings are not just products but gateways to efficiency, security, and progress.</p></div><ul>{strengths.map((strength, index) => <li key={strength}><span>0{index + 1}</span>{strength}</li>)}</ul></section>
+    <section className={styles.strengths} aria-labelledby="about-strengths-title">
+      <div className={styles.strengthsInner}>
+        <div>
+          <p className="section-kicker">Why Indian Infotech</p>
+          <h2 id="about-strengths-title">Systems that fit your site</h2>
+        </div>
+        <div className={styles.strengthGrid}>
+          {strengths.map(({ Icon, title, description, href }) => (
+            <Link className={styles.strengthCard} href={href} key={href}>
+              <span className={styles.cardIcon}><Icon size={22} aria-hidden="true" /></span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
 
-    <section className="decision-band"><div><p className="section-kicker light">Need help?</p><h2>Take the Next Step with Indian Infotech.</h2></div><Link className="button button-primary" href="/contact">Contact us now <span aria-hidden="true">↗</span></Link></section>
+    <section className="decision-band"><div><p className="section-kicker light">Need help?</p><h2>Take the Next Step with Indian Infotech.</h2></div><Link className="button button-primary" href="/contact#enquiry">Contact us now <span aria-hidden="true">↗</span></Link></section>
     <SiteFooter />
   </main>;
 }

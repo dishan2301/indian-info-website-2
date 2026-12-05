@@ -27,10 +27,10 @@ export default function HrmsPayrollPage() {
         <div className={intro.gridFloor} aria-hidden="true" />
         <div className={intro.main}>
           <div className={intro.copy}>
-            <h1 id="intro-title">HRMS and payroll software for Indian businesses</h1>
-            <p className={intro.description}>Connect employee records, biometric attendance, leave, approvals and payroll in a cloud HRMS. Employees can use self-service for everyday requests.</p>
+            <h1 id="intro-title">HRMS and payroll software for your business</h1>
+            <p className={intro.description}>Connect employee records, biometric attendance, leave, approvals and <Link href="/payroll-software">payroll</Link> in a cloud HRMS. Employees can use self-service for everyday requests.</p>
             <div className={intro.proof} aria-label="Platform highlights"><span><strong>2,500+</strong><small>Clients served</small></span><i aria-hidden="true"/><span><strong>7+</strong><small>Countries</small></span><i aria-hidden="true"/><span><strong>14</strong><small>Connected HR workflows</small></span></div>
-            <div className={intro.actions}><Link className={intro.primary} href="/contact?solution=hrms-payroll">Book a Demo Now <span aria-hidden="true">↗</span></Link><a className={intro.phoneLink} href="tel:+919157966855"><small>SAY HELLO</small> +91 91579 66855</a></div>
+            <div className={intro.actions}><Link className={intro.primary} href="/contact?solution=hrms-payroll#enquiry">Book a Demo Now <span aria-hidden="true">↗</span></Link><a className={intro.phoneLink} href="tel:+919157966855"><small>SAY HELLO</small> +91 91579 66855</a></div>
           </div>
           <div className={intro.art}>
             <input className={intro.tourPause} id="pause-dashboard-tour" type="checkbox" aria-label="Pause dashboard animation" />

@@ -246,7 +246,7 @@ export const solutionGuides: readonly SolutionGuide[] = [
   },
   {
     id: 'consultation', group: 'Workplace services', path: '/insights/solution-consultation-site-brief',
-    product: { href: '/contact', label: 'Book a solution consultation' },
+    product: { href: '/contact#enquiry', label: 'Book a solution consultation' },
     title: 'How to prepare a workplace systems site brief',
     summary: 'Give HR, security, facilities and finance one brief for discussing attendance, access, visitors, canteen operations and the equipment you already use.',
     visual: 'Department leads gather requirements, a site engineer surveys a doorway, stakeholders agree the scope and an installer runs an acceptance test.',

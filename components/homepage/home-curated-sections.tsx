@@ -190,7 +190,7 @@ export function IndustriesAndClients() {
       </div>
     </div>
     <Reveal className="home-client-heading"><p>2,500+ clients served</p><h2>Trusted by organizations across industries and 7+ countries.</h2><span>The logos below are a selection from our 2,500+ client base.</span></Reveal>
-    <Reveal className="home-client-grid" repeat>{homepageCustomers.map((customer) => <div key={customer.name}><Image src={customer.logo} alt={customer.name} width={131} height={60} /></div>)}</Reveal>
+    <Reveal className="home-client-grid" repeat>{homepageCustomers.map((customer) => <div key={customer.name} className={customer.name === 'Sangam' ? 'home-client-logo-sangam' : undefined}><Image src={customer.logo} alt={customer.name} width={131} height={60} /></div>)}</Reveal>
   </section>;
 }
 

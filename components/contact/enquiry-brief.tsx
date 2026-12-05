@@ -1,7 +1,6 @@
 "use client"
 
 import { FormEvent, useState } from "react"
-import { MailIcon, PhoneIcon } from "lucide-react"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
@@ -67,13 +66,9 @@ export function EnquiryBrief({ initialContext = "" }: EnquiryBriefProps) {
 
   return (
     <ContactCard
+      id="enquiry"
       title="Get in touch"
       description="Tell us what you need for attendance, access control, entrance management, HRMS, payroll, or workplace operations. Include the installed context or decision you need help with."
-      contactInfo={[
-        { icon: MailIcon, label: "Sales enquiries", value: companyProfile.email, description: "Product selection, solution planning, and quotations", href: `mailto:${companyProfile.email}` },
-        { icon: MailIcon, label: "Technical support", value: companyProfile.supportEmail, description: "Product, software, and deployment assistance", href: `mailto:${companyProfile.supportEmail}` },
-        { icon: PhoneIcon, label: "Mobile number", value: companyProfile.phoneDisplay, href: companyProfile.phoneHref },
-      ]}
     >
       <form className="contact-form" onSubmit={submitBrief}>
         <div className="contact-form-field">

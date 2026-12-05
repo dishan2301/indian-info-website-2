@@ -28,7 +28,8 @@ export function AccessControlPage({ page }: { page: SeoLandingPage }) {
         <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/solutions">Solutions</Link><span>/</span><span aria-current="page">Access control</span></nav>
         <h1 id="access-title">Biometric access control for your workplace</h1>
         <p>Decide who can open each door, which areas they can enter and when. Connect compatible readers, locks and controllers so every entry follows your site’s rules.</p>
-        <div className={styles.actions}><Link className={styles.button} href="/contact?solution=access-control-system">Plan your access system <ArrowUpRight size={17} aria-hidden="true" /></Link><a href="#access-workflow">See how it works <ArrowDown size={16} aria-hidden="true" /></a></div>
+        <p><strong>21 CFR Part 11 compliance and VMS integration</strong></p>
+        <div className={styles.actions}><Link className={styles.button} href="/contact?solution=access-control-system#enquiry">Plan your access system <ArrowUpRight size={17} aria-hidden="true" /></Link><a href="#access-workflow">See how it works <ArrowDown size={16} aria-hidden="true" /></a></div>
       </div>
       <figure className={styles.accessImage}>
         <Image src="/generated/routes/solution-physical-access-control.webp" alt="An employee presents a credential at a controlled workplace entrance" fill sizes="(max-width: 800px) calc(100vw - 36px), (max-width: 1280px) 48vw, 610px" loading="eager" fetchPriority="high" />
@@ -66,7 +67,7 @@ export function AccessControlPage({ page }: { page: SeoLandingPage }) {
       <div>{page.faqs.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
     </section>
 
-    <section className={styles.accessBand}><div className={`${styles.section} ${styles.end}`}><div><h2>Bring your door and gate plan</h2><p>Share entry points, user groups, working hours and existing equipment so we can scope the system.</p></div><Link className={styles.button} href="/contact?solution=access-control-system">Request a site consultation <ArrowUpRight size={17} aria-hidden="true" /></Link></div></section>
+    <section className={styles.accessBand}><div className={`${styles.section} ${styles.end}`}><div><h2>Bring your door and gate plan</h2><p>Share entry points, user groups, working hours and existing equipment so we can scope the system.</p></div><Link className={styles.button} href="/contact?solution=access-control-system#enquiry">Request a site consultation <ArrowUpRight size={17} aria-hidden="true" /></Link></div></section>
   <SolutionGuideLink id="access" />
     </main><SiteFooter /></>;
 }

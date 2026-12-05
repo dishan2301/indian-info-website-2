@@ -278,6 +278,8 @@ export const seoLandingPages: readonly SeoLandingPage[] = [
     integration: 'Authorized identity → access terminal/controller → door or barrier decision → approved event record.',
     industries: ['Pharmaceutical', 'Manufacturing', 'Corporate offices', 'Healthcare', 'Education', 'Banking', 'Logistics'],
     faqs: [
+      { question: 'Is your access control system 21 CFR Part 11 compliant?', answer: 'Yes. Indian Infotech offers a 21 CFR Part 11-compliant access control configuration for regulated electronic access records. We scope the configuration around your site’s recordkeeping and validation requirements.' },
+      { question: 'Can the access control system integrate with a VMS?', answer: 'Yes. Our access control system can integrate with compatible VMS platforms. Share your VMS platform and version so we can confirm compatibility for your site.' },
       { question: 'What is an access control system?', answer: 'It combines identity, permissions, physical entry equipment, and operating rules to manage access to a defined workplace area.' },
       { question: 'Can access control use face or fingerprint authentication?', answer: 'Yes, compatible biometric terminals can support facial or fingerprint identity depending on the selected product and site design.' },
       { question: 'Can it connect to turnstiles or flap barriers?', answer: 'A compatible controller and access design can connect identity decisions with entrance equipment after electrical, safety, and workflow requirements are confirmed.' },

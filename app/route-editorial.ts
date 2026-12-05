@@ -103,7 +103,7 @@ export const industryEditorial: Record<string, IndustryEditorial> = {
     productsLabel: 'Workforce terminals',
     productsTitle: 'Compare devices for attendance and staff entry.',
     productsDescription: 'The right choice depends on the location, user flow, and approved cleaning and installation procedures.',
-    productSlugs: ['mini-ai-10', 'ai-15l', 'fp-padlock'],
+    productSlugs: ['mini-ai-10', 'ai-15l'],
     contactLabel: 'Plan your production flow',
     contactTitle: 'Tell us where staff enter, work, and take breaks.',
     contactAction: 'Discuss food operations',

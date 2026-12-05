@@ -48,7 +48,7 @@ export default async function HrmsModulePage({ params }: { params: Promise<{ slu
           <p>{detail.introduction}</p>
           <div className={styles.heroTags}><span><Layers3 size={14} aria-hidden="true" />{detail.features.length} capabilities</span><span>One connected employee journey</span></div>
           <div className="hrms-hero-actions">
-            <Link className="button button-primary" href={`/contact?hrms=${item.slug}`}>Discuss this module <span aria-hidden="true">↗</span></Link>
+            <Link className="button button-primary" href={`/contact?hrms=${item.slug}#enquiry`}>Discuss this module <span aria-hidden="true">↗</span></Link>
             <Link className="outline-link" href="/hrms-payroll">All {hrmsModules.length} HRMS modules</Link>
           </div>
         </div>
@@ -90,7 +90,7 @@ export default async function HrmsModulePage({ params }: { params: Promise<{ slu
             </div>
           </FeatureReveal>;
         })}
-        <div className={styles.highlightAction}><Link className="button button-primary" href={`/contact?hrms=${item.slug}`}>Talk to our team <span aria-hidden="true">↗</span></Link></div>
+        <div className={styles.highlightAction}><Link className="button button-primary" href={`/contact?hrms=${item.slug}#enquiry`}>Talk to our team <span aria-hidden="true">↗</span></Link></div>
       </section>
 
       <SiteFooter />

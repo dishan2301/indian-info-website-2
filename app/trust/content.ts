@@ -7,7 +7,7 @@ export const trustEvidence = [
   { title: 'Vulnerability reporting', status: 'Published', owner: 'Support', evidence: 'Public reporting route and submission guidance', href: '/trust/responsible-disclosure' },
   { title: 'ISO 9001 certificate', status: 'Awaiting approved source', owner: 'Quality', evidence: 'Current certificate PDF, scope, issuer, number, issue date, and expiry required', href: '/certification' },
   { title: 'Corporate quality policy', status: 'Awaiting approved source', owner: 'Quality', evidence: 'Approved policy, version, effective date, review date, and approver required', href: '/trust/quality-policy' },
-  { title: 'Product and cloud security dossier', status: 'Request review', owner: 'Engineering', evidence: 'Deployment-specific architecture, controls, hosting, subprocessors, and recovery evidence', href: '/contact?topic=security' },
+  { title: 'Product and cloud security dossier', status: 'Request review', owner: 'Engineering', evidence: 'Deployment-specific architecture, controls, hosting, subprocessors, and recovery evidence', href: '/contact?topic=security#enquiry' },
   { title: 'Public service availability monitor', status: 'Not connected', owner: 'Support', evidence: 'Uptime monitor, incident owner, update process, and historical feed required', href: '/support' },
 ] as const satisfies readonly { title: string; status: TrustEvidenceStatus; owner: string; evidence: string; href: string }[];
 

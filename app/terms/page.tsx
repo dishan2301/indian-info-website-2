@@ -57,7 +57,7 @@ export default function TermsPage() {
       <section id="law" className="legal-section"><h2>8. Governing law and contact</h2>
         <p>These website terms are governed by the laws of India. Courts in Ahmedabad, Gujarat will have jurisdiction, subject to any mandatory jurisdiction or consumer rights that apply by law.</p>
         <address className="legal-contact"><strong>Indian Infotech</strong><br /><a href={`mailto:${companyProfile.supportEmail}`}>{companyProfile.supportEmail}</a><br />{companyProfile.address.street}, {companyProfile.address.locality}, {companyProfile.address.region} {companyProfile.address.postalCode}, {companyProfile.address.country}</address>
-        <p>Questions about these terms? Use the <Link href="/contact?topic=terms">contact form</Link>. Related pages: <Link href="/privacy">Privacy policy</Link> · <Link href="/cookies">Cookie policy</Link>.</p>
+        <p>Questions about these terms? Use the <Link href="/contact?topic=terms#enquiry">contact form</Link>. Related pages: <Link href="/privacy">Privacy policy</Link> · <Link href="/cookies">Cookie policy</Link>.</p>
       </section>
     </article><SiteFooter /></main>;
 }

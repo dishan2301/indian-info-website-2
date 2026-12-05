@@ -30,6 +30,6 @@ test('customer logo images load independently of the current page URL', () => {
     const src = tag.match(/src="([^"]+)"/)[1];
     assert.ok(src.startsWith('/'));
     assert.ok(existsSync(new URL(src.slice(1), publicRoot)), src);
-    assert.match(tag, /loading="eager"/);
+    assert.match(tag, /loading="lazy"/);
   }
 });

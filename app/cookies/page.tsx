@@ -103,7 +103,7 @@ export default function CookiePolicyPage() {
 
       <section id="updates" className="legal-section"><h2>11. Changes and contact</h2>
         <p>We may update this policy when website features, providers, measurement practices, legal requirements or browser technology change. The “Last updated” date at the beginning identifies the current version. A material change to optional measurement may cause the consent notice to be presented again or require a new choice.</p>
-        <p>For questions about this policy, cookie use or a privacy request, use the <Link href="/contact?topic=cookies">contact form</Link>. Please describe the browser, page and service involved where that information is relevant, but do not include passwords or unnecessary sensitive information.</p>
+        <p>For questions about this policy, cookie use or a privacy request, use the <Link href="/contact?topic=cookies#enquiry">contact form</Link>. Please describe the browser, page and service involved where that information is relevant, but do not include passwords or unnecessary sensitive information.</p>
         <p>Related pages: <Link href="/privacy">Privacy policy</Link> · <Link href="/terms">Terms and conditions</Link>.</p>
       </section>
     </article><SiteFooter /></main>;

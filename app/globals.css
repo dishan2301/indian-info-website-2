@@ -188,6 +188,8 @@ body:has(.site-splash) { overflow-y: hidden; }
 .home-client-grid.home-reveal[data-visible='true'] > div::after { background: linear-gradient(110deg, transparent 20%, rgba(19,172,244,.2), transparent 80%); content: ''; inset: 0; opacity: 0; pointer-events: none; position: absolute; transform: translateX(-100%); transition: opacity .18s ease, transform .35s ease; }
 .home-client-grid.home-reveal[data-visible='true'] > div:hover { border-color: var(--teal-400); box-shadow: 0 14px 30px rgba(19,172,244,.2), 0 0 0 3px rgba(19,172,244,.08); transform: translateY(-5px) rotate(-.5deg); transition-delay: 0s !important; transition-duration: .18s; }
 .home-client-grid img { height: auto; max-height: 54px; max-width: 100%; object-fit: contain; transition: filter .18s ease, transform .18s ease; }
+.home-client-grid .home-client-logo-sangam { padding: .3rem; }
+.home-client-grid .home-client-logo-sangam img { width: 84px; max-height: 80px; }
 .home-client-grid div:hover img { filter: saturate(1.2); transform: scale(1.08); }
 .home-client-grid.home-reveal[data-visible='true'] > div:hover::after { opacity: 1; transform: translateX(100%); }
 .home-client-grid div:hover { border-color: var(--teal-400); box-shadow: 0 14px 30px rgba(19,172,244,.2), 0 0 0 3px rgba(19,172,244,.08); transform: translateY(-5px) rotate(-.5deg); transition-delay: 0s !important; transition-duration: .18s; }
@@ -3788,6 +3790,8 @@ button, input, select, textarea { max-width: 100%; }
 .contact-detail-card small { color: #627078; font-size: .72rem; line-height: 1.5; margin-top: .35rem; }
 .contact-location-map-large { border: 1px solid rgba(19,172,244,.28); border-radius: 1.25rem; box-shadow: 0 20px 48px rgba(7,62,97,.12); height: clamp(300px, 38vw, 500px); margin: 1rem auto 0; max-width: 1180px; overflow: hidden; }
 .contact-location-map-large iframe { border: 0; display: block; height: 100%; width: 100%; }
+.contact-location-address { color: #073e61; font-style: normal; margin: 1.25rem auto 0; max-width: 1180px; }
+.contact-location-address a { text-decoration: underline; text-underline-offset: .18em; }
 .contact-location-card > div:first-child { align-items: flex-start; display: flex; gap: 1rem; }
 .contact-location-card .contact-detail-icon { background: rgba(255,255,255,.12); color: #bce858; }
 .contact-location-card .section-kicker { color: #bce858; margin: 0 0 .7rem; }

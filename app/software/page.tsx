@@ -41,7 +41,7 @@ export default function SoftwarePage() {
         ))}
       </section>
 
-      <section className="selection-note"><div><p className="section-kicker light">Plan the system</p><h2>Software selection starts with roles, rules, sites, devices, and reporting needs.</h2><p>Bring your operating workflow to the discussion. Indian Infotech can help map the required modules and confirm compatible hardware and deployment choices.</p></div><Link className="button button-primary" href="/contact">Book a software demo <span aria-hidden="true">↗</span></Link></section>
+      <section className="selection-note"><div><p className="section-kicker light">Plan the system</p><h2>Software selection starts with roles, rules, sites, devices, and reporting needs.</h2><p>Bring your operating workflow to the discussion. Indian Infotech can help map the required modules and confirm compatible hardware and deployment choices.</p></div><Link className="button button-primary" href="/contact#enquiry">Book a software demo <span aria-hidden="true">↗</span></Link></section>
       <SiteFooter />
     </main>
   );

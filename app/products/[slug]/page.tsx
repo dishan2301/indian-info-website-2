@@ -23,7 +23,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = categorySlugs.find((item) => item.slug === slug);
-  if (category) return createPageMetadata({ title: `${category.family} products`, description: `Explore Indian Infotech ${category.family.toLowerCase()} products and devices.`, path: `/products/${category.slug}` });
+  const categoryImage = category && products.find((product) => product.family === category.family && product.image)?.image;
+  if (category) return createPageMetadata({ image: categoryImage ?? null, title: `${category.family} products`, description: `Explore Indian Infotech ${category.family.toLowerCase()} products and devices.`, path: `/products/${category.slug}` });
   const product = products.find((item) => item.slug === slug);
   if (!product) return {};
   return createPageMetadata({ title: `${product.name} ${product.family}`, description: product.description, path: `/products/${product.slug}`, image: product.image ?? null });
@@ -84,9 +85,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {specifications.map((specification) => <div key={specification.label}><dt>{specification.label}</dt><dd>{specification.value}</dd></div>)}
           </dl>
           <div className="hero-actions product-actions">
-            <Link className="button button-primary" href={`/contact?product=${product.slug}`}>Request a quote <span aria-hidden="true">↗</span></Link>
+            <Link className="button button-primary" href={`/contact?product=${product.slug}#enquiry`}>Request a quote <span aria-hidden="true">↗</span></Link>
             <Link className="button outline-button" href={`/compare?products=${product.slug}#product-comparison`}>Compare this product</Link>
-            <Link className="button outline-button" href="/contact">Talk to an engineer</Link>
+            <Link className="button outline-button" href="/contact#enquiry">Talk to an engineer</Link>
           </div>
         </div>
       </section>
@@ -112,8 +113,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="product-resource-grid">
           <article><span>01 / SPECIFICATION</span><h3>Published specification summary</h3><p>Download the current catalogue fields shown on this page, with configuration limits stated clearly.</p><a href={`/products/${product.slug}/specification`} download>Download summary ↓</a></article>
           <article><span>02 / {product.pdf ? 'PRODUCT PDF' : 'GUIDANCE'}</span><h3>{product.pdf ? `${product.name} document` : 'Product guidance PDF'}</h3><p>{product.pdf ? `Open the supplied PDF for ${product.name}.` : 'Review product families and operating context before requesting a model-specific manual.'}</p>{product.pdf ? <a href={product.pdf} target="_blank" rel="noreferrer">Open product PDF ↗</a> : <a href="/indian-infotech-company-brochure.pdf" target="_blank" rel="noreferrer">Open guidance PDF ↗</a>}</article>
-          <article><span>03 / SOFTWARE</span><h3>Compatibility guidance</h3><p>Confirm supported software, integration method, and deployment requirements.</p><Link href={`/contact?product=${product.slug}&resource=compatibility`}>Verify compatibility ↗</Link></article>
-          <article><span>04 / DATASHEET</span><h3>Approved manufacturer datasheet</h3><p>Request the current model- and variant-specific source before procurement.</p><Link href={`/contact?product=${product.slug}&resource=datasheet`}>Request datasheet ↗</Link></article>
+          <article><span>03 / SOFTWARE</span><h3>Compatibility guidance</h3><p>Confirm supported software, integration method, and deployment requirements.</p><Link href={`/contact?product=${product.slug}&resource=compatibility#enquiry`}>Verify compatibility ↗</Link></article>
+          <article><span>04 / DATASHEET</span><h3>Approved manufacturer datasheet</h3><p>Request the current model- and variant-specific source before procurement.</p><Link href={`/contact?product=${product.slug}&resource=datasheet#enquiry`}>Request datasheet ↗</Link></article>
         </div>
       </section>
 

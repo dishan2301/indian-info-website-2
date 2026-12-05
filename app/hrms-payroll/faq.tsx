@@ -58,7 +58,7 @@ export function HrmsFaq() {
         <div className="hrms-faq-contact">
           <strong>Have a specific workflow in mind?</strong>
           <p>Bring your policies, device details and sample reports. We’ll help you check the fit in a focused demonstration.</p>
-          <Link href="/contact?solution=hrms-payroll">Discuss your requirements <span aria-hidden="true">↗</span></Link>
+          <Link href="/contact?solution=hrms-payroll#enquiry">Discuss your requirements <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
       <div className="hrms-faq-list">{faqs.map((item, index) => <details key={item.question} open={index === 0}>

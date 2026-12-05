@@ -23,7 +23,7 @@ export function SolutionBuilderForm() {
   const contactHref = useMemo(() => `/contact?${new URLSearchParams({
     topic: 'solution architecture and quote',
     solutions: selectedNeeds.join(', '), workforce: size, locations, authentication, deployment,
-  })}`, [authentication, deployment, locations, selectedNeeds, size]);
+  })}#enquiry`, [authentication, deployment, locations, selectedNeeds, size]);
 
   function toggleNeed(need: string) {
     setSelectedNeeds((current) => current.includes(need) ? current.filter((item) => item !== need) : [...current, need]);

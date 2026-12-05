@@ -6,14 +6,14 @@ import { useMemo, useState } from 'react';
 type SupportItem = { title: string; description: string; category: 'Products' | 'Software' | 'Knowledge' | 'Service'; type: 'Manual' | 'Driver' | 'Firmware' | 'Guide' | 'FAQ' | 'Request'; href?: string };
 
 const supportItems: readonly SupportItem[] = [
-  { title: 'Product manuals', description: 'Request the approved installation or user manual for the exact product and configuration.', category: 'Products', type: 'Manual', href: '/contact?topic=support&resource=manual' },
-  { title: 'Product datasheets', description: 'Request the current datasheet for the selected model or product family.', category: 'Products', type: 'Guide', href: '/contact?topic=support&resource=datasheet' },
-  { title: 'Drivers and firmware', description: 'Availability and version must be checked against the installed device before release.', category: 'Products', type: 'Driver', href: '/contact?topic=support&resource=driver' },
-  { title: 'Firmware requests', description: 'Firmware is supplied only after model, version, and support ownership are confirmed.', category: 'Products', type: 'Firmware', href: '/contact?topic=support&resource=firmware' },
+  { title: 'Product manuals', description: 'Request the approved installation or user manual for the exact product and configuration.', category: 'Products', type: 'Manual', href: '/contact?topic=support&resource=manual#enquiry' },
+  { title: 'Product datasheets', description: 'Request the current datasheet for the selected model or product family.', category: 'Products', type: 'Guide', href: '/contact?topic=support&resource=datasheet#enquiry' },
+  { title: 'Drivers and firmware', description: 'Availability and version must be checked against the installed device before release.', category: 'Products', type: 'Driver', href: '/contact?topic=support&resource=driver#enquiry' },
+  { title: 'Firmware requests', description: 'Firmware is supplied only after model, version, and support ownership are confirmed.', category: 'Products', type: 'Firmware', href: '/contact?topic=support&resource=firmware#enquiry' },
   { title: 'Software setup guidance', description: 'Start with the software workflow, device context, and rollout requirements.', category: 'Software', type: 'Guide', href: '/software' },
   { title: 'Integration guidance', description: 'Share the data flow and connected systems for a technical integration review.', category: 'Software', type: 'Guide', href: '/integrations' },
-  { title: 'Common setup questions', description: 'A knowledge base and FAQ set is being assembled from approved support material.', category: 'Knowledge', type: 'FAQ', href: '/contact?topic=support&resource=faq' },
-  { title: 'Raise a support request', description: 'Provide product or software, location, and issue details so the request can be routed correctly.', category: 'Service', type: 'Request', href: '/contact?topic=support' },
+  { title: 'Common setup questions', description: 'A knowledge base and FAQ set is being assembled from approved support material.', category: 'Knowledge', type: 'FAQ', href: '/contact?topic=support&resource=faq#enquiry' },
+  { title: 'Raise a support request', description: 'Provide product or software, location, and issue details so the request can be routed correctly.', category: 'Service', type: 'Request', href: '/contact?topic=support#enquiry' },
 ] as const;
 
 const filters = ['All', 'Products', 'Software', 'Knowledge', 'Service'] as const;

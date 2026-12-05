@@ -9,7 +9,7 @@ test('dashboard exists before scripts and product aliases share one landing rend
   const html = readFileSync(new URL('../public/easytime/index.html', import.meta.url), 'utf8');
   const sharedPage = readFileSync(new URL('../app/_components/easytime-page.tsx', import.meta.url), 'utf8');
   assert.match(html, /class="saas-playback"/);
-  assert.match(html, /<img class="active" src="\/easytime\/assets\/software-demo\/admin.png"/);
+  assert.match(html, /<img class="active" src="\/easytime\/assets\/software-demo\/admin\.webp"/);
   assert.match(html, /<h1>EasyTime<br><em>Online\.<\/em><\/h1>/);
   assert.match(sharedPage, /<EasytimeContactScript\s*\/>/);
   assert.match(sharedPage, /<EasytimePhoneTourScript\s*\/>/);
@@ -27,13 +27,22 @@ test('revisiting a page starts a new dashboard without duplicating markup or tim
   let nextTimer = 0;
   const makePage = () => ({ dataset: {} });
   const makeShell = () => {
-    const slides = Array.from({ length: 4 }, () => ({ classList: { toggle(_name, value) { this.active = value; } } }));
+    const slides = Array.from({ length: 4 }, (_, index) => ({
+      complete: true,
+      naturalWidth: 960,
+      classList: {
+        active: index === 0,
+        contains() { return this.active; },
+        toggle(_name, value) { this.active = value; },
+      },
+    }));
     const caption = {};
     const progress = { style: {}, offsetWidth: 1 };
     return {
       isConnected: true, slides,
       querySelector: selector => selector === '.saas-playback' ? {} : selector === '.saas-caption span' ? caption : progress,
-      querySelectorAll: () => slides,
+      querySelectorAll: selector => selector === '.saas-playback img' ? slides : [],
+      addEventListener() {},
       insertAdjacentHTML() { assert.fail('server-rendered dashboard must be reused'); },
     };
   };

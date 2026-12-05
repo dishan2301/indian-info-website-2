@@ -63,7 +63,7 @@ export function EntranceControlPage() {
     </section>
 
     <section className={s.section}><SolutionHeading label="Before you decide" title="Practical questions about entrance control." /><SolutionFaq items={faqs} /></section>
-    <section className={s.section}><div className={s.cta}><div><h2>Let’s map your entrance.</h2><p>Share gate photographs, expected peak traffic and whether you need pedestrian, vehicle or combined entry. We’ll help scope the equipment and workflow.</p></div><Link className={s.primary} href="/contact?solution=entrance-control-system">Discuss your site ↗</Link></div><div className={s.actions}><Link className={s.secondary} href="/access-control-system">Explore access control ↗</Link><Link className={s.secondary} href="/solutions/visitor-management">Visitor management ↗</Link><Link className={s.secondary} href="/contract-labour-management">Contract workforce ↗</Link></div></section>
+    <section className={s.section}><div className={s.cta}><div><h2>Let’s map your entrance.</h2><p>Share gate photographs, expected peak traffic and whether you need pedestrian, vehicle or combined entry. We’ll help scope the equipment and workflow.</p></div><Link className={s.primary} href="/contact?solution=entrance-control-system#enquiry">Discuss your site ↗</Link></div><div className={s.actions}><Link className={s.secondary} href="/access-control-system">Explore access control ↗</Link><Link className={s.secondary} href="/solutions/visitor-management">Visitor management ↗</Link><Link className={s.secondary} href="/contract-labour-management">Contract workforce ↗</Link></div></section>
     <SolutionGuideLink id="entrance" />
     <SiteFooter />
   </main>;

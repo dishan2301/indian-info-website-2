@@ -92,7 +92,7 @@ export function CanteenOperationsPage() {
 
     <section className={styles.canteenIntro} aria-labelledby="canteen-overview">
       <div className={`${styles.section} ${styles.mealLayout}`}>
-        <div><h2 id="canteen-overview">Easy Canteen for multi-site meal service</h2><div className={styles.actions}><Link className={styles.button} href="/contact?software=canteen-management">Book a canteen demo <ArrowUpRight size={17} aria-hidden="true" /></Link><a href="#canteen-workflow">See how it works <ArrowDown size={16} aria-hidden="true" /></a></div></div>
+        <div><h2 id="canteen-overview">Easy Canteen for multi-site meal service</h2><div className={styles.actions}><Link className={styles.button} href="/contact?software=canteen-management#enquiry">Book a canteen demo <ArrowUpRight size={17} aria-hidden="true" /></Link><a href="#canteen-workflow">See how it works <ArrowDown size={16} aria-hidden="true" /></a></div></div>
         <div>
           <p>Set up your locations, companies and caterers in Easy Canteen. Build menus from meals and items, then decide when each counter serves, what it charges and how orders flow.</p>
           <p>Canteen teams can manage kiosks, displays and printers alongside their menus and service rules. Finance can review meal consumption and reconcile charges through the configured payment workflow.</p>
@@ -162,7 +162,7 @@ export function CanteenOperationsPage() {
       <div>{softwareFaqs.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
     </section>
 
-    <section className={styles.mealBand}><div className={`${styles.section} ${styles.end}`}><div><h2>Walk through a meal at your site</h2><p>Bring your canteen locations, vendor setup, menu calendar and service rules. We’ll walk through how your team would configure them in Easy Canteen.</p></div><Link className={styles.button} href="/contact?software=canteen-management">Book a guided demo <ArrowUpRight size={17} aria-hidden="true" /></Link></div></section>
+    <section className={styles.mealBand}><div className={`${styles.section} ${styles.end}`}><div><h2>Walk through a meal at your site</h2><p>Bring your canteen locations, vendor setup, menu calendar and service rules. We’ll walk through how your team would configure them in Easy Canteen.</p></div><Link className={styles.button} href="/contact?software=canteen-management#enquiry">Book a guided demo <ArrowUpRight size={17} aria-hidden="true" /></Link></div></section>
   <SolutionGuideLink id="canteen" />
     </main><SiteFooter /></>;
 }

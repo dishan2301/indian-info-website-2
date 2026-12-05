@@ -20,7 +20,7 @@ Keep DMARC in monitor mode until aggregate reports confirm legitimate senders. R
 | Field | Approved value |
 | --- | --- |
 | Business name | Indian Infotech |
-| Address | 429, 425, 403 Gala Empire, Opp. Doordarshan Kendra, Thaltej, Ahmedabad, Gujarat 380054, India |
+| Address | 701, 702, 707, 614, Gala Empire, Opp: Door Darshan Kendra, Nilmani Society, Thaltej, Ahmedabad, Gujarat 380054, India |
 | Phone | +91 76000 66770 |
 | Website | https://indianinfotech.org |
 | LinkedIn | https://in.linkedin.com/company/indian-infotech |

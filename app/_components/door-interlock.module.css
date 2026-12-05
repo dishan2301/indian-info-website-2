@@ -6,6 +6,7 @@
 .heroVisual img { max-width:720px; }
 .page :global(h2) { color:#183a4a; }
 .page :global(article) { border-top-color:#9ecf09; }
+.industryGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px; }
 .productGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
 .productGrid > article { border-top:3px solid #9ecf09; background:linear-gradient(160deg,#fff 60%,#f4f9fc); }
 .split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:clamp(24px,4vw,56px); }
@@ -25,4 +26,4 @@
 .callout p { margin:9px 0 0; max-width:90ch; font-size:14px; line-height:1.8; color:#526b79; }
 @media(max-width:1000px) { .productGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:850px) { .heroVisual { padding:0 20px 28px; } .split { grid-template-columns:1fr; } .steps { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:600px) { .productGrid,.steps { grid-template-columns:1fr; } .steps { gap:16px; } }
+@media(max-width:600px) { .industryGrid,.productGrid,.steps { grid-template-columns:1fr; } .steps { gap:16px; } }

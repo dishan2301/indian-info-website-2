@@ -132,7 +132,7 @@ async function interactions() {
                 assert(bounds.x >= 0 && bounds.x + bounds.width <= width + 1);
                 assert(bounds.y + bounds.height <= height);
                 assert(await menu.evaluate(e => getComputedStyle(e).overflowY === 'auto'));
-                for (const href of ['/contact', '/compare', '/search', '/software/hrms-payroll', '/industries/pharma'])
+                for (const href of ['/contact#enquiry', '/compare', '/search', '/software/hrms-payroll', '/industries/pharma'])
                     assert(await menu.locator(`a[href="${href}"]`).count() > 0);
                 await menu.locator('.mobile-menu-groups details').first().locator('summary').click();
                 await fit();
@@ -140,8 +140,8 @@ async function interactions() {
                 assert(!(await p.locator('.mobile-menu').evaluate(e => e.open)));
                 assert(await summary.evaluate(e => document.activeElement === e));
                 await summary.click();
-                await menu.locator('a[href="/contact"]').last().click();
-                await p.waitForURL('**/contact');
+                await menu.locator('a[href="/contact#enquiry"]').last().click();
+                await p.waitForURL('**/contact#enquiry');
             }
             else {
                 const trigger = p.locator('.premium-nav-trigger').first();

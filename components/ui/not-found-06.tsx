@@ -7,7 +7,7 @@ const pages = [
   { icon: HomeIcon, title: 'Home', description: 'Back to the main page', href: '/' },
   { icon: BookOpenIcon, title: 'Blog', description: 'Read our latest insights', href: '/insights' },
   { icon: ScanFaceIcon, title: 'Devices', description: 'Explore our biometric devices', href: '/products' },
-  { icon: MailIcon, title: 'Contact', description: 'Get in touch with our team', href: '/contact' },
+  { icon: MailIcon, title: 'Contact', description: 'Get in touch with our team', href: '/contact#enquiry' },
 ];
 
 export default function NotFound() {

@@ -1,3 +1,5 @@
+const officeBuilding = '701, 702, 707, 614, Gala Empire';
+const officeMapQuery = encodeURIComponent('Indian Infotech, Gala Empire, Thaltej, Ahmedabad');
 const salesMailbox = ['sales', 'indianinfotech.org'].join('@');
 const supportMailbox = ['support', 'indianinfotech.org'].join('@');
 export const companyFoundedOn = new Date(2011, 7, 15);
@@ -19,7 +21,7 @@ export const companyProfile = {
   linkedInHref: 'https://in.linkedin.com/company/indian-infotech',
   mapsHref: 'https://www.google.com/maps/place/Indian+Infotech/@23.0804467,72.5355153,17z/data=!3m1!4b1!4m6!3m5!1s0x395e83471ce6df1b:0x70ea32c70dfc4f7e!8m2!3d23.0804467!4d72.5355153!16s%2Fg%2F1hc89_wjh?entry=tts',
   address: {
-    street: '429, 425, 403 Gala Empire, Opp. Doordarshan Kendra, Nilmani Society, Thaltej',
+    street: `${officeBuilding}, Opp: Door Darshan Kendra, Nilmani Society, Thaltej`,
     locality: 'Ahmedabad',
     region: 'Gujarat',
     postalCode: '380054',
@@ -59,3 +61,8 @@ export const postalAddressSchema = {
   postalCode: companyProfile.address.postalCode,
   addressCountry: companyProfile.address.countryCode,
 } as const;
+
+
+const { street, locality, region, postalCode, country } = companyProfile.address;
+export const officeMapAddress = `${street}, ${locality}, ${region} ${postalCode}, ${country}`;
+export const officeMapEmbedHref = `https://www.google.com/maps?q=${officeMapQuery}&z=17&output=embed`;

@@ -15,12 +15,10 @@ const journey = [
   ['Door B opens', 'The controller can now release Door B for passage into the secure room.'],
 ] as const;
 const industries = [
-  ['pharma', 'Pharma & clean areas', 'Coordinate passage through changing rooms and airlock entrances, with door sequencing planned around the facility’s operating procedure.', 'Gowning rooms · Controlled transitions'],
-  ['healthcare', 'Healthcare & laboratories', 'Define a controlled transition into selected laboratory or support areas, with clear permissions and responsibility for exceptions.', 'Laboratory access · Authorised staff'],
-  ['manufacturing', 'Manufacturing & engineering', 'Manage movement between production areas, inspection rooms and spaces where two connected doors need a defined sequence.', 'Production zones · Inspection rooms'],
-  ['banking', 'Banking & secure offices', 'Review an interlocked entrance for selected restricted areas where entry needs a coordinated door sequence and staff oversight.', 'Restricted rooms · Supervised entry'],
-  ['corporate', 'Corporate & technical spaces', 'Plan entry to selected technical or restricted rooms while keeping everyday reception and employee entrances straightforward.', 'Technical rooms · Restricted zones'],
-  ['logistics', 'Warehouses & logistics', 'Consider coordinated doors at selected secure transitions, alongside separate plans for loading routes, staff entry and vehicle movement.', 'Secure transitions · Site boundaries'],
+  ['pharma', 'Pharmaceuticals', '/campaign/industries/pharma-desktop-v2.webp', 'Sequence entry through gowning rooms and personnel airlocks leading into pharmaceutical cleanrooms.', 'Cleanrooms · Gowning rooms'],
+  ['healthcare', 'Hospitals', '/campaign/industries/healthcare-desktop-v2.webp', 'Control passage through staff airlocks serving restricted areas such as sterile processing suites.', 'Sterile processing · Staff airlocks'],
+  ['pharma', 'Laboratories', '/campaign/core-systems/door-interlock-cleanroom-touchless.webp', 'Coordinate connected doors at laboratory airlocks where the facility requires one door to close before the next can open.', 'Laboratory access · Airlocks'],
+  ['food', 'Food Processing', '/generated/industries/food-editorial.webp', 'Sequence staff entry from changing areas into hygiene-controlled production or packing zones.', 'Changing areas · Hygiene zones'],
 ] as const;
 const coreDevices = ['door-interlock-system', 'door-interlock-card-mb01', 'em-lock-600lbs', 'gs03-go-stop-push-button'];
 const entranceSlugs = ['cmp-200', 'fbl-200', 'fbl-300', 'fht2300-series', 'ts200-series', 'd4330-metal-detector', 'tripod-barrier-heavy', 'f1000-series-flap-barrier', 'ind-300sb'];
@@ -54,7 +52,7 @@ export function DoorInterlockPage() {
         <p>A door interlocking system uses door-position sensors and a controller to manage entry through connected doors. Cleanrooms, airlocks and restricted areas use this sequence to control access and maintain separation between spaces.</p>
         <div className={styles.actions}>
           <a className={styles.primary} href="#interlock-workflow">See how it works ↓</a>
-          <Link href="/contact?solution=door-interlock-system">Discuss your site ↗</Link>
+          <Link href="/contact?solution=door-interlock-system#enquiry">Discuss your site ↗</Link>
         </div>
       </div>
       <div className={interlock.heroVisual}>
@@ -98,12 +96,12 @@ export function DoorInterlockPage() {
       </div>
     </section>
 
-    <section className={styles.section} aria-labelledby="industries-title"><p className={styles.kicker}>WHERE IT FITS</p><h2 id="industries-title">Different workplaces. A defined transition.</h2><p className={styles.intro}>Start with the area and its operating procedure. These are examples to assess with your facilities and security teams.</p><div className={styles.industryGrid}>{industries.map(([slug, title, description, context]) => <Link className={styles.industryCard} key={slug} href={`/industries/${slug}`}><div className={styles.industryImage}><Image src={`/campaign/industries/${slug}-desktop-v2.webp`} alt={`${title} industry environment`} fill sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 33vw" /></div><div><p className={styles.kicker}>{context}</p><h3>{title} <span>↗</span></h3><p>{description}</p></div></Link>)}</div></section>
+    <section className={styles.section} aria-labelledby="industries-title"><p className={styles.kicker}>WHERE IT FITS</p><h2 id="industries-title">Different workplaces. A defined transition.</h2><p className={styles.intro}>Start with the area and its operating procedure. These are examples to assess with your facilities and security teams.</p><div className={interlock.industryGrid}>{industries.map(([slug, title, image, description, context]) => <Link className={styles.industryCard} key={title} href={`/industries/${slug}`}><div className={styles.industryImage}><Image src={image} alt="" fill sizes="(max-width:600px) 100vw, 50vw" /></div><div><p className={styles.kicker}>{context}</p><h3>{title} <span>↗</span></h3><p>{description}</p></div></Link>)}</div></section>
 
     <section className={styles.wash} aria-labelledby="hardware-title">
       <div className={styles.section}>
         <p className={styles.kicker}>INDIAN INFOTECH DOOR INTERLOCK CONTROLLERS</p>
-        <h2 id="hardware-title">2-, 4-, and 8-Door Interlocking Terminal Panels</h2>
+        <h2 id="hardware-title">2, 4, and 8 Door Interlocking Terminal Panels</h2>
         <p className={styles.intro}>Indian Infotech’s modular door interlocking system coordinates entry through connected doors in pharmaceutical cleanrooms, laboratories, gowning rooms and other pressure-controlled areas. During normal operation, the controller uses door-position feedback to keep the other interlocked doors secured while one door is released. Sequential opening helps maintain separation between areas and supports the facility’s air-pressure control.</p>
         <div className={styles.detailGrid}>
           <article><h3>2 doors</h3><p>IND201DL</p></article>
@@ -112,7 +110,7 @@ export function DoorInterlockPage() {
         </div>
         <p className={styles.note}>The range also includes 3- and 6-door configurations. The published controller features include LED status indication, door-sensing inputs and an emergency switch input. Confirm the door sequence, alarm requirements, fire interface and emergency release behaviour for your site.</p>
         <div className={styles.actions}>
-          <Link className={styles.primary} href="/contact?solution=door-interlock-system">Contact Us ↗</Link>
+          <Link className={styles.primary} href="/contact?solution=door-interlock-system#enquiry">Contact Us ↗</Link>
           <a href="/product-pdfs/door-interlock-system.pdf">Read the controller datasheet ↗</a>
         </div>
         <DeviceCards slugs={coreDevices} />
@@ -133,7 +131,7 @@ export function DoorInterlockPage() {
         </div>
       </div>
     </section>
-    <section className={styles.section}><div className={styles.cta}><div><p className={styles.kicker}>LET’S REVIEW YOUR SITE</p><h2>Bring your doorway plan.<br />We’ll map the sequence.</h2><p>Tell us about the connected areas, door count and existing entry equipment. Our team can review the workflow and suitable hardware with you.</p></div><div className={styles.ctaActions}><Link className={styles.primary} href="/contact?solution=door-interlock-system">Discuss your requirements ↗</Link><Link href="/products">Explore the product catalogue ↗</Link></div></div></section>
+    <section className={styles.section}><div className={styles.cta}><div><p className={styles.kicker}>LET’S REVIEW YOUR SITE</p><h2>Bring your doorway plan.<br />We’ll map the sequence.</h2><p>Tell us about the connected areas, door count and existing entry equipment. Our team can review the workflow and suitable hardware with you.</p></div><div className={styles.ctaActions}><Link className={styles.primary} href="/contact?solution=door-interlock-system#enquiry">Discuss your requirements ↗</Link><Link href="/products">Explore the product catalogue ↗</Link></div></div></section>
   <SolutionGuideLink id="interlock" />
     </main><SiteFooter /></>;
 }

@@ -21,7 +21,7 @@ export function DeviceHero() {
  </div>
  <FeatureBotShowcase features={hrmsFeatureTabs} />
 </div>
- <div className={d.bottom}><div className={d.copy}><h2>One HRMS for the whole<br/>employee journey.</h2><p>Connect hiring, time, pay and people workflows in one platform.</p></div><div><Link className={d.cta} href="/contact?solution=hrms-payroll">Request a demo ↗</Link><p className={d.note}>EXPLORE THE FEATURES BELOW ↓</p></div></div>
+ <div className={d.bottom}><div className={d.copy}><h2>One HRMS for the whole<br/>employee journey.</h2><p>Connect hiring, time, pay and people workflows in one platform.</p></div><div><Link className={d.cta} href="/contact?solution=hrms-payroll#enquiry">Request a demo ↗</Link><p className={d.note}>EXPLORE THE FEATURES BELOW ↓</p></div></div>
  </section>
  );
 }

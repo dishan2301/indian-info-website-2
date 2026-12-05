@@ -20,7 +20,7 @@ export default function ProductsPage() {
         <ProductCatalogue products={products} />
       </section>
 
-      <section className="selection-note"><div><p className="section-kicker light">Choose with context</p><h2>Capacity, authentication method, connectivity, entry point, and environment all matter.</h2><p>Share your site details before finalizing a device. The team can help shortlist products around operating conditions and deployment needs.</p></div><Link className="button button-primary" href="/contact">Request product guidance <span aria-hidden="true">↗</span></Link></section>
+      <section className="selection-note"><div><p className="section-kicker light">Choose with context</p><h2>Capacity, authentication method, connectivity, entry point, and environment all matter.</h2><p>Share your site details before finalizing a device. The team can help shortlist products around operating conditions and deployment needs.</p></div><Link className="button button-primary" href="/contact#enquiry">Request product guidance <span aria-hidden="true">↗</span></Link></section>
       <SiteFooter />
     </main>
   );

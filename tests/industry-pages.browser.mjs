@@ -35,7 +35,7 @@ try {
    if (isSectorPage) {
     assert.equal(await main.locator('#workflow li').count(), 3);
     assert.equal(await main.locator('#system-heading ~ div article').count(), 2);
-    assert.equal(await main.locator(`a[href="/contact?industry=${slug}"]`).count(), 2);
+    assert.equal(await main.locator(`a[href="/contact?industry=${slug}#enquiry"]`).count(), 2);
     assert.equal(await main.locator('nav[aria-label="More industries"] li').count(), 6);
    } else {
     assert(await main.innerText().then(text => text.split(/\s+/).length > 1200), `${slug}: incomplete guide`);

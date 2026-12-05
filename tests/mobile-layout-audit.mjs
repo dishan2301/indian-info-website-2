@@ -23,7 +23,7 @@ for (const width of [360,390,428,768,1440]) {
  if(width<=760){
  const hero=page.locator('[aria-labelledby="device-hero-title"]');await hero.scrollIntoViewIfNeeded();
  const card=page.locator('[aria-label="Connected HRMS feature highlights"] article');
- const bottom=hero.locator('a[href="/contact?solution=hrms-payroll"]');
+ const bottom=hero.locator('a[href="/contact?solution=hrms-payroll#enquiry"]');
  const c=await card.boundingBox(),b=await bottom.boundingBox();assert(c.y+c.height<=b.y,`hero overlap at ${width}`);
  if(width===390)await hero.screenshot({path:'/tmp/mobile-hero-fixed.png'});
  }

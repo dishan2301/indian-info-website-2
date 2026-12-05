@@ -46,7 +46,7 @@ export function VisitorManagementPage() {
         <p className={styles.kicker}>EasyVisit</p>
         <h1 id="visitor-title">Visitor Management System</h1>
         <p>Schedule new and repeat visits, review pending requests, and see who has checked in or out for the day. EasyVisit keeps appointment details and visit history in one place for your hosts and front-desk team.</p>
-        <div className={styles.actions}><Link className={styles.primary} href="/contact?solution=visitor-management">Book an EasyVisit demo ↗</Link><a href="#visitor-journey">See the visit workflow ↓</a></div>
+        <div className={styles.actions}><Link className={styles.primary} href="/contact?solution=visitor-management#enquiry">Book an EasyVisit demo ↗</Link><a href="#visitor-journey">See the visit workflow ↓</a></div>
       </div>
       <div className={`${styles.heroVisual} ${overview.heroImage}`}>
         <Image src="/campaign/product-moments/visitor-management-v2.png" alt="A visitor checking in at a workplace reception desk" fill loading="eager" fetchPriority="high" sizes="100vw" />
@@ -104,7 +104,7 @@ export function VisitorManagementPage() {
       </div>
     </section>
 
-    <section className={styles.section}><div className={styles.cta}><div><h2>See EasyVisit with your own visitor workflow</h2><p>Bring a typical visit, such as a returning vendor or a contractor who needs safety training. We’ll walk through the appointment, request review and visit history, then discuss what your reception and gate teams need.</p></div><div className={styles.ctaActions}><Link className={styles.primary} href="/contact?solution=visitor-management">Book an EasyVisit demo ↗</Link><Link href="/software/visitor-management">Explore visitor software ↗</Link></div></div></section>
+    <section className={styles.section}><div className={styles.cta}><div><h2>See EasyVisit with your own visitor workflow</h2><p>Bring a typical visit, such as a returning vendor or a contractor who needs safety training. We’ll walk through the appointment, request review and visit history, then discuss what your reception and gate teams need.</p></div><div className={styles.ctaActions}><Link className={styles.primary} href="/contact?solution=visitor-management#enquiry">Book an EasyVisit demo ↗</Link><Link href="/software/visitor-management">Explore visitor software ↗</Link></div></div></section>
   <SolutionGuideLink id="visitor" />
     </main><SiteFooter /></>;
 }

@@ -1,14 +1,17 @@
-import { SolutionGuideLink } from '../_components/solution-guide-page';
 import type { Metadata } from 'next';
-import { Clock3, Mail, Phone } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { BookOpen, Clock3, Mail, Minus, Phone, Plus } from 'lucide-react';
 import { EnquiryBrief } from '@/components/contact/enquiry-brief';
 import { StructuredData } from '@/components/structured-data';
 import { sanitizeQueryValue } from '@/lib/security.mjs';
 import { absoluteUrl, createPageMetadata } from '@/lib/site';
-import { companyProfile, postalAddressSchema } from '@/lib/company-profile';
+import { companyProfile, officeMapAddress, officeMapEmbedHref, postalAddressSchema } from '@/lib/company-profile';
 import { PageHero } from '../_components/page-hero';
 import { SiteFooter } from '../_components/site-footer';
 import { SiteHeader } from '../_components/site-header';
+import { guideAsset, solutionGuides } from '../solution-guides';
+import styles from './contact.module.css';
 
 export const metadata: Metadata = createPageMetadata({ title: 'Solution Consultation in Ahmedabad | Indian Infotech', description: 'Book a demo or request a site-specific quote in Ahmedabad for biometric attendance, HRMS and payroll, access control, visitor or canteen management.', path: '/contact' });
 
@@ -20,6 +23,8 @@ const buyerFaqs = [
   { question: 'How long does implementation take?', answer: 'The timeline depends on site readiness, hardware quantity, data preparation, policies, integrations, testing, training, and rollout sequence. Indian Infotech confirms a practical timeline after the requirements and site conditions are reviewed.' },
   { question: 'Can Indian Infotech integrate with our existing HR or payroll system?', answer: 'Integration depends on the existing system, available APIs or import and export formats, required fields, synchronization direction, security, and error handling. Bring those details to an engineering review before compatibility is confirmed.' },
 ] as const;
+
+const consultationGuide = solutionGuides.find((guide) => guide.id === 'consultation');
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const query = await searchParams;
@@ -57,21 +62,64 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       <section className="contact-details-section" aria-labelledby="contact-details-title">
         <div className="contact-details-heading"><p className="section-kicker">Contact details</p><h2 id="contact-details-title">We are here to help you plan the right system.</h2><p>Talk to our sales team for a new requirement, or contact support when you need help with an existing Indian Infotech product or deployment.</p></div>
         <div className="contact-details-grid">
-          <a className="contact-detail-card" href={`mailto:${companyProfile.email}`}><span className="contact-detail-icon"><Mail aria-hidden="true" /></span><span><b>Sales enquiries</b><strong>{companyProfile.email}</strong><small>Product selection, solution planning, and quotations</small></span></a>
+          <div className="contact-detail-card">
+            <span className="contact-detail-icon"><Mail aria-hidden="true" /></span>
+            <span>
+              <b>Sales enquiries</b>
+              <strong><a href={`mailto:${companyProfile.email}`}>{companyProfile.email}</a></strong>
+              <strong><a href={companyProfile.phoneHref}>{companyProfile.phoneDisplay}</a></strong>
+              <small>Product selection, solution planning, and quotations</small>
+            </span>
+          </div>
           <a className="contact-detail-card" href={`mailto:${companyProfile.supportEmail}`}><span className="contact-detail-icon"><Phone aria-hidden="true" /></span><span><b>Technical support</b><strong>{companyProfile.supportEmail}</strong><small>Product, software, and deployment assistance</small></span></a>
           <div className="contact-detail-card"><span className="contact-detail-icon"><Clock3 aria-hidden="true" /></span><span><b>Working hours</b><strong>Monday to Saturday</strong><small>09:30 AM to 6:30 PM · Sunday closed</small></span></div>
         </div>
-        <div className="contact-location-map-large"><iframe title="Indian Infotech at 429, 425, 403 Gala Empire, Opp. Doordarshan Kendra, Nilmani Society, Thaltej, Ahmedabad, Gujarat 380054" src="https://www.google.com/maps?q=Indian+Infotech,+429,+425,+403+Gala+Empire,+Opp.+Doordarshan+Kendra,+Nilmani+Society,+Thaltej,+Ahmedabad,+Gujarat+380054&z=17&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
+        <address className="contact-location-address">
+          <a href={companyProfile.mapsHref} target="_blank" rel="noreferrer">{officeMapAddress}</a>
+        </address>
+        <div className="contact-location-map-large"><iframe title={`Indian Infotech at ${officeMapAddress}`} src={officeMapEmbedHref} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
       </section>
 
-      <section className="contact-card-section" id="enquiry"><EnquiryBrief initialContext={context} /></section>
+      <section className="contact-card-section"><EnquiryBrief initialContext={context} /></section>
 
-      <section className="section seo-faq" aria-labelledby="buyer-faq-title">
-        <div className="section-heading"><p className="section-kicker">Buyer FAQ</p><h2 id="buyer-faq-title">Pricing, timing, and integration questions.</h2></div>
-        <div>{buyerFaqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
-      </section>
-      <SolutionGuideLink id="consultation" />
-    <SiteFooter />
+      <div className={styles.closing}>
+        <section className={styles.faq} aria-labelledby="buyer-faq-title">
+          <div className={styles.faqIntro}>
+            <p className={styles.kicker}>Buyer FAQ</p>
+            <h2 id="buyer-faq-title">What to know before you buy</h2>
+            <p>Plan for pricing, rollout timelines, and how a new system will fit your existing tools.</p>
+          </div>
+          <div className={styles.questions}>
+            {buyerFaqs.map((faq, index) => (
+              <details key={faq.question} name="buyer-faq" open={index === 0}>
+                <summary>
+                  <span>{faq.question}</span>
+                  <span className={styles.toggle} aria-hidden="true"><Plus size={18} /><Minus size={18} /></span>
+                </summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {consultationGuide && (
+          <section className={styles.guide} aria-labelledby="contact-guide-title">
+            <div className={styles.guideCopy}>
+              <p className={styles.kicker}><BookOpen size={18} aria-hidden="true" /> Buyer guide</p>
+              <h2 id="contact-guide-title">{consultationGuide.title}</h2>
+              <p>{consultationGuide.summary}</p>
+              <div className={styles.actions}>
+                <Link href={consultationGuide.path}>Read the guide</Link>
+                <a href="#enquiry">Start an enquiry</a>
+              </div>
+            </div>
+            <div className={styles.guideImage}>
+              <Image src={guideAsset(consultationGuide, 'scene')} alt="A workplace team reviewing a floor plan at a factory" fill sizes="(max-width: 760px) 90vw, (max-width: 1400px) 43vw, 590px" />
+            </div>
+          </section>
+        )}
+      </div>
+      <SiteFooter />
     </main>
   );
 }

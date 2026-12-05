@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Plus } from 'lucide-react';
 import { StructuredData } from '@/components/structured-data';
 import { absoluteUrl } from '@/lib/site';
 import { heximedia } from '../heximedia-content';
+import { AdsLauncherHeroVideo } from './ads-launcher-hero-video';
 import { SiteFooter } from './site-footer';
 import { SiteHeader } from './site-header';
 import styles from './heximedia.module.css';
@@ -44,8 +45,7 @@ export function HeximediaPage() {
             </div>
           </div>
           <figure className={styles.heroVisual}>
-            <Image {...hero.visual} className={styles.heroPhoto}
-              sizes="(max-width: 900px) calc(100vw - 36px), (max-width: 1250px) 54vw, 680px" loading="eager" fetchPriority="high" />
+            <AdsLauncherHeroVideo src={hero.video} poster={hero.visual.src} width={hero.visual.width} height={hero.visual.height} />
             <figcaption className={styles.heroCaption}>{hero.caption}</figcaption>
           </figure>
         </div>
@@ -105,7 +105,7 @@ export function HeximediaPage() {
     </section>
 
     <section className={`${styles.container} ${styles.section} ${styles.split}`} aria-labelledby="heximedia-faq">
-      <div className={styles.sectionHeading}><h2 id="heximedia-faq">Heximedia FAQs</h2></div>
+      <div className={styles.sectionHeading}><h2 id="heximedia-faq">{product.name} FAQs</h2></div>
       <div className={styles.faqs}>{faqs.map(({ question, answer }) => <details key={question}>
         <summary>{question}<Plus size={19} aria-hidden="true" /></summary><p>{answer}</p>
       </details>)}</div>

@@ -34,11 +34,11 @@ export function ContactCard({
           <p className="contact-card-kicker">Indian Infotech · Ahmedabad</p>
           <h2>{title}</h2>
           <p className="contact-card-description">{description}</p>
-          <div className="contact-card-info-grid">
+          {contactInfo && contactInfo.length > 0 && <div className="contact-card-info-grid">
             {contactInfo?.map((info) => (
               <ContactInfo key={`${info.label}-${info.value}`} {...info} />
             ))}
-          </div>
+          </div>}
         </div>
       </div>
       <div className={cn("contact-card-form-section", formSectionClassName)}>

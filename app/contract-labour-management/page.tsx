@@ -84,7 +84,7 @@ export default function ContractLabourManagementPage() {
     <section className={s.section}>
       <div className={s.cta}>
         <div><h2>See SRI CLMS in a product demo</h2><p>Tell us how your team handles contractor records, onboarding, attendance and month-end review so we can focus on the screens you need.</p></div>
-        <Link className={s.primary} href="/contact?solution=contract-workforce">Request a demo <span aria-hidden="true">↗</span></Link>
+        <Link className={s.primary} href="/contact?solution=contract-workforce#enquiry">Request a demo <span aria-hidden="true">↗</span></Link>
       </div>
     </section>
     <SiteFooter />

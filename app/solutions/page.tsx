@@ -32,7 +32,7 @@ export default function SolutionsPage() {
       { title: 'SRI CLMS', description: 'Contract Labour Management System for contractor records, work orders, onboarding, attendance, timesheets, and payroll tracking.', href: '/contract-labour-management', eyebrow: 'Workforce operations', image: '/campaign/product-moments/contract-workforce-v3.png', imageAlt: 'Illustration of a supervisor reviewing a contractor roster at an industrial site' },
       ...solutionCards,
       { title: 'HR & Payroll Software', description: 'Manage employee records, attendance, leave, payroll and employee self-service in one cloud HRMS.', href: '/hrms-payroll', eyebrow: 'Workforce operations' },
-      { title: 'Solution Consultation', description: 'Share your sites, devices and workflow with Indian Infotech in Ahmedabad for a guided demo or scoped quote.', href: '/contact', eyebrow: 'Workplace services' },
+      { title: 'Solution Consultation', description: 'Share your sites, devices and workflow with Indian Infotech in Ahmedabad for a guided demo or scoped quote.', href: '/contact#enquiry', eyebrow: 'Workplace services' },
     ]} /></MotionReveal></section>
     <section className="section" id="buyer-guides" aria-labelledby="buyer-guides-title">
       <div className="section-heading"><h2 id="buyer-guides-title">Buyer guides</h2><p>Follow a workplace workflow and see what to check before choosing a system.</p></div>

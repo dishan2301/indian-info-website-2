@@ -25,6 +25,6 @@ export default function IndustriesPage() {
     </section>
     <IndustryCustomerLogos />
     <section className={s.section}><h2>Other industries</h2><div className={i.otherIndustries}>{industryProfiles.filter(profile => !Object.hasOwn(sectors, profile.slug)).map(profile => <Link href={`/industries/${profile.slug}`} key={profile.slug}>{industryStudies[profile.slug]?.name ?? profile.name} ↗</Link>)}</div></section>
-    <section className={s.section}><div className={s.cta}><div><h2>Plan attendance and access for your site.</h2><p>Share your layout, shift patterns, entry points and existing systems so we can work through the right setup with you.</p></div><Link className={s.primary} href="/contact">Discuss your environment ↗</Link></div></section>
+    <section className={s.section}><div className={s.cta}><div><h2>Plan attendance and access for your site.</h2><p>Share your layout, shift patterns, entry points and existing systems so we can work through the right setup with you.</p></div><Link className={s.primary} href="/contact#enquiry">Discuss your environment ↗</Link></div></section>
   </main><SiteFooter /></>;
 }

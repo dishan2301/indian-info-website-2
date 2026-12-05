@@ -1,4 +1,5 @@
-const heroImage = '/campaign/solutions/heximedia/pharma-corridor-campaign.webp';
+const name = 'The Ads Launcher';
+const heroImage = '/campaign/solutions/heximedia/industrial-display-poster.webp';
 
 type Feature = {
   id: 'devices' | 'schedules';
@@ -29,22 +30,23 @@ const features: readonly Feature[] = [
 ];
 
 export const heximedia = {
-  name: 'Heximedia',
+  name,
   slug: 'heximedia',
   path: '/solutions/heximedia',
   metadata: {
-    title: 'Heximedia | Digital Signage for Pharma & Manufacturing',
-    description: 'Run ads, staff campaigns and site announcements on factory displays. Schedule campaigns across locations and review playback history with Heximedia.',
+    title: `${name} | Digital Signage for Pharma & Manufacturing`,
+    description: `Run ads, staff campaigns and site announcements on factory displays. Schedule campaigns across locations and review playback history with ${name}.`,
     image: heroImage,
   },
   hero: {
     title: 'Run campaigns on your factory displays.',
     description: 'Schedule ads and staff campaigns across pharmaceutical and manufacturing sites. Run a timed campaign or use Play Forever for messages you want to keep on screen.',
-    visual: { src: heroImage, width: 1536, height: 1024, alt: 'Pharmaceutical staff walk past a wall-mounted Wellness Week campaign beside a production line' },
-    caption: 'Illustration of a staff campaign in a pharmaceutical facility.',
+    visual: { src: heroImage, width: 1200, height: 800, alt: 'A large screen shows a medicine advertisement above a pharmaceutical production floor' },
+    video: '/campaign/solutions/heximedia/industrial-display-loop.mp4',
+    caption: 'Example campaigns on factory displays in pharmaceutical production and juice bottling.',
   },
   cta: {
-    demo: { label: 'Book a Demo', href: '/contact?software=Heximedia#enquiry' },
+    demo: { label: 'Book a Demo', href: `/contact?software=${encodeURIComponent(name)}#enquiry` },
     workflow: { label: 'Explore How It Works', href: '#how-it-works' },
     finalTitle: 'See how a campaign would run at your site.',
     finalDescription: 'Bring a sample ad or staff announcement and tell us where it needs to play. We’ll walk through scheduling, ongoing playback and checking the playback log.',
@@ -86,11 +88,11 @@ export const heximedia = {
   },
   faqs: [
     { question: 'Can I schedule the same media across multiple devices?', answer: 'Yes. Bulk Schedules supports multiple device targets. Use a single-device schedule when you want to work with one device and its assigned screens.' },
-    { question: 'Can I set up ads for ongoing playback?', answer: 'Heximedia offers a Play Forever option for ongoing media. For a promotion with a fixed window, use the start and end time settings.' },
+    { question: 'Can I set up ads for ongoing playback?', answer: `${name} offers a Play Forever option for ongoing media. For a promotion with a fixed window, use the start and end time settings.` },
     { question: 'Which file types and screen layouts can I choose?', answer: 'Schedules offer PNG, JPG, MP4, PDF and URL. Device layouts include full screen, split screen, three grid and four grid. Bring sample media to the demo to check it against your intended setup.' },
     { question: 'How do production and cleaning records work together?', answer: 'Use separate forms for planned and actual production status, cleaning due and cleaned details. Device, date and optional shift give teams a common reference when reviewing the records.' },
     { question: 'Can access be scoped by site or responsibility?', answer: 'Role settings configure actions by module. Data policies provide scope settings for locations, companies, areas and departments.' },
-    { question: 'Can Heximedia use status data from another system?', answer: 'The endpoint configuration accepts a URL, a form template and refresh rules for a device. Bring your data source to the demo so the team can confirm the connection requirements.' },
+    { question: `Can ${name} use status data from another system?`, answer: 'The endpoint configuration accepts a URL, a form template and refresh rules for a device. Bring your data source to the demo so the team can confirm the connection requirements.' },
     { question: 'What should I bring to a demo?', answer: 'Bring a list of locations and screens, examples of the media or URLs you want to schedule, and a sample production or cleaning workflow you want to review.' },
   ],
 };

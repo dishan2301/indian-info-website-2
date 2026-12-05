@@ -66,7 +66,7 @@ export default async function SeoLandingPage({ params }: SeoPageProps) {
 
       <section className="section route-detail-intro seo-introduction">
         <div><p className="section-kicker">Solution overview</p><h2>What is a {page.primaryKeyword}?</h2></div>
-        <div>{page.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<Link className="button button-primary" href={`/contact?solution=${page.slug}`}>Book a demo <span aria-hidden="true">↗</span></Link></div>
+        <div>{page.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<Link className="button button-primary" href={`/contact?solution=${page.slug}#enquiry`}>Book a demo <span aria-hidden="true">↗</span></Link></div>
       </section>
 
       <section className="route-dark-section">
@@ -99,7 +99,7 @@ export default async function SeoLandingPage({ params }: SeoPageProps) {
         <div>{page.faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
       </section>
 
-      <section className="decision-band"><div><p className="section-kicker light">Next step</p><h2>Bring your workforce, site, and integration requirements.</h2></div><Link className="button button-primary" href={`/contact?solution=${page.slug}`}>Request a consultation <span aria-hidden="true">↗</span></Link></section>
+      <section className="decision-band"><div><p className="section-kicker light">Next step</p><h2>Bring your workforce, site, and integration requirements.</h2></div><Link className="button button-primary" href={`/contact?solution=${page.slug}#enquiry`}>Request a consultation <span aria-hidden="true">↗</span></Link></section>
       <SiteFooter />
     </main>
   );

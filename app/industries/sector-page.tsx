@@ -11,7 +11,7 @@ import s from './sector-page.module.css';
 export function SectorPage({ slug, sector }: { slug: string; sector: Sector }) {
   const product = products.find(item => item.slug === sector.hardware[0]);
   const [softwareName, softwareHref, softwareDescription] = sector.software;
-  const demo = `/contact?industry=${slug}`;
+  const demo = `/contact?industry=${slug}#enquiry`;
   const breadcrumbs = [{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }, { name: sector.name, path: `/industries/${slug}` }];
 
   return <>
